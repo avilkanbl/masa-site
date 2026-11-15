@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8">
+<script src="/consent.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Çerez Politikası | ISDAMBUL</title><meta name="description" content="ISDAMBUL çerez politikası: kullanılan zorunlu çerezler ve yerel depolama."><meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
 :root{--navy:#0b0b0b;--navy2:#181715;--gold:#d6b676;--gold-d:#7a5c14;--ivory:#f8f5ee;--ink:#1e1c19;--mute:#6b6458;--line:#e2dccd;color-scheme:light}
@@ -24,21 +25,26 @@ footer{background:#070707;color:#bcb4a5;padding:26px 20px;text-align:center;font
 a{color:var(--gold-d)}
 </style></head><body>
 <header><div class="bar"><a class="logo" href="index.html">ISDAMBUL</a><a class="back" href="index.html">&larr; Ana sayfa</a></div></header>
-<main><nav class="l" aria-label="Hukuki sayfalar"><a href="kullanim-kosullari.html">Kullanım koşulları</a><a href="gizlilik-kvkk.html">Gizlilik ve KVKK</a><a href="cerez-politikasi.html">Çerez politikası</a><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a><a href="iade-ve-coin.html">Üyelik ve iade</a></nav><h1>Çerez Politikası</h1><div class="meta">Son güncelleme: 9 Kasım 2026</div><div class="draft"><strong>Yayınlamadan önce:</strong> Sarı işaretli alanları doldurun, metni bir avukata kontrol ettirin ve bu kutuyu silin. Bu metin hazır bir şablondur; hukuki danışmanlık yerine geçmez.</div>
+<main><nav class="l" aria-label="Hukuki sayfalar"><a href="kullanim-kosullari.html">Kullanım koşulları</a><a href="gizlilik-kvkk.html">Gizlilik ve KVKK</a><a href="cerez-politikasi.html">Çerez politikası</a><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a><a href="iade-ve-coin.html">Üyelik ve iade</a></nav><h1>Çerez Politikası</h1><div class="meta">Son güncelleme: 15 Kasım 2026</div><div class="draft"><strong>Yayınlamadan önce:</strong> Sarı işaretli alanları doldurun, metni bir avukata kontrol ettirin ve bu kutuyu silin. Bu metin hazır bir şablondur; hukuki danışmanlık yerine geçmez.</div>
 
-<p>ISDAMBUL, sitenin çalışması için gerekli olan en az düzeyde çerez ve tarayıcı yerel depolaması kullanır. Reklam, profilleme veya üçüncü taraf analiz çerezi <strong>kullanılmaz</strong>.</p>
+<p>ISDAMBUL, sitenin çalışması için gerekli olan zorunlu çerezleri ve tarayıcı yerel depolamasını kullanır. Ziyaret istatistikleri için Google Analytics çerezleri <strong>yalnızca açık onay verirsen</strong> yüklenir. Reklam ve profilleme çerezi kullanılmaz.</p>
 <h2>Kullanılanlar</h2>
 <div class="tw"><table><tr><th>Ad</th><th>Amaç</th><th>Tür</th><th>Süre</th></tr>
 <tr><td>age18</td><td>18 yaş onayı verdiğini hatırlamak</td><td>Zorunlu (yerel depolama)</td><td>Silinene kadar</td></tr>
-<tr><td>ck1</td><td>Çerez bilgilendirmesini kapattığını hatırlamak</td><td>Zorunlu (yerel depolama)</td><td>Silinene kadar</td></tr>
+<tr><td>ck2</td><td>Çerez tercihini (kabul / ret) hatırlamak</td><td>Zorunlu (yerel depolama)</td><td>Silinene kadar</td></tr>
 <tr><td>sb-… (oturum)</td><td>Giriş yaptığında oturumunu açık tutmak (Supabase kimlik doğrulama)</td><td>Zorunlu (yerel depolama)</td><td>Oturum boyunca / çıkış yapana kadar</td></tr></table></div>
 <p>Bu kayıtlar sitenin istediğin hizmeti sunması için zorunlu olduğundan, ayrıca onay gerektirmez; yalnızca bilgilendirme yapılır.</p>
+<h2>İstatistik çerezleri (onayına bağlı)</h2>
+<div class="tw"><table><tr><th>Ad</th><th>Sağlayıcı</th><th>Amaç</th><th>Süre</th></tr>
+<tr><td>_ga</td><td>Google Analytics</td><td>Ziyaretçileri anonim olarak ayırt edip sayfa görüntüleme istatistiği oluşturmak</td><td>2 yıl</td></tr>
+<tr><td>_ga_…</td><td>Google Analytics</td><td>Ziyaret oturumunu sürdürmek</td><td>2 yıl</td></tr></table></div>
+<p>Bu çerezler yalnızca çerez bandında <strong>Kabul et</strong>’i seçersen yüklenir. Reddedersen hiçbir istatistik çerezi kullanılmaz. Google Analytics verileri Google LLC tarafından yurt dışındaki sunucularda işlenir; bu aktarım açık rızana dayanır.</p>
 <h2>Üçüncü taraf kaynaklar</h2>
 <p>Sayfalar, bir yazılım kütüphanesini jsDelivr CDN’inden yükler; bu sırada IP adresin teknik olarak ilgili sağlayıcıya iletilir. Site Cloudflare ve GitHub altyapısıyla sunulur.</p>
 <h2>Nasıl yönetirsin?</h2>
-<p>Tarayıcı ayarlarından çerezleri ve site verilerini silebilir ya da engelleyebilirsin. Zorunlu kayıtlar silinirse yaş onayını yeniden vermen ve tekrar giriş yapman gerekir.</p>
+<p>Tercihini istediğin zaman <a href="#" onclick="isdCookiePrefs();return false">çerez tercihleri</a> bağlantısından değiştirebilirsin. Ayrıca tarayıcı ayarlarından çerezleri ve site verilerini silebilir ya da engelleyebilirsin. Zorunlu kayıtlar silinirse yaş onayını yeniden vermen ve tekrar giriş yapman gerekir.</p>
 <h2>Gelecekte değişiklik</h2>
-<p>İleride istatistik veya reklam gibi zorunlu olmayan çerezler kullanılırsa, bunlar yalnızca açık onayınla yüklenir ve bu sayfa güncellenir.</p>
+<p>İleride reklam gibi başka zorunlu olmayan çerezler kullanılırsa, bunlar da yalnızca açık onayınla yüklenir ve bu sayfa güncellenir.</p>
 <p>Kişisel verilerin işlenmesi için <a href="gizlilik-kvkk.html">KVKK Aydınlatma Metni</a>; sorular için <a href="mailto:isdambul.info@gmail.com">isdambul.info@gmail.com</a>.</p>
 
 </main><footer>© 2026 ISDAMBUL · İletişim: <a href="mailto:isdambul.info@gmail.com">isdambul.info@gmail.com</a><br>Yalnızca 18 yaş ve üzeri içindir. Aşırı alkol tüketimi sağlığa zararlıdır.</footer></body></html>
