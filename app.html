@@ -353,7 +353,8 @@ const IC={search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path 
 const INTRO_PH=["1519214605650-76a613ee3245","1572116469696-31de0f17cc34","1636537511494-c3e558e0702b","1514320291840-2e0a9bf2a9ae","1608677663465-bc94c1c72416","1758247706694-7830caadea8d","1470337458703-46ad1756a187"].map(id=>"https://images.unsplash.com/photo-"+id+"?w=1200&q=70&auto=format&fit=crop");
 
 /* ================= STATE ================= */
-let U=null,P=null,BAL=0,SITE={transfer_discount:15,packages:[{coins:40,price:99,transfer_price:84},{coins:120,price:199,transfer_price:169},{coins:300,price:299,transfer_price:254}]};
+let U=null,P=null,MEM=null,SITE={transfer_discount:15,packages:[{plan:"haftalik",name:"Gold",days:7,price:199,transfer_price:169.15},{plan:"aylik",name:"Platinum",days:30,price:399,transfer_price:339.15}]};
+const payLbl=p=>p.plan?(p.name||(p.plan==="haftalik"?"Gold":"Platinum"))+" üyelik":(p.coins+" coin");
 let VENUES=[],VM={},CITIES=[],ROOMS=[],CITY=LS.get("app_city")||"",CAT="",Q="",TAB="home";
 var __uLast=null,__uP=null;
 function __uStored(){try{for(const k of Object.keys(localStorage)){if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));const s=v&&(v.currentSession||v);if(s&&s.user&&s.refresh_token)return s.user}}}catch(e){}return null}
@@ -434,17 +435,17 @@ async function enterMain(){$("#main").hidden=false;$("#main").classList.add("fad
  await Promise.all([loadVenues(),loadSiteInfo(),loadMe()]);await loadRooms();tab(TAB);notifStart()}
 async function loadSiteInfo(){try{const r=await sb.rpc("site_info");if(r.data)SITE=r.data}catch(e){}}
 let REF=null;try{const rp=new URLSearchParams(location.search).get("ref");if(rp&&/^[A-Za-z0-9]{4,16}$/.test(rp))localStorage.setItem("isd_ref",rp)}catch(e){}
-async function loadMe(){U=await user();P=null;BAL=0;REF=null;if(U){try{const c=localStorage.getItem("isd_ref");if(c){const r=await sb.rpc("claim_referral",{p_code:c});if(!r.error&&r.data!=="no_profile")localStorage.removeItem("isd_ref")}}catch(e){}
+async function loadMe(){U=await user();P=null;MEM=null;REF=null;if(U){try{const c=localStorage.getItem("isd_ref");if(c){const r=await sb.rpc("claim_referral",{p_code:c});if(!r.error&&r.data!=="no_profile")localStorage.removeItem("isd_ref")}}catch(e){}
   try{const r=await sb.rpc("my_referral");REF=r.data&&r.data[0]||null}catch(e){}
   try{const r=await sb.from("profiles").select("*").eq("id",U.id).maybeSingle();P=r.data}catch(e){}
-  try{const r=await sb.from("my_token_balance").select("balance").maybeSingle();BAL=r.data?r.data.balance:0}catch(e){}}
- $("#coinpill").hidden=!U;$("#bell").hidden=!U;$("#bal").textContent=BAL}
+  try{const r=await sb.rpc("my_membership");MEM=r.data||null}catch(e){}}
+ $("#coinpill").hidden=!U||!MEM||MEM.free;$("#bell").hidden=!U;$("#bal").textContent=MEM&&MEM.active?MEM.plan_name:"Üye ol"}
 async function loadVenues(){if(VENUES.length)return;try{const{data}=await sb.from("venues").select("id,name,city,district,categories").limit(3000);
  VENUES=(data||[]).map(v=>({id:v.id,n:v.name,s:v.city,d:v.district,c:(v.categories||[]).filter(k=>CATS[k])}));VENUES.forEach(v=>VM[v.id]=v);
  CITIES=[...new Set(VENUES.map(v=>v.s))].sort((a,b)=>{const i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,"tr")})}catch(e){}}
 async function loadRooms(){ROOMS=[];try{const r=await sb.rpc(U?"list_open_rooms":"list_public_rooms");ROOMS=(r.data||[]).map(r=>({id:r.id,vid:r.venue_id,t:r.title,v:r.venue,s:r.city||(VM[r.venue_id]||{}).s||"",d:r.district,c:r.categories||(VM[r.venue_id]||{}).c||[],at:r.starts_at,og:r.owner_gender,n:r.seeking_count,got:r.approved_count,by:r.owner_name||"",note:r.note,own:r.is_owner,st:r.my_status,ver:!!r.owner_verified}))}catch(e){}
  if(TAB==="home")renderHome()}
-const freeMe=()=>!!(SITE.free_for_women&&P&&P.verified&&P.gender==="Kadın");
+const freeMe=()=>MEM?!!MEM.free:!!(SITE.free_for_women&&P&&P.gender==="Kadın");
 function tab(t){TAB=t;$$(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));$$(".view").forEach(v=>v.hidden=v.id!=="v-"+t);
  $("#hname").textContent={home:"Keşfet",rooms:"Odalarım",chats:"Sohbetler",me:"Profil"}[t];
  ({home:renderHome,rooms:renderRooms,chats:renderChats,me:renderMe})[t]()}
@@ -464,7 +465,7 @@ function roomBtn(r,small){const c=small?"bs":"bg";
  if(r.st==="pending")return `<span class="${c}">Bekliyor</span>`;
  if(r.st==="rejected")return `<span class="${c}">Reddedildi</span>`;
  if(r.got>=r.n)return `<span class="${c}">Dolu</span>`;
- return `<span class="${c} g" data-join="${r.id}">${small?"Katıl":freeMe()?"Ücretsiz katıl":"Katıl · 20 coin"}</span>`}
+ return `<span class="${c} g" data-join="${r.id}">${small?"Katıl":freeMe()?"Ücretsiz katıl":MEM&&MEM.active?"Katıl":MEM&&MEM.first_free?"Katıl · İlk istek ücretsiz":"Katıl · Üyelikle"}</span>`}
 function renderHome(){const v=$("#v-home");const q=Q.trim().toLocaleLowerCase("tr");
  const R=ROOMS.filter(r=>(!CITY||r.s===CITY)&&(!CAT||(r.c||[]).includes(CAT)));
  let VL=VENUES.filter(x=>(!CITY||x.s===CITY)&&(!CAT||x.c.includes(CAT))&&(!q||x.n.toLocaleLowerCase("tr").includes(q)||x.d.toLocaleLowerCase("tr").includes(q)));
@@ -488,8 +489,8 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-city
  const vn=e.target.closest("[data-venue]");if(vn)return venueSheet(vn.dataset.venue);
  if(e.target.closest("[data-new]"))return newRoom();
  if(e.target.closest("[data-close]"))return closeSheet()});
-async function join(id,b){if(!U)return showAuth(true);b&&(b.style.opacity=.5);const{error}=await sb.rpc("request_join",{rid:id});b&&(b.style.opacity=1);
- if(error){const t=terr(error);if(/coin|bakiye|yetersiz/i.test(t)){toast(t,true);return buySheet()}return toast(t,true)}
+async function join(id,b){if(!U)return showAuth(true);if(MEM&&!MEM.can_join)return buySheet(true);b&&(b.style.opacity=.5);const{error}=await sb.rpc("request_join",{rid:id});b&&(b.style.opacity=1);
+ if(error){if(/UYELIK_GEREKLI/.test(error.message||"")){await loadMe();return buySheet(true)}return toast(terr(error),true)}
  toast("İsteğin oda sahibine iletildi. Onaylanınca bildirim alacaksın.");closeSheet();await loadMe();await loadRooms()}
 
 /* ---- Sheet ---- */
@@ -501,10 +502,10 @@ $("#sh").addEventListener("click",e=>{if(e.target.id==="sh")closeSheet()});
  pn.addEventListener("touchend",e=>{if(y0==null)return;const dy=parseFloat((pn.style.transform.match(/[\d.]+/)||[0])[0]);pn.style.transform="";y0=null;if(dy>110)closeSheet()})})();
 function roomSheet(id){const r=ROOMS.find(x=>x.id===id);if(!r)return;const v=VM[r.vid]||{id:r.vid||r.v,c:r.c};
  sheet(`<div class="hero2">${vimg(v,"",900,560)}<div class="ov"><span class="st wait">${esc(CATS[(r.c||[])[0]]||"Gece")}</span><b>${esc(r.t)}</b><span style="color:#ddd6c8">${esc(r.v)} · ${esc(r.d)}, ${esc(r.s)}</span></div></div>
- <div class="pb"><div class="kv"><div><small>Ne zaman</small><b>${fmt(r.at)}</b></div><div><small>Aranan</small><b>${r.n} ${other(r.og).toLowerCase()} · ${r.got} onaylı</b></div><div><small>Oda sahibi</small><b>${esc(r.by||"Üye")}${r.ver?' <span class="vb">✓</span>':""}</b></div><div><small>Katılım</small><b>${freeMe()?"Ücretsiz":"20 coin"}</b></div></div>
+ <div class="pb"><div class="kv"><div><small>Ne zaman</small><b>${fmt(r.at)}</b></div><div><small>Aranan</small><b>${r.n} ${other(r.og).toLowerCase()} · ${r.got} onaylı</b></div><div><small>Oda sahibi</small><b>${esc(r.by||"Üye")}${r.ver?' <span class="vb">✓</span>':""}</b></div><div><small>Katılım</small><b>${freeMe()?"Ücretsiz":MEM&&MEM.active?"Üyeliğine dahil":MEM&&MEM.first_free?"İlk istek ücretsiz":"Gold / Platinum"}</b></div></div>
  ${r.note?`<p class="note">“${esc(r.note)}”</p>`:""}
  ${roomBtn(r,false).replace("<span","<button style='width:100%'").replace("</span>","</button>")}
- <p style="color:var(--mute);font-size:.8rem;text-align:center;margin:12px 0 0">Oda sahibi isteğini reddederse ya da isteğini geri çekersen coinin iade edilir.</p></div>`)}
+ <p style="color:var(--mute);font-size:.8rem;text-align:center;margin:12px 0 0">${freeMe()?"Kadın üyeler için katılım ücretsiz.":"İlk katılma isteğin ücretsiz; sonrası Gold ya da Platinum üyelikle sınırsız."}</p></div>`)}
 function venueSheet(id){const v=VM[id];if(!v)return;const R=ROOMS.filter(r=>r.vid===id);
  sheet(`<div class="hero2">${vimg(v,"",900,560)}<div class="ov"><b>${esc(v.n)}</b><span style="color:#ddd6c8">${esc(v.d)}, ${esc(v.s)} · ${v.c.map(k=>CATS[k]).join(", ")}</span></div></div>
  <div class="pb"><h3 class="h" style="margin:14px 0 8px">${R.length?"Bu mekândaki açık odalar":"Bu mekânda henüz açık oda yok"}</h3>
@@ -554,14 +555,14 @@ async function renderRooms(){const v=$("#v-rooms");if(!U){v.innerHTML=guestBox("
    badge("#rbd",pend)}
   else{const{data,error}=await sb.rpc("my_requests");if(error)throw error;
    L.innerHTML=data.length?data.map(q=>`<div class="row"><h4>${esc(q.title)} ${q.room_status==="cancelled"?'<span class="st no">Oda iptal</span>':stb(q.status)}</h4><div class="m">${esc(q.venue)} · ${fmt(q.starts_at)} · ${esc(q.owner_name)}</div>
-   <div class="acts">${q.status==="approved"&&q.room_status!=="cancelled"?`<button class="bs g" data-chat="${q.room_id}">Sohbete gir</button><button class="bs r" data-leave="${q.id}">Ayrıl</button>`:""}${q.status==="pending"?`<button class="bs" data-wd="${q.id}">Geri çek (coin iade)</button>`:""}</div></div>`).join(""):`<div class="row" style="text-align:center"><p style="color:var(--mute);margin:0 0 12px">Henüz bir odaya istek göndermedin.</p><button class="bg" data-tabgo="home">Açık odalara bak</button></div>`}}
+   <div class="acts">${q.status==="approved"&&q.room_status!=="cancelled"?`<button class="bs g" data-chat="${q.room_id}">Sohbete gir</button><button class="bs r" data-leave="${q.id}">Ayrıl</button>`:""}${q.status==="pending"?`<button class="bs" data-wd="${q.id}">Geri çek</button>`:""}</div></div>`).join(""):`<div class="row" style="text-align:center"><p style="color:var(--mute);margin:0 0 12px">Henüz bir odaya istek göndermedin.</p><button class="bg" data-tabgo="home">Açık odalara bak</button></div>`}}
  catch(e){L.innerHTML=`<p class="empty">${esc(terr(e))}</p>`}}
 $("#v-rooms").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  const run=async(fn,a,ok)=>{b.disabled=true;const r=await sb.rpc(fn,a);b.disabled=false;toast(r.error?terr(r.error):ok,!!r.error);renderRooms();loadMe();loadRooms()};
- if(b.dataset.dec){const[id,ok]=b.dataset.dec.split(":");return run("decide_request",{req_id:id,approve:ok==="1"},ok==="1"?"Onaylandı! Grup sohbeti açıldı.":"İstek reddedildi, coin iade edildi.")}
+ if(b.dataset.dec){const[id,ok]=b.dataset.dec.split(":");return run("decide_request",{req_id:id,approve:ok==="1"},ok==="1"?"Onaylandı! Grup sohbeti açıldı.":"İstek reddedildi.")}
  if(b.dataset.rm){if(!confirm("Bu üyeyi odadan çıkarmak istiyor musun?"))return;return run("remove_member",{req_id:b.dataset.rm},"Üye odadan çıkarıldı.")}
- if(b.dataset.cancel){if(!confirm("Odayı iptal etmek istiyor musun? Herkesin coini iade edilir."))return;return run("cancel_room",{p_room:b.dataset.cancel},"Oda iptal edildi.")}
- if(b.dataset.wd)return run("withdraw_request",{req_id:b.dataset.wd},"İstek geri çekildi, coinin iade edildi.");
+ if(b.dataset.cancel){if(!confirm("Odayı iptal etmek istiyor musun? Bekleyen ve onaylı herkesin isteği kapanır."))return;return run("cancel_room",{p_room:b.dataset.cancel},"Oda iptal edildi.")}
+ if(b.dataset.wd)return run("withdraw_request",{req_id:b.dataset.wd},"İstek geri çekildi.");
  if(b.dataset.leave){if(!confirm("Bu odadan ayrılmak istiyor musun?"))return;return run("leave_room",{req_id:b.dataset.leave},"Odadan ayrıldın.")}
  if(b.dataset.tabgo)tab(b.dataset.tabgo)});
 function badge(sel,n){const b=$(sel);if(!b)return;b.hidden=!n;b.textContent=n>9?"9+":n}
@@ -606,10 +607,10 @@ const PST={none:"Fotoğrafını onaylatırsan profilin “Onaylı” rozeti alı
 function renderMe(){const v=$("#v-me");if(!U||!P){v.innerHTML=guestBox("Profilini oluştur, odalara katıl.");return}
  const canUp=!P.banned&&P.photo_status!=="pending"&&P.photo_status!=="approved";
  v.innerHTML=`<div class="ph"><div class="av">${esc((P.display_name||"?")[0])}</div><h3>${esc(P.display_name)}</h3><div style="color:var(--mute);font-size:.88rem">${esc(U.email)}</div>${P.verified?'<div class="vb" style="margin-top:6px">✓ Onaylı profil</div>':""}</div>
- <div class="wal"><div><small>Coin bakiyen</small><b>${BAL}</b><small>${freeMe()?"Onaylı kadın üye: katılım ücretsiz":`${Math.floor(BAL/20)} odaya katılım`}</small></div><button class="bs g" id="buy">Coin al</button></div>
+ <div class="wal"><div><small>Üyelik</small><b>${freeMe()?"Ücretsiz":MEM&&MEM.active?esc(MEM.plan_name||""):"Yok"}</b><small>${freeMe()?"Kadın üye: katılım ücretsiz":MEM&&MEM.active?new Date(MEM.until).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" tarihine kadar sınırsız katılım":MEM&&MEM.first_free?"İlk katılma isteğin ücretsiz":"Gold 199 ₺/hafta · Platinum 399 ₺/ay"}</small></div>${freeMe()?"":`<button class="bs g" id="buy">${MEM&&MEM.active?"Uzat":"Üye ol"}</button>`}</div>
  ${P.banned?`<div class="row"><p style="margin:0;color:#ffb4b4">Hesabın askıya alındı. isdambul.info@gmail.com adresine yazabilirsin.</p></div>`:`<div class="row"><h4>Profil doğrulama ${P.photo_status==="approved"?'<span class="st ok">Onaylı</span>':P.photo_status==="pending"?'<span class="st wait">İnceleniyor</span>':""}</h4><div class="m">${PST[P.photo_status]||PST.none}</div>
  ${canUp?`<label class="fld" style="margin-top:10px"><span>Yüzünün net göründüğü bir fotoğraf</span><input type="file" id="phf" accept="image/*" capture="user"></label><label class="chk"><input type="checkbox" id="phc"><span>Fotoğrafımın yalnızca profil doğrulaması için ISDAMBUL ekibince incelenmesine açık rıza veriyorum. <a href="/gizlilik-kvkk.html" target="_blank">Aydınlatma Metni</a></span></label><button class="bs g" id="phup">Fotoğrafı gönder</button>`:""}</div>`}
- ${REF&&REF.code?`<div class="row"><h4>Arkadaşını getir, ${REF.bonus} coin kazan</h4><div class="m">Davet linkinle üye olan arkadaşın profilini onaylatınca hesabına ${REF.bonus} coin eklenir. Davet ettiğin: ${REF.invited} · Ödül: ${REF.rewarded}</div><div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.82rem;word-break:break-all">https://www.isdambul.com.tr/?ref=${esc(REF.code)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="bs g" data-copy="https://www.isdambul.com.tr/?ref=${esc(REF.code)}">Kopyala</button><button class="bs" id="invsh">Paylaş</button></div></div>`:""}
+ ${REF&&REF.code?`<div class="row"><h4>Arkadaşını davet et</h4><div class="m">Davet linkini paylaş; arkadaşının ilk katılma isteği de ücretsiz. Davet ettiğin: ${REF.invited} · Profilini onaylatan: ${REF.rewarded}</div><div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.82rem;word-break:break-all">https://www.isdambul.com.tr/?ref=${esc(REF.code)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="bs g" data-copy="https://www.isdambul.com.tr/?ref=${esc(REF.code)}">Kopyala</button><button class="bs" id="invsh">Paylaş</button></div></div>`:""}
  <div class="menu">
   <button id="mpay"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Ödemelerim<span class="r">›</span></button>
   <button id="mnot"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Bildirimler<span class="r">›</span></button>
@@ -620,7 +621,7 @@ function renderMe(){const v=$("#v-me");if(!U||!P){v.innerHTML=guestBox("Profilin
   <button id="mout" style="color:#ffb4b4"><svg viewBox="0 0 24 24" style="stroke:#ffb4b4"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Çıkış yap</button>
  </div><p style="text-align:center;color:var(--mute);font-size:.72rem">ISDAMBUL · 18+</p>`;
  const ish=$("#invsh");if(ish)ish.onclick=async()=>{const l="https://www.isdambul.com.tr/?ref="+REF.code,t="ISDAMBUL'da mekâna birlikte gidecek ekip bul. Davet linkimle üye ol:";if(navigator.share){try{await navigator.share({title:"ISDAMBUL",text:t,url:l})}catch(x){}}else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+l),"_blank","noopener")};
- $("#buy").onclick=()=>buySheet();$("#mpay").onclick=paysSheet;$("#mnot").onclick=notifSheet;
+ {const bb=$("#buy");if(bb)bb.onclick=()=>buySheet()}$("#mpay").onclick=paysSheet;$("#mnot").onclick=notifSheet;
  $("#mintro").onclick=()=>{SKIP=false;$("#istart").classList.remove("on");$("#skip").hidden=false;$("#iph").innerHTML="";intro()};
  $("#mout").onclick=async()=>{await sb.auth.signOut();U=null;P=null;notifStart();$("#main").hidden=true;showAuth(false)};
  const up=$("#phup");if(up)up.onclick=async()=>{const fl=$("#phf").files[0];if(!$("#phc").checked)return toast("Önce açık rıza kutusunu işaretle.",true);if(!fl)return toast("Önce bir fotoğraf seç.",true);
@@ -630,22 +631,22 @@ function renderMe(){const v=$("#v-me");if(!U||!P){v.innerHTML=guestBox("Profilin
   const r=await sb.rpc("submit_photo",{p_path:path});if(r.error){up.disabled=false;return toast(terr(r.error),true)}toast("Fotoğrafın gönderildi, inceleniyor.");await loadMe();renderMe()}}
 function welcomeSheet(n){sheet(`<div class="pb done"><div class="ic">✓</div><h3 class="h" style="margin:0 0 6px">Hoş geldin${n?", "+esc(n):""}!</h3><p style="color:var(--mute)">Hesabın hazır. Şimdi bu gece açık odalara göz at ya da kendi odanı kur.</p><button class="bg" data-close>Keşfetmeye başla</button><p><button class="lnk" onclick="closeSheet();tab('me')">Profilimi onaylat</button></p></div>`)}
 
-/* ---- Coin satın alma ---- */
+/* ---- Gold / Platinum üyelik satın alma ---- */
 let PAY=null;function payStop(){if(PAY){clearInterval(PAY.t);clearInterval(PAY.wt);try{if(PAY.ch)sb.removeChannel(PAY.ch)}catch(e){}}PAY=null}
-function buySheet(){if(!U)return showAuth(true);const P_=SITE.packages||[];
- sheet(`<div class="hd"><h3>Coin al</h3><button class="x" data-close>×</button></div><div class="pb"><p style="color:var(--mute);margin:0 0 12px;font-size:.9rem">Bir odaya katılma isteği 20 coin. Oda sahibi reddederse ya da isteğini geri çekersen coinin iade edilir.</p>
- ${P_.map((p,i)=>`<button class="pk${i===1?" best":""}" data-pk="${p.coins}"><span class="coin">${p.coins}</span><div><b>${p.coins} coin</b><small>${Math.floor(p.coins/20)} odaya katılım${i===1?" · En çok tercih edilen":""}</small></div><div class="pr"><s>${tl(p.price)}</s><b>${tl(p.transfer_price)}</b><small style="display:block;font-size:.7rem;color:var(--mute)">havale ile</small></div></button>`).join("")}
- <p style="font-size:.75rem;color:var(--mute);text-align:center">Satın alarak <a href="/mesafeli-satis.html" target="_blank">Mesafeli Satış Sözleşmesi</a>’ni ve <a href="/iade-ve-coin.html" target="_blank">Coin ve iade koşulları</a>’nı kabul edersin.</p></div>`);
- $$("#pn [data-pk]").forEach(b=>b.onclick=()=>methodSheet(+b.dataset.pk))}
-function methodSheet(coins){const pk=(SITE.packages||[]).find(p=>p.coins===coins);let M="havale";
- sheet(`<div class="hd"><h3>${coins} coin</h3><button class="x" data-close>×</button></div><div class="pb">
+function buySheet(hak){if(!U)return showAuth(true);const P_=SITE.packages||[];
+ sheet(`<div class="hd"><h3>${hak?"Ücretsiz hakkını kullandın":"Gold / Platinum üyelik"}</h3><button class="x" data-close>×</button></div><div class="pb"><p style="color:var(--mute);margin:0 0 12px;font-size:.9rem">${hak?"İlk katılma isteğin ücretsizdi. Odalara katılmaya devam etmek için bir üyelik seç.":"Üyelik süresince odalara sınırsız katılma isteği gönderirsin."}</p>
+ ${P_.map((p,i)=>`<button class="pk${i===1?" best":""}" data-pk="${p.plan}"><span class="coin">${p.plan==="aylik"?"P":"G"}</span><div><b>${esc(p.name)}</b><small>${p.days===7?"Haftalık":"Aylık"} · ${p.days} gün sınırsız katılım${i===1?" · En avantajlı":""}</small></div><div class="pr"><s>${tl(p.price)}</s><b>${tl(p.transfer_price)}</b><small style="display:block;font-size:.7rem;color:var(--mute)">havale ile</small></div></button>`).join("")}
+ <p style="font-size:.75rem;color:var(--mute);text-align:center">Sitede alınan üyelik otomatik yenilenmez. Satın alarak <a href="/mesafeli-satis.html" target="_blank">Mesafeli Satış Sözleşmesi</a>’ni ve <a href="/iade-ve-coin.html" target="_blank">Üyelik ve iade koşulları</a>’nı kabul edersin.</p></div>`);
+ $$("#pn [data-pk]").forEach(b=>b.onclick=()=>methodSheet(b.dataset.pk))}
+function methodSheet(plan){const pk=(SITE.packages||[]).find(p=>p.plan===plan);if(!pk)return;let M="havale";const CARD=!!SITE.card_enabled&&pk.card!==false;
+ sheet(`<div class="hd"><h3>${esc(pk.name)} üyelik</h3><button class="x" data-close>×</button></div><div class="pb">
  <button class="pm on" data-m="havale"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10V8l7-4 7 4v2M6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/></svg><div><b>Havale / EFT</b><br><small style="color:var(--mute)">${tl(pk.transfer_price)}</small></div><span class="bdg">%${SITE.transfer_discount||0} indirim</span></button>
- ${SITE.card_enabled?`<button class="pm" data-m="card"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><div><b>Kredi / banka kartı</b><br><small style="color:var(--mute)">${tl(pk.price)} · anında yüklenir</small></div></button>`:""}
+ ${CARD?`<button class="pm" data-m="card"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><div><b>Kredi / banka kartı</b><br><small style="color:var(--mute)">${tl(pk.price)} · anında başlar</small></div></button>`:""}
  <button class="bg" id="pgo" style="margin-top:8px">Havale ile öde · ${tl(pk.transfer_price)}</button><div class="msg" id="pym"></div></div>`);
  $$("#pn [data-m]").forEach(b=>b.onclick=()=>{M=b.dataset.m;$$("#pn [data-m]").forEach(x=>x.classList.toggle("on",x===b));$("#pgo").textContent=M==="card"?"Kartla öde · "+tl(pk.price):"Havale ile öde · "+tl(pk.transfer_price)});
  $("#pgo").onclick=async()=>{const b=$("#pgo");b.disabled=true;
-  if(M==="card"){const r=await sb.rpc("create_card_intent",{p_coins:coins});b.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);return cardSheet(r.data)}
-  const r=await sb.rpc("create_payment",{p_coins:coins});b.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);paySheet(r.data)}}
+  if(M==="card"){const r=await sb.rpc("create_card_intent",{p_plan:plan});b.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);return cardSheet(r.data)}
+  const r=await sb.rpc("create_payment",{p_plan:plan});b.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);paySheet(r.data)}}
 function paySheet(p){const row=(l,v,c)=>`<div><span>${l}</span><b>${esc(v)}</b>${c?`<button class="bs" data-copy="${esc(c)}">Kopyala</button>`:""}</div>`;
  if(p.status==="awaiting"){sheet(`<div class="hd"><h3>Havale bilgileri</h3><button class="x" data-close>×</button></div><div class="pb"><p style="margin:0;color:#ddd6c8">Aşağıdaki hesaba <b>${tl(p.amount)}</b> gönder, açıklamaya referans kodunu yaz.</p>
   <div class="bank">${p.account_holder?row("Alıcı",p.account_holder,p.account_holder):""}${p.bank_name?row("Banka",p.bank_name):""}${row("IBAN",p.iban,(p.iban||"").replace(/\s/g,""))}${row("Tutar",tl(p.amount),String(p.amount).replace(".",","))}${row("Açıklama",p.ref_code,p.ref_code)}</div>
@@ -654,17 +655,17 @@ function paySheet(p){const row=(l,v,c)=>`<div><span>${l}</span><b>${esc(v)}</b>$
   $("#psent").onclick=async()=>{const n=$("#psn").value.trim();if(n.length<3)return msg($("#pym"),"Gönderen hesabın sahibinin adını ve soyadını yaz.",false);
    const r=await sb.rpc("submit_payment",{p_id:p.id,p_sender:n});if(r.error)return msg($("#pym"),terr(r.error),false);p.status="submitted";paySheet(p)};
   $("#pcan").onclick=async()=>{await sb.rpc("cancel_payment",{p_id:p.id});closeSheet()};return}
- if(p.status==="submitted"){sheet(`<div class="pb done"><div class="spin"></div><h3 class="h">Ödemen kontrol ediliyor</h3><p style="color:var(--mute)">Referans ${esc(p.ref_code)} · ${tl(p.amount)}<br>Onaylandığında ${p.coins} coin hesabına otomatik eklenir ve bildirim alırsın. Bu ekranı kapatabilirsin.</p><button class="bo" data-close>Tamam</button></div>`);watchPay(x=>x.id===p.id&&x.status!=="submitted");return}
- if(p.status==="approved"){sheet(`<div class="pb done"><div class="ic">✓</div><h3 class="h" style="margin:0 0 6px">Ödemeniz onaylandı!</h3><p style="color:var(--mute)">${p.coins} coin hesabına eklendi.</p><button class="bg" onclick="closeSheet();tab('home')">Odalara göz at</button></div>`);loadMe().then(()=>{if(TAB==="me")renderMe()});return}
+ if(p.status==="submitted"){sheet(`<div class="pb done"><div class="spin"></div><h3 class="h">Ödemen kontrol ediliyor</h3><p style="color:var(--mute)">Referans ${esc(p.ref_code)} · ${tl(p.amount)}<br>Onaylandığında ${payLbl(p)} hesabında otomatik başlar ve bildirim alırsın. Bu ekranı kapatabilirsin.</p><button class="bo" data-close>Tamam</button></div>`);watchPay(x=>x.id===p.id&&x.status!=="submitted");return}
+ if(p.status==="approved"){sheet(`<div class="pb done"><div class="ic">✓</div><h3 class="h" style="margin:0 0 6px">Ödemeniz onaylandı!</h3><p style="color:var(--mute)">${payLbl(p)} hesabında başladı. Odalara sınırsız katılabilirsin.</p><button class="bg" onclick="closeSheet();tab('home')">Odalara göz at</button></div>`);loadMe().then(()=>{if(TAB==="me")renderMe()});return}
  if(p.status==="rejected"){sheet(`<div class="pb done"><div class="ic" style="background:rgba(255,107,107,.15);color:var(--bad)">!</div><h3 class="h">Ödeme onaylanmadı</h3><p style="color:var(--mute)">${esc(p.admin_note||"Ödemeyi hesabımızda göremedik.")}</p><button class="bo" data-close>Kapat</button></div>`)}}
 function cardSheet(c){const t0=Date.now();
  sheet(`<div class="hd"><h3>Kartla öde</h3><button class="x" data-close>×</button></div><div class="pb">
- <div class="pk" style="pointer-events:none"><span class="coin">${c.coins}</span><div><b>${c.coins} coin</b><small>${Math.floor(c.coins/20)} odaya katılım</small></div><div class="pr"><b>${tl(c.price)}</b></div></div>
+ <div class="pk" style="pointer-events:none"><span class="coin">${c.plan==="aylik"?"P":"G"}</span><div><b>${esc(c.name||"")} üyelik</b><small>${c.plan==="aylik"?30:7} gün sınırsız katılım</small></div><div class="pr"><b>${tl(c.price)}</b></div></div>
  <p style="color:#ddd6c8;font-size:.92rem;margin:4px 0 8px">Açılan ödeme sayfasındaki <b>sipariş notu</b> alanına üyelik e-postanı yapıştır (butona basınca otomatik kopyalanır):</p>
  <div class="bank"><div><b>${esc(c.email||"")}</b><button class="bs" data-copy="${esc(c.email||"")}">Kopyala</button></div></div>
  <button class="bg" id="cgo">Kartla öde · ${tl(c.price)}</button>
  <p style="font-size:.78rem;color:var(--mute);text-align:center;margin:10px 0 0">🔒 Kart bilgilerin 3D Secure ile lisanslı ödeme kuruluşunun güvenli sayfasında alınır, ISDAMBUL'a iletilmez.</p>
- <div id="cw" hidden class="done"><div class="spin"></div><p style="color:var(--mute);font-size:.88rem;margin:0">Ödemen bekleniyor… Tamamlanınca coinlerin otomatik yüklenecek.</p></div></div>`);
+ <div id="cw" hidden class="done"><div class="spin"></div><p style="color:var(--mute);font-size:.88rem;margin:0">Ödemen bekleniyor… Tamamlanınca üyeliğin otomatik başlayacak.</p></div></div>`);
  $("#cgo").onclick=()=>{try{navigator.clipboard.writeText(c.email||"")}catch(x){}const W=480,H=Math.min(780,screen.availHeight-40);
   const w=window.open(c.url,"isdpay",`popup=yes,width=${W},height=${H},left=${Math.max(0,(screen.availWidth-W)/2)},top=${Math.max(0,(screen.availHeight-H)/2)}`);if(!w)location.href=c.url;
   $("#cw").hidden=false;watchPay(x=>/^SHP/.test(x.ref_code||"")&&x.status==="approved"&&new Date(x.created_at).getTime()>t0-60000,w)}}
@@ -674,7 +675,7 @@ function watchPay(match,w){payStop();PAY={t:null,wt:null,ch:null,w:w||null};cons
  PAY.t=setInterval(check,6000);if(w)PAY.wt=setInterval(()=>{if(me.w&&me.w.closed){me.w=null;check();setTimeout(check,3000)}},1000)}
 document.addEventListener("click",async e=>{const c=e.target.closest("[data-copy]");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent="Kopyalandı"}catch(x){c.textContent="Kopyalanamadı"}setTimeout(()=>c.textContent="Kopyala",1500)});
 async function paysSheet(){const r=await sb.rpc("my_payments");const L=r.data||[];const S={awaiting:["Ödeme bekleniyor","wait"],submitted:["Kontrol ediliyor","wait"],approved:["Onaylandı","ok"],rejected:["Reddedildi","no"]};
- sheet(`<div class="hd"><h3>Ödemelerim</h3><button class="x" data-close>×</button></div><div class="pb">${L.length?L.map(p=>`<div class="row" style="margin:0 0 10px" data-pid="${p.id}"><h4>${p.coins} coin · ${tl(p.amount)} <span class="st ${(S[p.status]||["",""])[1]}">${(S[p.status]||[p.status])[0]}</span></h4><div class="m">${esc(p.ref_code)} · ${fmt(p.created_at)}</div></div>`).join(""):'<p class="empty">Henüz ödemen yok.</p>'}</div>`);
+ sheet(`<div class="hd"><h3>Ödemelerim</h3><button class="x" data-close>×</button></div><div class="pb">${L.length?L.map(p=>`<div class="row" style="margin:0 0 10px" data-pid="${p.id}"><h4>${payLbl(p)} · ${tl(p.amount)} <span class="st ${(S[p.status]||["",""])[1]}">${(S[p.status]||[p.status])[0]}</span></h4><div class="m">${esc(p.ref_code)} · ${fmt(p.created_at)}</div></div>`).join(""):'<p class="empty">Henüz ödemen yok.</p>'}</div>`);
  $$("#pn [data-pid]").forEach(el=>el.onclick=()=>{const p=L.find(x=>x.id===el.dataset.pid);if(p)paySheet(p)})}
 
 /* ---- Bildirimler ---- */
