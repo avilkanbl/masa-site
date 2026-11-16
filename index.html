@@ -780,7 +780,7 @@ sbt.disabled=false;
  if(error)return msg(m,terr(error),false);
  msg(m,"Odan yayınlandı. Gelen katılma isteklerini Profilim > Odalarım bölümünden onaylayabilir, onayladığın kişilerle sohbet edebilirsin.",true);e.target.reset();fillDist($("#cd"),"");fillVenues();loadRooms()};
 loadRooms();
-if(sb)sb.auth.onAuthStateChange(()=>loadRooms());
+if(sb)sb.auth.onAuthStateChange(()=>{setTimeout(loadRooms,0)});
 /* ---- Diyaloglar ---- */
 function msg(el,t,ok){el.className="msg "+(ok?"ok":"err");el.textContent=t}
 function tab(reg){$("#lf").hidden=reg;$("#rf").hidden=!reg;$("#tl").setAttribute("aria-selected",!reg);$("#tr").setAttribute("aria-selected",reg);$("#amsg").className="msg"}
@@ -818,7 +818,7 @@ $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#amsg");if(!sb)return 
  msg(m,"Kaydın alındı. E-postana gelen onay bağlantısına tıkladıktan sonra giriş yapabilirsin.",true)};
 $("#lf").onsubmit=async e=>{e.preventDefault();const m=$("#amsg");if(!sb)return msg(m,"Üyelik sistemi henüz açık değil.",false);
  const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]");btn.disabled=true;
- const{error}=await sb.auth.signInWithPassword({email:f.get("e").trim(),password:f.get("p")});btn.disabled=false;
+ let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:f.get("e").trim(),password:f.get("p")}),new Promise(ok=>setTimeout(()=>ok({error:{message:"Failed to fetch"}}),15000))]))}catch(x){error=x}finally{btn.disabled=false}
  if(error)return msg(m,"Giriş yapılamadı: "+terr(error),false);
  e.target.reset();$("#authd").close();if(typeof toast==="function")toast("Giriş yaptın. Hoş geldin!");await refreshNav();if(typeof needOnboarding==="function"&&await needOnboarding())return;openAcc("p")};
 function showWelcome(n){if(typeof openOnboarding==="function"){setTimeout(()=>openOnboarding(),300);return}const d=$("#welcomed");$("#wln").textContent=(n&&String(n).trim()?String(n).trim()+", ":"")+"ISDAMBUL'a hoş geldin. Hesabın hazır.";d.showModal();$("#wph").onclick=()=>{d.close();openAcc("p")};$("#wod").onclick=()=>d.close()}
@@ -1060,7 +1060,7 @@ async function claimRef(u){if(!u||!sb)return;let c=null;try{c=localStorage.getIt
 async function refreshNav(){const u=await user();
  const x=u?`<button class="btn-g" data-auth="account">Profilim</button>`:`<button data-auth="login">Giriş yap</button><button class="btn-g" data-auth="register">Üye ol</button>`;
  $("#navbtn").innerHTML=x;$("#mauth").innerHTML=x;notifStart(u);claimRef(u);if(typeof socialAuth==="function")socialAuth(u)}
-if(sb){refreshNav();sb.auth.onAuthStateChange((ev,ss)=>{if(ev==="SIGNED_OUT")__uLast=null;else if(ss&&ss.user)__uLast=ss.user;refreshNav();if(ev==="PASSWORD_RECOVERY")$("#pwd").showModal()})}
+if(sb){refreshNav();sb.auth.onAuthStateChange((ev,ss)=>{if(ev==="SIGNED_OUT")__uLast=null;else if(ss&&ss.user)__uLast=ss.user;setTimeout(()=>{refreshNav();if(ev==="PASSWORD_RECOVERY")$("#pwd").showModal()},0)})}
 $("#mauth").innerHTML=$("#navbtn").innerHTML;
 /* mobil menü */
 const bg=$("#burger"),mn=$("#mnav");
