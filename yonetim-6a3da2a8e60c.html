@@ -57,6 +57,7 @@ window.sbLock=window.sbLock||(async function(name,acquireTimeout,fn){if(!(naviga
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),acquireTimeout>0?acquireTimeout:10000);
  try{return await navigator.locks.request(name,{mode:"exclusive",signal:ac.signal},async()=>{got=true;clearTimeout(tm);return await fn()})}
  catch(e){if(!got&&e&&e.name==="AbortError")return await fn();throw e}finally{clearTimeout(tm)}});
+try{localStorage.setItem("isd_adm",location.pathname.replace(/^\//,""))}catch(e){}
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{lock:(...a)=>window.sbLock(...a),persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
