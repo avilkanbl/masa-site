@@ -1,6 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>ISDAMBUL</title>
-<script>
-(async()=>{const n=new URLSearchParams(location.search).get('n')||'1';
-const b=await (await fetch(n+'.jpg')).arrayBuffer();
-const T=window.opener||(window.parent!==window?window.parent:null);if(T){T.postMessage({isd:n,buf:b},'https://www.instagram.com',[b]);document.body.textContent='tamam '+n;setTimeout(()=>window.close(),800)}else document.body.textContent='opener yok';})();
-</script>
