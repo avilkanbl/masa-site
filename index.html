@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>/* Mobil tarayıcı: uygulamanın aynısı (isdambul.com.tr/m). Arama motorları ve masaüstü ana siteyi görür. */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("site")==="1"){sessionStorage.setItem("isd_site","1");return}
+if(sessionStorage.getItem("isd_site")==="1"||q.get("src")==="native"||sessionStorage.getItem("native")==="1")return;
+var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|telegram|preview|headless/i.test(u))return;
+if(!/iPhone|iPod|Android.+Mobile|Windows Phone|Mobi/i.test(u))return;
+var h=(location.hash||"").replace("#",""),m={odalar:"odalar","oda-kur":"oda-kur",coin:"uyelik",uyelik:"uyelik",giris:"giris",kayit:"giris",yakinimda:"yakinimda",mekanlar:"mekanlar"};
+location.replace("/m/"+(m[h]||""))}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"></noscript><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1600" imagesrcset="https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1600 1600w" imagesizes="100vw">
 <meta charset="utf-8">
 <script src="/consent.js"></script>
