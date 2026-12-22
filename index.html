@@ -1589,10 +1589,10 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pro
  document.getElementById("vipx").onclick=close;
  d.addEventListener("click",function(e){if(e.target===d)close()});
  document.getElementById("vipgo").onclick=function(){close();location.hash="coin";var c=document.getElementById("elitecard")||document.getElementById("coin");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})};
- setTimeout(function(){try{if(document.documentElement.classList.contains("native"))return;if(sessionStorage.getItem(K))return;
+ setTimeout(function(){try{if(document.documentElement.classList.contains("native"))return;
   var p=document.getElementById("promod");if(p&&p.open)return;
   try{var pk=(SITE.packages||[]).find(function(x){return x.plan==="elite"});if(pk)document.getElementById("vipprice").textContent=tl(pk.transfer_price)}catch(e){}
-  sessionStorage.setItem(K,"1");d.showModal()}catch(e){}},1800);
+  d.showModal()}catch(e){}},1800);
 })();
 </script>
 </body>
