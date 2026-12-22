@@ -215,7 +215,7 @@ body.pg .hero,body.pg .strip,body.pg #tiles,body.pg #isdambul-nedir{display:none
 .tl svg{width:26px;height:26px;stroke:var(--gold-d);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tl b{font-size:1rem;line-height:1.25}
 .tl small{color:var(--mute);font-size:.82rem;line-height:1.35}
-.pk2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:720px}.pack .cl{color:#bdb5a6;font-size:.85rem;margin:-6px 0 6px;letter-spacing:.1em;text-transform:uppercase}
+.pk2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:1080px}.pack .cl{color:#bdb5a6;font-size:.85rem;margin:-6px 0 6px;letter-spacing:.1em;text-transform:uppercase}
 .tl.pr{background:var(--navy);border-color:var(--navy);color:#fff}.tl.pr svg{stroke:var(--gold)}.tl.pr small{color:#bdb5a6}
 /* sosyal */
 .tabs{flex-wrap:wrap}
@@ -336,6 +336,25 @@ button.bch{cursor:pointer}.bch.com{background:#fff3d4;box-shadow:inset 0 0 0 1.5
 .dark .live3{color:#bdb5a6}
 /* native uygulama: mağaza kuralları gereği uygulama içi satış kapalı */
 .nativeonly{display:none}.native .nativeonly{display:block}
+/* Üyelik kutucuk renkleri */
+.dark .pack.gold{background:linear-gradient(160deg,#3a2a08,#1c1405 60%);border:2px solid #d4a72c;box-shadow:0 0 0 1px rgba(255,215,90,.15),0 18px 40px rgba(212,167,44,.18)}
+.dark .pack.gold .amt{color:#f3c64a;text-shadow:0 2px 14px rgba(243,198,74,.35)}
+.pack.gold .btn-g{background:linear-gradient(135deg,#f7d774,#c9961f);color:#2a1d02;border:0}
+.dark .pack.plat{background:linear-gradient(160deg,#2b3038,#14171c 60%);border:2px solid #cfd6de;box-shadow:0 0 0 1px rgba(230,236,242,.15),0 18px 40px rgba(200,210,220,.14)}
+.dark .pack.plat .amt{color:#e9eef3;text-shadow:0 2px 14px rgba(220,230,240,.35)}
+.pack.plat .btn-g{background:linear-gradient(135deg,#f4f7fa,#a9b3bd);color:#1a1f25;border:0}
+.pack.plat .tag{background:linear-gradient(135deg,#f4f7fa,#a9b3bd);color:#1a1f25}
+.dark .pack.elite{background:radial-gradient(120% 90% at 50% 0%,#3b0f5e 0%,#12061d 55%,#07030b 100%);border:2px solid #b14dff;box-shadow:0 0 0 1px rgba(214,140,255,.25),0 0 34px rgba(177,77,255,.45),inset 0 0 30px rgba(177,77,255,.12)}
+.dark .pack.elite .amt{font-size:2.3rem;background:linear-gradient(90deg,#f0c2ff,#c86bff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.pack.elite .tag{background:linear-gradient(90deg,#c86bff,#ff5fd2);color:#fff;box-shadow:0 0 16px rgba(200,107,255,.6)}
+.pack.elite .btn-g{background:linear-gradient(135deg,#c86bff,#7a2cff);color:#fff;border:0;box-shadow:0 0 18px rgba(177,77,255,.55)}
+.pack.elite ul{list-style:none;padding:0;margin:0 0 14px;text-align:left;font-size:.88rem;color:#e6d6f5}
+.pack.elite li{margin:5px 0}.pack.elite li:before{content:"✦ ";color:#d89bff}
+.vipb{display:inline-block;background:linear-gradient(90deg,#c86bff,#ff5fd2);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;box-shadow:0 0 10px rgba(200,107,255,.55)}
+.rq.vip{border:2px solid #d4a72c;border-radius:12px;padding:10px;background:rgba(212,167,44,.08);box-shadow:0 0 14px rgba(212,167,44,.25)}
+.native .pack.elite,.native .webonly{display:none!important}
+#vipd::backdrop{background:rgba(5,0,10,.75);backdrop-filter:blur(3px)}
+
 .native [data-buy],.native .pack .price,.native .hvb.pay,.native .cardp,.native [data-coinbuy]{display:none!important}
 
 /* yazı tipleri */
@@ -493,9 +512,11 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <p class="hvb" id="fwb" hidden><b>Kadın üyelere katılım ücretsiz</b> · Odalara katılmak için üyelik gerekmez.</p>
 <p class="hvb pay"><b>Havale/EFT ile <span id="hdisc">%15</span> indirim</b> · Ödemen onaylandığı anda üyeliğin başlar.</p>
 <div class="grid pk2">
-<div class="card pack"><div class="amt">Gold</div><div class="cl">haftalık üyelik · 7 gün</div><div class="price"><span data-tp="haftalik">169 ₺</span> <s data-lp="haftalik">199 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="haftalik" hidden> · kartla 199 ₺</span> · 7 gün sınırsız katılım</small><button class="btn-g" data-buy="haftalik">Gold üye ol</button></div>
-<div class="card pack best"><span class="tag">En avantajlı</span><div class="amt">Platinum</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="aylik">339 ₺</span> <s data-lp="aylik">399 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="aylik" hidden> · kartla 399 ₺</span> · 30 gün sınırsız katılım</small><button class="btn-g" data-buy="aylik">Platinum üye ol</button></div>
+<div class="card pack gold"><div class="amt">Gold</div><div class="cl">haftalık üyelik · 7 gün</div><div class="price"><span data-tp="haftalik">169 ₺</span> <s data-lp="haftalik">199 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="haftalik" hidden> · kartla 199 ₺</span> · 7 gün sınırsız katılım</small><button class="btn-g" data-buy="haftalik">Gold üye ol</button></div>
+<div class="card pack plat best"><span class="tag">En avantajlı</span><div class="amt">Platinum</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="aylik">339 ₺</span> <s data-lp="aylik">399 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="aylik" hidden> · kartla 399 ₺</span> · 30 gün sınırsız katılım</small><button class="btn-g" data-buy="aylik">Platinum üye ol</button></div>
+<div class="card pack elite webonly" id="elitecard"><span class="tag">YENİ · Sadece web</span><div class="amt">VIP Elite</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="elite">679 ₺</span> <s data-lp="elite">799 ₺</s></div><ul><li>Platinum'un tüm hakları: 30 gün sınırsız katılma isteği</li><li>İsteğin oda sahibinin listesinde <b>en üstte</b>, VIP rozetiyle</li><li>Oda sahibine anında <b>VIP bildirimi</b></li><li>Arkadaş olmadan günde <b>10 kişiye ilk mesaj</b></li><li>Profilinde VIP Elite rozeti</li></ul><small>Havale/EFT ile · yalnızca isdambul.com.tr'de</small><button class="btn-g" data-buy="elite">VIP Elite ol</button></div>
 </div>
+<p class="lead webonly" style="margin-top:8px;font-size:.92rem">⭐ VIP Elite yalnızca web sitesinde sunulur. Katılma kararı her zaman oda sahibine aittir; VIP isteğin sadece listede öne çıkar.</p>
 <p class="lead" style="margin-top:16px;font-size:.92rem">📱 Uygulamada Gold ve Platinum, App Store / Google Play üzerinden otomatik yenilenen abonelik olarak sunulur. Sitede satın alınan üyelik otomatik yenilenmez; süresi bitince dilersen yeniden alırsın.</p>
 <p class="lead" style="margin-top:20px">Fiyatlara KDV dahildir. Üyelik kişiseldir, devredilemez ve nakde çevrilemez. Ayrıntılar için <a href="mesafeli-satis.html" style="color:var(--gold)">Mesafeli Satış Sözleşmesi</a> ve <a href="iade-ve-coin.html" style="color:var(--gold)">Üyelik ve iade koşulları</a> sayfalarına bakabilirsin.</p>
 </div></section>
@@ -869,7 +890,7 @@ async function accRooms(p){
  return head+data.map(r=>{const ap=r.requests.filter(q=>q.status==="approved").length,pe=r.requests.filter(q=>q.status==="pending");
   const st=r.status==="cancelled"?`<span class="st no">İptal edildi</span>`:r.past?`<span class="st">Geçmiş</span>`:`<span class="st ok">Açık</span>`;
   return `<div class="acr"><h4>${esc(r.title)} ${st}</h4><div class="meta">${esc(r.venue)} · ${esc(r.city||"")}, ${esc(r.district||"")}<br>${fmt(r.starts_at)} · ${ap}/${r.seeking_count} kişi onaylandı${pe.length?` · <b>${pe.length} bekleyen istek</b>`:""}</div>
-  ${r.requests.filter(q=>q.status==="pending"||q.status==="approved").map(q=>`<div class="rq"><span>${esc(q.name)} · ${esc(q.gender)}, ${q.age}${q.verified?" · onaylı":""}<br>${stb(q.status)}</span><span class="bt">${q.status==="pending"&&r.status==="open"?`<button type="button" class="btn-g" data-dec="${q.id}:1">Onayla</button><button type="button" data-dec="${q.id}:0">Reddet</button>`:""}${q.status==="approved"&&r.status==="open"?`<button type="button" data-rm="${q.id}">Çıkar</button>`:""}</span></div>`).join("")||`<p class="meta" style="margin:8px 0 0">Henüz katılma isteği yok.</p>`}
+  ${r.requests.filter(q=>q.status==="pending"||q.status==="approved").map(q=>`<div class="rq${q.elite?" vip":""}"><span>${q.elite?'<span class="vipb">VIP</span> ':""}${esc(q.name)} · ${esc(q.gender)}, ${q.age}${q.verified?" · onaylı":""}<br>${stb(q.status)}</span><span class="bt">${q.status==="pending"&&r.status==="open"?`<button type="button" class="btn-g" data-dec="${q.id}:1">Onayla</button><button type="button" data-dec="${q.id}:0">Reddet</button>`:""}${q.status==="approved"&&r.status==="open"?`<button type="button" data-rm="${q.id}">Çıkar</button>`:""}</span></div>`).join("")||`<p class="meta" style="margin:8px 0 0">Henüz katılma isteği yok.</p>`}
   <div class="bt" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${r.status!=="cancelled"?`<button type="button" class="btn-g" data-chat="${r.id}">Sohbet</button>`:""}${r.status==="open"&&!r.past?`<button type="button" data-cancel="${r.id}">Odayı iptal et</button>`:""}</div></div>`}).join("")}
 async function accChats(){
  const{data,error}=await sb.rpc("my_chats");if(error)throw error;
@@ -905,10 +926,10 @@ $("#accb").addEventListener("click",async e=>{const b=e.target.closest("button,a
   if(r.error){b.disabled=false;return msg(m,"Gönderilemedi: "+terr(r.error),false)}
   msg(m,"Fotoğrafın gönderildi. İnceleme sonucu hesabına yansıyacak.",true);openAcc()}});
 /* ---- Gold / Platinum üyelik satın alma ---- */
-const payLbl=p=>p.plan?(p.name||(p.plan==="haftalik"?"Gold":"Platinum"))+" üyelik":(p.coins+" coin");
+const payLbl=p=>p.plan?(p.name||({haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"}[p.plan]||p.plan))+" üyelik":(p.coins+" coin");
 let SITE={transfer_discount:15,packages:[{plan:"haftalik",name:"Gold",days:7,price:199,transfer_price:169.15},{plan:"aylik",name:"Platinum",days:30,price:399,transfer_price:339.15}],iban:"",account_holder:"",bank_name:"",company_info:""};
 const tl=n=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2})+" ₺";
-async function loadSite(){if(!sb)return;try{const{data,error}=await sb.rpc("site_info");if(error||!data)return;SITE=data;
+async function loadSite(){if(!sb)return;try{const{data,error}=await sb.rpc("site_info");if(error||!data)return;SITE=data;if(data.web_packages&&!document.documentElement.classList.contains("native"))SITE.packages=data.web_packages;
  (SITE.packages||[]).forEach(p=>{const a=document.querySelector(`[data-tp="${p.plan}"]`),b=document.querySelector(`[data-lp="${p.plan}"]`);if(a)a.textContent=tl(p.transfer_price);if(b){b.textContent=tl(p.price);b.hidden=Number(p.price)===Number(p.transfer_price)}});
  $("#hdisc").textContent="%"+(SITE.transfer_discount||0);
  document.querySelectorAll(".cardp").forEach(e=>{const pk=(SITE.packages||[]).find(p=>p.plan===e.dataset.cardp);e.hidden=!SITE.card_enabled||!pk||pk.card===false});$("#cinfo").textContent=SITE.company_info||"";$("#fwb").hidden=!SITE.free_for_women;drawRooms()}catch(e){}}
@@ -919,7 +940,7 @@ $("#payd").addEventListener("close",payClose);
 async function openPlans(hak){if(document.documentElement.classList.contains("native"))return;if(!sb)return;const u=await user();
  if(!u){tab(true);$("#authd").showModal();msg($("#amsg"),"Üye olmak için önce ücretsiz hesap aç ya da giriş yap.",true);return}
  payClose();$("#pym").className="msg";$("#pyt").textContent=hak?"Ücretsiz hakkını kullandın":"Gold / Platinum üyelik";
- $("#pyb").innerHTML=`${hak?`<p style="margin:0 0 12px;color:var(--mute)">İlk katılma isteğin ücretsizdi. Odalara katılmaya devam etmek için bir üyelik seç.</p>`:""}`+(SITE.packages||[]).map(p=>`<div class="pmeth" data-buy="${p.plan}" style="cursor:pointer"><div style="flex:1"><b>${esc(p.name)}</b> <span style="font-size:.85rem;color:var(--mute)">· ${p.days===7?"haftalık":"aylık"} · ${p.days} gün sınırsız katılım</span><br><span style="font-size:.85rem;color:var(--mute)">Havale/EFT ile ${tl(p.transfer_price)}${SITE.card_enabled&&p.card!==false?` · kartla ${tl(p.price)}`:""}</span></div><span class="bd">${p.plan==="aylik"?"En avantajlı":tl(p.price)}</span></div>`).join("")+`<p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Satın alarak <a href="mesafeli-satis.html" target="_blank" rel="noopener">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="iade-ve-coin.html" target="_blank" rel="noopener">Üyelik ve iade koşulları</a>'nı kabul etmiş olursun.</p>`;
+ $("#pyb").innerHTML=`${hak?`<p style="margin:0 0 12px;color:var(--mute)">İlk katılma isteğin ücretsizdi. Odalara katılmaya devam etmek için bir üyelik seç.</p>`:""}`+(SITE.packages||[]).map(p=>`<div class="pmeth" data-buy="${p.plan}" style="cursor:pointer"><div style="flex:1"><b>${esc(p.name)}</b> <span style="font-size:.85rem;color:var(--mute)">· ${p.days===7?"haftalık":"aylık"} · ${p.days} gün sınırsız katılım${p.plan==="elite"?" · VIP öncelik + günde 10 ilk mesaj":""}</span><br><span style="font-size:.85rem;color:var(--mute)">Havale/EFT ile ${tl(p.transfer_price)}${SITE.card_enabled&&p.card!==false?` · kartla ${tl(p.price)}`:""}</span></div><span class="bd"${p.plan==="elite"?' style="background:linear-gradient(90deg,#c86bff,#ff5fd2);color:#fff"':""}>${p.plan==="aylik"?"En avantajlı":p.plan==="elite"?"VIP":tl(p.price)}</span></div>`).join("")+`<p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Satın alarak <a href="mesafeli-satis.html" target="_blank" rel="noopener">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="iade-ve-coin.html" target="_blank" rel="noopener">Üyelik ve iade koşulları</a>'nı kabul etmiş olursun.</p>`;
  $("#pyb").onclick=null;if(!$("#payd").open)$("#payd").showModal()}
 async function openBuy(plan){if(document.documentElement.classList.contains("native"))return;const pk=(SITE.packages||[]).find(p=>p.plan===plan);if(!pk)return;
  if(!sb)return;const u=await user();
@@ -940,7 +961,7 @@ async function openBuy(plan){if(document.documentElement.classList.contains("nat
   const r=await sb.rpc("create_payment",{p_plan:plan});b.disabled=false;
   if(r.error)return msg($("#pym"),terr(r.error),false);payStep(r.data)}}
 function cardStep(c){$("#pym").className="msg";$("#pyt").textContent="Kartla ödeme";const t0=Date.now();
- $("#pyb").innerHTML=`<div class="psum"><div><b>${esc(c.name||"")} üyelik</b><br><span style="color:var(--mute);font-size:.88rem">${c.plan==="aylik"?30:7} gün sınırsız katılım</span></div><div class="pc"><b>${tl(c.price)}</b></div></div>
+ $("#pyb").innerHTML=`<div class="psum"><div><b>${esc(c.name||"")} üyelik</b><br><span style="color:var(--mute);font-size:.88rem">${c.plan==="haftalik"?7:30} gün sınırsız katılım</span></div><div class="pc"><b>${tl(c.price)}</b></div></div>
  <ol class="csteps"><li>Açılan ödeme penceresindeki <b>sipariş notu</b> alanına üyelik e-postanı yapıştır (butona basınca otomatik kopyalanır):<div class="cmail"><b>${esc(c.email||"")}</b><button type="button" data-copy="${esc(c.email||"")}">Kopyala</button></div></li>
  <li>Kart bilgilerinle ödemeyi tamamla.</li><li>Ödeme onaylanınca ${esc(c.name||"")} üyeliğin <b>otomatik</b> başlar.</li></ol>
  <button type="button" class="btn-g" id="cgo" style="width:100%;margin-top:6px">Kartla öde · ${tl(c.price)}</button>
@@ -1229,7 +1250,7 @@ async function pullDM(full){if(!DM||DM.busy)return;DM.busy=true;const id=DM.id;
   const x=r.data;SO.me=x.me;const log=$("#dmlog");
   if(full){$("#dmh").innerHTML=`<div class="pc" style="border:0;padding:0 0 8px">${av(x.other.name,x.other.avatar,40)}<div class="pi"><b id="dmt" class="pl" data-prof="${x.other.id}">${esc(x.other.name)}${vb(x.other.verified)}</b><span>Özel mesaj</span></div></div>`;signAll($("#dmh"));
    log.innerHTML=x.messages.length?"":'<p class="empty" id="dmempty">Henüz mesaj yok. İlk mesajı sen yaz. Güvenliğin için kişisel bilgilerini paylaşmadan önce düşün.</p>';
-   $("#dmi").disabled=!x.can_send;$("#dmf button").disabled=!x.can_send;if(!x.can_send)msg($("#dmm"),"Mesaj göndermek için arkadaş olmanız gerekir.",false)}
+   $("#dmi").disabled=!x.can_send;$("#dmf button").disabled=!x.can_send;if(!x.can_send)msg($("#dmm"),window.MYC&&window.MYC.elite?"İlk mesajını gönderdin ya da bugünkü 10 hakkın doldu; karşı taraf cevap verince sohbet açılır.":"Mesaj göndermek için arkadaş olmanız gerekir. VIP Elite üyeler arkadaş olmadan da ilk mesajı atabilir.",false)}
   const atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<80;
   x.messages.forEach(m=>{if(m.id<=DM.last)return;DM.last=m.id;log.insertAdjacentHTML("beforeend",`<div class="cm${m.mine?" me":""}"><div class="cb">${esc(m.body)}<time>${new Date(m.created_at).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</time></div></div>`)});
   if(x.messages.length){const em=$("#dmempty");if(em)em.remove()}
@@ -1262,8 +1283,9 @@ async function openProfile(uid){if(uid===SO.me){const d=$("#prd");if(d.open)d.cl
  PR={id:uid};const d=$("#prd");d.classList.add("bprd");$("#prb").innerHTML='<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
  const u=await user();if(!u){$("#prb").innerHTML='<p>Profilleri görmek için giriş yap.</p>';return}SO.me=u.id;if(uid===u.id)return openProfile(uid);
  const r=await sb.rpc("user_profile",{p_user:uid});if(!PR||PR.id!==uid)return;if(r.error){$("#prb").innerHTML=err(r.error);return}const p=r.data;
- const act={none:`<button type="button" class="btn-g" data-fr="${p.id}">Arkadaş ekle</button>`,sent:`<button type="button" data-frm="${p.id}" data-c="1">İsteği geri çek</button>`,
-  received:`<button type="button" class="btn-g" data-fa="${p.id}">Kabul et</button><button type="button" data-fd="${p.id}">Reddet</button>`,friends:`<button type="button" class="btn-g" data-dm="${p.id}">Mesaj gönder</button><button type="button" data-frm="${p.id}">Arkadaşlıktan çıkar</button>`}[p.state]||"";
+ const vdm=window.MYC&&window.MYC.elite&&p.state!=="friends"?`<button type="button" data-dm="${p.id}" style="border-color:#b14dff;color:#e2b6ff">⭐ VIP ilk mesaj</button>`:"";
+ const act={none:`<button type="button" class="btn-g" data-fr="${p.id}">Arkadaş ekle</button>${vdm}`,sent:`<button type="button" data-frm="${p.id}" data-c="1">İsteği geri çek</button>${vdm}`,
+  received:`<button type="button" class="btn-g" data-fa="${p.id}">Kabul et</button><button type="button" data-fd="${p.id}">Reddet</button>${vdm}`,friends:`<button type="button" class="btn-g" data-dm="${p.id}">Mesaj gönder</button><button type="button" data-frm="${p.id}">Arkadaşlıktan çıkar</button>`}[p.state]||"";
  $("#prb").innerHTML=bumble(p)+`<div class="pacts">${act}</div><div class="bwrap"><h4 class="sh" style="font-size:1.05rem">Paylaşımlar</h4>${p.open?(p.posts.length?p.posts.map(postHtml).join(""):`<p class="empty">Henüz paylaşım yok.</p>`):`<div class="lock">🔒 Fotoğraflar ve paylaşımlar yalnızca arkadaşlara açık. Arkadaşlık isteğin kabul edilince birbirinizin fotoğraflarını görebilir ve mesajlaşabilirsiniz.</div>`}<p style="margin-top:14px"><button type="button" class="lnk" data-urep="${p.id}" data-n="${esc(p.name)}">⚑ Şikâyet et / engelle</button></p></div>`;
  signAll($("#prb"))}
 
@@ -1544,6 +1566,34 @@ async function promoCheck(){if(busy)return;busy=true;try{
 document.getElementById("promox").onclick=()=>document.getElementById("promod").close();
 document.getElementById("promogo").onclick=()=>{document.getElementById("promod").close();location.hash="odalar";const o=document.getElementById("odalar");if(o)o.scrollIntoView({behavior:"smooth"})};
 sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")promoCheck()});promoCheck();})();
+</script>
+<dialog id="vipd" style="border:0;border-radius:24px;padding:0;max-width:430px;width:92vw;background:#07030b;color:#f6ecff;box-shadow:0 0 0 2px #b14dff,0 0 60px rgba(177,77,255,.55),0 30px 80px rgba(0,0,0,.7)">
+<div style="position:relative;padding:34px 26px 24px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#4a1275 0%,#14061f 55%,#07030b 100%)">
+<button type="button" id="vipx" aria-label="Kapat" style="position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(216,155,255,.45);background:rgba(0,0,0,.35);color:#f0d9ff;font-size:20px;line-height:1;cursor:pointer">×</button>
+<div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 12px;border-radius:99px;background:linear-gradient(90deg,#c86bff,#ff5fd2);color:#fff;box-shadow:0 0 18px rgba(200,107,255,.6)">YENİ · SADECE WEB'DE</div>
+<div style="font-family:'Playfair Display',Georgia,serif;font-size:40px;font-weight:700;margin:14px 0 4px;background:linear-gradient(90deg,#f0c2ff,#c86bff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent">VIP Elite</div>
+<div style="font-size:15px;color:#d9c3ee;margin-bottom:16px">Gecenin en çok görünen üyesi ol.</div>
+<ul style="list-style:none;padding:0;margin:0 0 18px;text-align:left;font-size:15px;line-height:1.5">
+<li style="margin:8px 0">👑 Katılma isteğin oda sahibinin listesinde <b>en üstte</b>, altın çerçeve ve VIP rozetiyle</li>
+<li style="margin:8px 0">⚡ Oda sahibine anında <b>VIP bildirimi</b> gider</li>
+<li style="margin:8px 0">💬 Arkadaş olmadan günde <b>10 kişiye ilk mesaj</b>; cevap gelirse sohbet açılır</li>
+<li style="margin:8px 0">✨ 30 gün sınırsız katılma isteği · Platinum'un tüm hakları</li>
+</ul>
+<div style="font-size:15px;margin-bottom:16px"><s style="opacity:.6">799 ₺</s> <b style="font-size:24px;color:#ffd36e" id="vipprice">679 ₺</b> <span style="font-size:13px;color:#cdb6e2">havale/EFT ile · 30 gün</span></div>
+<button type="button" id="vipgo" style="width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:16px;background:linear-gradient(135deg,#c86bff,#7a2cff);color:#fff;box-shadow:0 0 22px rgba(177,77,255,.6);cursor:pointer">VIP Elite'i incele</button>
+<p style="margin:12px 0 0;font-size:12px;color:#a993bf">Katılma kararı her zaman oda sahibine aittir.</p>
+</div></dialog>
+<script>
+(function(){var d=document.getElementById("vipd"),K="isd_vip_seen";
+ function close(){try{d.close()}catch(e){}}
+ document.getElementById("vipx").onclick=close;
+ d.addEventListener("click",function(e){if(e.target===d)close()});
+ document.getElementById("vipgo").onclick=function(){close();location.hash="coin";var c=document.getElementById("elitecard")||document.getElementById("coin");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})};
+ setTimeout(function(){try{if(document.documentElement.classList.contains("native"))return;if(localStorage.getItem(K))return;
+  var p=document.getElementById("promod");if(p&&p.open)return;
+  try{var pk=(SITE.packages||[]).find(function(x){return x.plan==="elite"});if(pk)document.getElementById("vipprice").textContent=tl(pk.transfer_price)}catch(e){}
+  localStorage.setItem(K,"1");d.showModal()}catch(e){}},1800);
+})();
 </script>
 </body>
 </html>
