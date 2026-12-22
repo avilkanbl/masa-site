@@ -1513,5 +1513,37 @@ var INAPP=(function(){let v=false;try{v=NATIVE||new URLSearchParams(location.sea
  window.tabBadge=function(){var b=document.getElementById("tbdm");if(!b)return;var n=0;try{n=(NT.items||[]).filter(function(x){return !x.read&&x.kind==="dm"}).length}catch(e){}b.hidden=!n;b.textContent=n>9?"9+":n};
  addEventListener("hashchange",act);act();setInterval(window.tabBadge,5000)})();
 </script>
+
+<dialog id="promod" style="border:0;border-radius:22px;padding:0;max-width:420px;width:92vw;background:#140709;color:#fff6ea;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+<div style="padding:34px 28px 26px;text-align:center;background:radial-gradient(circle at 50% 0,#7a0f24 0,#140709 70%)">
+<div style="font-size:54px;line-height:1">🎉</div>
+<div style="font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:700;margin:10px 0 6px">Tebrikler!</div>
+<div id="promot" style="font-size:20px;font-weight:800;color:#f2d48f;margin-bottom:10px"></div>
+<p id="promop" style="margin:0 0 18px;line-height:1.55;color:#eadfd3;font-size:15.5px"></p>
+<div style="background:rgba(242,212,143,.1);border:1px solid rgba(242,212,143,.35);border-radius:14px;padding:12px 14px;font-size:14px;color:#f2d48f;margin-bottom:20px">📱 Uygulamamız çok yakında App Store ve Google Play'de! Yerini şimdiden al.</div>
+<button type="button" id="promogo" style="width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:16px;background:#f2d48f;color:#140709;cursor:pointer">Odalara göz at</button>
+<button type="button" id="promox" style="margin-top:10px;background:none;border:0;color:#c9bdb0;font:inherit;font-size:14px;cursor:pointer">Kapat</button>
+</div></dialog>
+<script>
+(function(){if(typeof sb==="undefined"||!sb)return;let busy=false;
+async function promoCheck(){if(busy)return;busy=true;try{
+ const{data:{session}}=await sb.auth.getSession();if(!session)return;const uid=session.user.id,key="isd_promo_seen_"+uid;
+ try{if(localStorage.getItem(key))return}catch(e){}
+ await new Promise(r=>setTimeout(r,1500));
+ const p=await sb.from("profiles").select("gender,created_at").eq("id",uid).maybeSingle();const g=p.data&&p.data.gender;if(!g)return;
+ let title,body;
+ if(g==="Kadın"){if(!p.data.created_at||Date.now()-new Date(p.data.created_at).getTime()>36e5*24)return;
+  title="ISDAMBUL'a hoş geldin";body="Kadınlar için her şey ücretsiz. Gideceğin mekânı seç, bir odaya katıl ya da kendi odanı kur; yeni arkadaşlarla tanış.";}
+ else{const r=await sb.rpc("my_promo500");if(r.error||!r.data||!r.data.got)return;
+  const u=r.data.until?new Date(r.data.until).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}):"";
+  title="1 ay ücretsiz Gold üyelik kazandın!";body="İlk 500 kullanıcıdan birisin."+(u?" Gold üyeliğin "+u+" tarihine kadar aktif;":"")+" odalara sınırsız katılabilir, mekânlarda kim var görebilirsin. Ekibini kur, yeni arkadaşlarla tanış.";}
+ document.getElementById("promot").textContent=title;document.getElementById("promop").textContent=body;
+ const d=document.getElementById("promod");try{localStorage.setItem(key,"1")}catch(e){}
+ if(!d.open)d.showModal();
+}finally{busy=false}}
+document.getElementById("promox").onclick=()=>document.getElementById("promod").close();
+document.getElementById("promogo").onclick=()=>{document.getElementById("promod").close();location.hash="odalar";const o=document.getElementById("odalar");if(o)o.scrollIntoView({behavior:"smooth"})};
+sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")promoCheck()});promoCheck();})();
+</script>
 </body>
 </html>
