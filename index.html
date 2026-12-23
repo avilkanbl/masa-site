@@ -848,17 +848,17 @@ $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#amsg");if(!sb)return 
  const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]");
  if(!adult(f.get("b")))return msg(m,"Üye olmak için 18 yaşını doldurmuş olmalısın.",false);
  btn.disabled=true;msg(m,"Kaydın oluşturuluyor…",true);
- const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),marketing:!!f.get("m")}}});
+ const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+"/dogrulandi.html",data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),marketing:!!f.get("m")}}});
  btn.disabled=false;
  if(error)return msg(m,"Kayıt yapılamadı: "+terr(error),false);
  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return msg(m,"Bu e-posta ile zaten bir hesap var. Giriş yap sekmesini kullan.",false);
  e.target.reset();
  if(data.session){$("#authd").close();await refreshNav();loadRooms();showWelcome(f.get("n"));return}
- msg(m,"Kaydın alındı. E-postana gelen onay bağlantısına tıkladıktan sonra giriş yapabilirsin.",true)};
+ msg(m,"Son bir adım: "+f.get("e").trim()+" adresine doğrulama bağlantısı gönderdik. Bağlantıya tıkla, sonra giriş yap. (Gelmediyse spam klasörüne bak.)",true)};
 $("#lf").onsubmit=async e=>{e.preventDefault();const m=$("#amsg");if(!sb)return msg(m,"Üyelik sistemi henüz açık değil.",false);
  const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]");btn.disabled=true;
  let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:f.get("e").trim(),password:f.get("p")}),new Promise(ok=>setTimeout(()=>ok({error:{message:"Failed to fetch"}}),15000))]))}catch(x){error=x}finally{btn.disabled=false}
- if(error)return msg(m,"Giriş yapılamadı: "+terr(error),false);
+ if(error){if(/not confirmed/i.test(error.message||"")){sb.auth.resend({type:"signup",email:f.get("e").trim(),options:{emailRedirectTo:location.origin+"/dogrulandi.html"}}).catch(()=>{});return msg(m,"E-postanı henüz doğrulamadın. Doğrulama bağlantısını tekrar gönderdik; bağlantıya tıkla, sonra giriş yap.",true)}return msg(m,"Giriş yapılamadı: "+terr(error),false)}
  e.target.reset();$("#authd").close();if(typeof toast==="function")toast("Giriş yaptın. Hoş geldin!");await refreshNav();if(typeof needOnboarding==="function"&&await needOnboarding())return;openAcc("p")};
 function showWelcome(n){if(typeof openOnboarding==="function"){setTimeout(()=>openOnboarding(),300);return}const d=$("#welcomed");$("#wln").textContent=(n&&String(n).trim()?String(n).trim()+", ":"")+"ISDAMBUL'a hoş geldin. Hesabın hazır.";d.showModal();$("#wph").onclick=()=>{d.close();openAcc("p")};$("#wod").onclick=()=>d.close()}
 async function myProfile(){const u=await user();if(!u)return null;const{data}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();return data}
