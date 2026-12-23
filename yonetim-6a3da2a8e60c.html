@@ -73,12 +73,32 @@ async function boot(){
  const{data}=await sb.auth.getSession();const u=data.session&&data.session.user;
  if(!u)return loginView();
  $("#who").textContent=u.email;$("#out").hidden=false;
+ let acct=false;try{acct=await rpc("is_admin_account")}catch(e){}
+ if(acct){const a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(!a.data||a.data.currentLevel!=="aal2")return mfaView()}
  let ok=false;try{ok=await rpc("is_admin")}catch(e){}
  if(!ok){app.innerHTML=`<div class="login card"><h2>Yetkisiz</h2><p class="mute">Bu hesabın (${esc(u.email)}) admin yetkisi yok.</p><button id="o2">Farklı hesapla gir</button></div>`;$("#o2").onclick=logout;return}
  render();watchPayments()}
 function loginView(){app.innerHTML=`<form class="login card" id="lf"><h2 style="margin-top:0;font-family:Georgia,serif">Admin girişi</h2><label>E-posta<input type="email" name="e" required autocomplete="email"></label><label>Şifre<input type="password" name="p" required autocomplete="current-password"></label><button class="g" type="submit">Giriş yap</button><p class="msg" id="lm"></p></form>`;
  $("#lf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const{error}=await sb.auth.signInWithPassword({email:f.get("e").trim(),password:f.get("p")});
   if(error){const m=$("#lm");m.className="msg err";m.textContent="Giriş yapılamadı: "+error.message;return}boot()}}
+
+/* İki adımlı doğrulama (Google Authenticator vb.) — yönetici paneli için zorunlu */
+async function mfaView(){
+ const fl=await sb.auth.mfa.listFactors();const f=(fl.data&&fl.data.totp||[]).find(x=>x.status==="verified");
+ if(f){app.innerHTML=`<form class="login card" id="mf"><h2 style="margin-top:0;font-family:Georgia,serif">İki adımlı doğrulama</h2><p class="mute">Doğrulama uygulamandaki (Google Authenticator vb.) 6 haneli kodu yaz.</p><label>Kod<input name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus></label><button class="g" type="submit">Doğrula</button><p class="msg" id="mm"></p><p><button type="button" id="mo">Çıkış</button></p></form>`;
+  $("#mo").onclick=logout;
+  $("#mf").onsubmit=async e=>{e.preventDefault();const c=new FormData(e.target).get("c").replace(/\D/g,"");const r=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:c});if(r.error){const m=$("#mm");m.className="msg err";m.textContent="Kod hatalı: "+r.error.message;return}boot()};return}
+ // Kurulum
+ for(const x of (fl.data&&fl.data.all||[]).filter(x=>x.status!=="verified")){try{await sb.auth.mfa.unenroll({factorId:x.id})}catch(e){}}
+ const en=await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"ISDAMBUL yönetim "+Date.now()});
+ if(en.error){app.innerHTML=`<div class="login card"><h2>Hata</h2><p class="mute">${esc(en.error.message)}</p></div>`;return}
+ const t=en.data.totp;
+ app.innerHTML=`<form class="login card" id="me"><h2 style="margin-top:0;font-family:Georgia,serif">Yönetici güvenliği: iki adımlı doğrulama</h2>
+ <p class="mute">Hesabın çalınsa bile panele kimse giremesin diye bir kerelik kurulum. Telefonuna <b>Google Authenticator</b> (veya Microsoft Authenticator) uygulamasını kur, <b>+</b> ile QR kodu okut, uygulamanın gösterdiği 6 haneli kodu aşağıya yaz.</p>
+ <div style="background:#fff;padding:10px;border-radius:12px;width:220px;margin:10px auto"><img src="${t.qr_code}" alt="QR kod" style="width:200px;height:200px;display:block"></div>
+ <p class="mute" style="font-size:.8rem;word-break:break-all">QR okutamıyorsan bu anahtarı elle gir: <b>${esc(t.secret)}</b></p>
+ <label>6 haneli kod<input name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="g" type="submit">Kurulumu tamamla</button><p class="msg" id="mm"></p></form>`;
+ $("#me").onsubmit=async e=>{e.preventDefault();const c=new FormData(e.target).get("c").replace(/\D/g,"");const r=await sb.auth.mfa.challengeAndVerify({factorId:en.data.id,code:c});if(r.error){const m=$("#mm");m.className="msg err";m.textContent="Kod hatalı: "+r.error.message;return}boot()}}
 async function logout(){await sb.auth.signOut();location.reload()}
 $("#out").onclick=e=>{e.preventDefault();logout()};
 
