@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>/* Eski şifre yenileme bağlantıları */(function(){var h=location.hash||"";if(/type=recovery|error_code=otp_expired/.test(h))location.replace("/sifre-yenile.html"+h)})();</script>
+
 <script>/* Kayıt kaynağı (ilk temas, 30 gün) */(function(){try{var q=new URLSearchParams(location.search),r=document.referrer,h="";try{h=r?new URL(r).hostname:""}catch(e){}var s=q.get("utm_source")||q.get("ref")||(q.get("gclid")||q.get("gbraid")||q.get("wbraid")?"google_ads":"")||(q.get("ttclid")?"tiktok":"")||(q.get("fbclid")?"facebook":"")||(q.get("qr")?"qr":"");if(!s&&h&&!/(^|\.)isdambul\.com\.tr$/.test(h))s=h.replace(/^www\./,"");if(!s)return;var o=JSON.parse(localStorage.getItem("isd_src")||"null");if(o&&Date.now()-o.t<2592e6)return;localStorage.setItem("isd_src",JSON.stringify({s:s.slice(0,40),m:(q.get("utm_medium")||"").slice(0,30),c:(q.get("utm_campaign")||q.get("qr")||"").slice(0,60),lp:location.pathname.slice(0,80),t:Date.now()}))}catch(e){}})();</script>
 
 <script>/* Mobil tarayıcı: uygulamanın aynısı (isdambul.com.tr/m). Arama motorları ve masaüstü ana siteyi görür. */
@@ -1117,7 +1119,7 @@ mn.addEventListener("click",e=>{if(e.target.closest("a")||e.target.closest("butt
 $("#forgot").onclick=async e=>{e.preventDefault();const m=$("#amsg"),em=$("#lf [name=e]").value.trim();
  if(!sb)return msg(m,"Üyelik sistemi henüz açık değil.",false);
  if(!em)return msg(m,"Önce e-posta adresini yaz.",false);
- const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+ const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/sifre-yenile.html"});
  msg(m,error?"Gönderilemedi: "+terr(error):"Şifre yenileme bağlantısı e-postana gönderildi.",!error)};
 $("#pf").onsubmit=async e=>{e.preventDefault();const m=$("#pmsg");
  const{error}=await sb.auth.updateUser({password:new FormData(e.target).get("p")});

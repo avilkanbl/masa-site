@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Şifreni yenile | ISDAMBUL</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d0709;color:#f6e9ec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;box-sizing:border-box}
+.c{max-width:420px;width:100%;background:#1b0e12;border:1px solid #3a1c24;border-radius:24px;padding:32px 26px;text-align:center}
+.i{font-size:52px}h1{font-size:25px;margin:10px 0 8px}p{color:#cfbcbf;line-height:1.55;margin:0 0 18px}
+label{display:block;text-align:left;font-size:13px;color:#cfbcbf;margin:14px 0 6px}
+input{width:100%;box-sizing:border-box;background:#0d0709;border:1px solid #3a1c24;border-radius:14px;color:#f6e9ec;font-size:16px;padding:14px}
+input:focus{outline:none;border-color:#d6b676}
+button,a.b{display:block;width:100%;box-sizing:border-box;background:#a3122a;color:#fff;border:0;text-decoration:none;font-weight:700;font-size:16px;border-radius:14px;padding:14px;margin-top:20px;cursor:pointer}
+button[disabled]{opacity:.6}
+a.s{display:block;color:#d6b676;margin-top:14px;text-decoration:none}
+.m{margin-top:14px;font-size:14px;color:#ff9aa8;min-height:20px}
+</style></head><body>
+<div class="c" id="c"><div class="i">⏳</div><h1>Bağlantı kontrol ediliyor…</h1><p>Bir saniye…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+var C=document.getElementById('c'),mob=/Mobi|Android|iPhone/i.test(navigator.userAgent),home=mob?'/m/':'/';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function msg(icon,h,p,btn){C.innerHTML='<div class="i">'+icon+'</div><h1>'+h+'</h1><p>'+p+'</p>'+(btn||'<a class="b" href="'+(mob?'/m/giris':'/#giris')+'">Giriş ekranına git</a>')+'<a class="s" href="/">Ana sayfaya git</a>'}
+var hp=new URLSearchParams((location.hash||'').replace(/^#/,'')),qp=new URLSearchParams(location.search);
+var err=hp.get('error_description')||qp.get('error_description');
+if(err){msg('⚠️','Bağlantının süresi dolmuş','Bu şifre yenileme bağlantısı kullanılmış ya da süresi geçmiş. Giriş ekranındaki "Şifremi unuttum" ile yeni bağlantı isteyebilirsin.');return}
+if(!window.supabase){msg('⚠️','Sayfa yüklenemedi','İnternet bağlantını kontrol edip sayfayı yenile.');return}
+var sb=supabase.createClient('https://pxfeaepuwuagwbgqxpqe.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4ZmVhZXB1d3VhZ3diZ3F4cHFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNDYwMzUsImV4cCI6MjEwOTgyMjAzNX0.nc2irS2C0e_8A2v-AoTZ9G08XQ7u-Sa_kuJRFgjUOwM',{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'implicit'}});
+function form(){
+  C.innerHTML='<div class="i">🔑</div><h1>Yeni şifreni belirle</h1><p>En az 8 karakterli yeni bir şifre yaz.</p>'+
+  '<form id="f"><label for="p1">Yeni şifre</label><input id="p1" type="password" autocomplete="new-password" minlength="8" required>'+
+  '<label for="p2">Yeni şifre (tekrar)</label><input id="p2" type="password" autocomplete="new-password" minlength="8" required>'+
+  '<button id="go" type="submit">Şifreyi kaydet</button><div class="m" id="m" role="alert"></div></form>';
+  document.getElementById('f').onsubmit=function(e){
+    e.preventDefault();var a=document.getElementById('p1').value,b=document.getElementById('p2').value,M=document.getElementById('m'),B=document.getElementById('go');
+    if(a.length<8){M.textContent='Şifre en az 8 karakter olmalı.';return}
+    if(a!==b){M.textContent='İki şifre aynı değil.';return}
+    B.disabled=true;B.textContent='Kaydediliyor…';M.textContent='';
+    sb.auth.updateUser({password:a}).then(function(r){
+      if(r.error){B.disabled=false;B.textContent='Şifreyi kaydet';var t=r.error.message||'';M.textContent=/different from the old|same/i.test(t)?'Yeni şifre eskisiyle aynı olamaz.':/weak|at least/i.test(t)?'Daha güçlü bir şifre seç (en az 8 karakter).':/session|jwt|expired/i.test(t)?'Bağlantının süresi dolmuş, yeni bağlantı iste.':esc(t);return}
+      sb.auth.signOut({scope:'local'}).finally(function(){
+        try{history.replaceState(null,'',location.pathname)}catch(e){}
+        msg('✅','Şifren yenilendi','Artık yeni şifrenle giriş yapabilirsin. Uygulamayı kullanıyorsan uygulamaya dönüp yeni şifrenle giriş yap.');
+      });
+    });
+  };
+  document.getElementById('p1').focus();
+}
+var done=false;
+sb.auth.onAuthStateChange(function(ev,s){if(done)return;if(s&&(ev==='PASSWORD_RECOVERY'||ev==='SIGNED_IN'||ev==='INITIAL_SESSION')){done=true;form()}});
+setTimeout(function(){if(done)return;sb.auth.getSession().then(function(r){if(done)return;done=true;if(r.data&&r.data.session)form();else msg('🔑','Şifre yenileme bağlantısı gerekli','Bu sayfayı e-postana gelen şifre yenileme bağlantısıyla açmalısın. Giriş ekranındaki "Şifremi unuttum" ile yeni bağlantı isteyebilirsin.')})},2500);
+})();
+</script>
+</body></html>

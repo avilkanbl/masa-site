@@ -271,6 +271,7 @@ async function uye(){const L=await rpc("admin_users",{p_search:USEARCH||null});
   ${u.photo_path?`<button class="sm" data-pic="${esc(u.photo_path)}">Fotoğraf</button>`:""}
   <button class="sm" data-coin="${u.id}" data-nm="${esc(u.name)}">Üyelik ver</button>
   ${u.admin?"":u.banned?`<button class="sm" data-unban="${u.id}">Askıyı kaldır</button>`:`<button class="sm r" data-ban="${u.id}" data-nm="${esc(u.name)}">Askıya al</button>`}
+  ${u.admin?"":`<button class="sm r" data-delu="${u.id}" data-nm="${esc(u.name)}" data-em="${esc(u.email)}">Hesabı sil</button>`}
  </div></td></tr>`).join("")}</tbody></table></div>`;
  $("#usb").onclick=()=>{USEARCH=$("#us").value.trim();render()};$("#us").onkeydown=e=>{if(e.key==="Enter"){USEARCH=e.target.value.trim();render()}};
  $("#pane").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -280,6 +281,7 @@ async function uye(){const L=await rpc("admin_users",{p_search:USEARCH||null});
    else if(d.pic){const r=await sb.storage.from("selfies").createSignedUrl(d.pic,600);dlg(r.data?`<img src="${r.data.signedUrl}" style="max-width:100%;border-radius:8px" alt="Üye fotoğrafı">`:"Fotoğraf açılamadı.");return}
    else if(d.coin){const v=prompt(d.nm+" için üyelik: 1 = Gold (7 gün), 2 = Platinum (30 gün)","1");if(!v)return;const pl=v.trim()==="2"?"aylik":v.trim()==="1"?"haftalik":"";if(!pl)return flash("1 ya da 2 yaz.",false);const u=await rpc("admin_grant_membership",{p_user:d.coin,p_plan:pl,p_note:"Yönetim panelinden"});flash("Üyelik tanımlandı: "+new Date(u).toLocaleDateString("tr-TR")+" tarihine kadar.",true)}
    else if(d.ban){const why=prompt(d.nm+" askıya alınacak. Açık odaları iptal edilir, bekleyen istekleri iade edilir. Neden (isteğe bağlı):");if(why===null)return;await rpc("admin_set_ban",{p_user:d.ban,p_banned:true,p_reason:why});flash("Üye askıya alındı.",true)}
+   else if(d.delu){if(prompt(d.nm+" ("+d.em+") hesabı ve tüm verisi KALICI olarak silinecek, geri alınamaz. Onaylamak için SİL yaz:")!=="SİL")return;await rpc("admin_delete_user",{p_user:d.delu});flash("Hesap silindi.",true)}
    else if(d.unban){await rpc("admin_set_ban",{p_user:d.unban,p_banned:false});flash("Askı kaldırıldı.",true)}
    else return;
    render()}catch(x){flash(x.message,false)}}}
