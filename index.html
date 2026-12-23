@@ -961,14 +961,14 @@ async function openBuy(plan){if(document.documentElement.classList.contains("nat
  <div class="pmeth sel" data-m="havale"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h18M5 10V8l7-4 7 4v2M6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/></svg><div><b>Havale / EFT</b><br><span style="font-size:.85rem;color:var(--mute)">Banka hesabına para transferi</span></div><span class="bd">%${SITE.transfer_discount||0} indirim</span></div>
  ${CARD?`<div class="pmeth sel off" data-m="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><div><b>Kredi / banka kartı</b><br><span style="font-size:.85rem;color:var(--mute)">Anında başlar · ${tl(pk.price)}</span></div></div>`:""}
 <div style="margin-top:16px"><button class="btn-g" id="pgo" style="width:100%">Havale ile öde · ${tl(pk.transfer_price)}</button></div>
- <p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Satın alarak <a href="mesafeli-satis.html" target="_blank" rel="noopener">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="iade-ve-coin.html" target="_blank" rel="noopener">Üyelik ve iade koşulları</a>'nı kabul etmiş olursun.</p>`;
+ <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mute);margin:12px 0 0;cursor:pointer"><input type="checkbox" id="pacc" style="margin-top:3px;width:18px;height:18px;flex:none"><span><a href="mesafeli-satis.html" target="_blank" rel="noopener">Ön Bilgilendirme Formu</a>'nu okudum, <a href="mesafeli-satis.html" target="_blank" rel="noopener">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="iade-ve-coin.html" target="_blank" rel="noopener">Üyelik ve İade Koşulları</a>'nı kabul ediyorum. Üyeliğin elektronik ortamda anında ifa edilen bir hizmet olduğunu ve ödeme onaylanıp üyelik başladığında <b>cayma hakkımın bulunmadığını</b> bildiğimi onaylıyorum.</span></label>`;
  if(!$("#payd").open)$("#payd").showModal();
  $("#pyb").onclick=e=>{const m=e.target.closest("[data-m]");if(!m)return;M=m.dataset.m;
   document.querySelectorAll("#pyb [data-m]").forEach(x=>x.classList.toggle("off",x.dataset.m!==M));
   $("#pgo").textContent=M==="card"?"Kartla öde · "+tl(pk.price):"Havale ile öde · "+tl(pk.transfer_price)};
- $("#pgo").onclick=async()=>{const b=$("#pgo");b.disabled=true;
+ $("#pgo").onclick=async()=>{const b=$("#pgo");if(!$("#pacc").checked){msg($("#pym"),"Devam etmek için sözleşme ve bilgilendirme onay kutusunu işaretle.",false);$("#pacc").focus();return}b.disabled=true;
   if(M==="card"){const r=await sb.rpc("create_card_intent",{p_plan:plan});b.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);return cardStep(r.data)}
-  const r=await sb.rpc("create_payment",{p_plan:plan});b.disabled=false;
+  const r=await sb.rpc("create_payment",{p_plan:plan,p_accept:true});b.disabled=false;
   if(r.error)return msg($("#pym"),terr(r.error),false);payStep(r.data)}}
 function cardStep(c){$("#pym").className="msg";$("#pyt").textContent="Kartla ödeme";const t0=Date.now();
  $("#pyb").innerHTML=`<div class="psum"><div><b>${esc(c.name||"")} üyelik</b><br><span style="color:var(--mute);font-size:.88rem">${c.plan==="haftalik"?7:30} gün sınırsız katılım</span></div><div class="pc"><b>${tl(c.price)}</b></div></div>
