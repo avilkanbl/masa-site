@@ -14,13 +14,20 @@ a.s{display:block;color:#d6b676;margin-top:14px;text-decoration:none}
 <div class="c" id="c">
 <div class="i">✅</div>
 <h1>E-postan doğrulandı</h1>
-<p>Hesabın hazır. ISDAMBUL uygulamasına ya da siteye dönüp e-posta ve şifrenle giriş yapabilirsin.</p>
+<p>Hesabın onaylandı. ISDAMBUL'u kullanmaya devam edebilirsin.</p>
 <a class="b" href="/m/giris">Giriş yap</a>
 <a class="s" href="/">Ana sayfaya git</a>
 </div>
 <script>
-(function(){var h=location.hash+location.search;if(/error/.test(h)){var c=document.getElementById('c');c.className='c err';
-c.innerHTML='<div class="i">⚠️</div><h1>Bağlantının süresi dolmuş</h1><p>Bu doğrulama bağlantısı kullanılmış ya da süresi geçmiş. Uygulamada ya da sitede giriş yapmayı dene; e-postan doğrulanmadıysa sana yeni bir bağlantı göndereceğiz.</p><a class="b" href="/m/giris">Giriş yap</a><a class="s" href="/">Ana sayfaya git</a>'}
-if(!/Mobi|Android|iPhone/i.test(navigator.userAgent)){var b=document.querySelector('a.b');if(b)b.href='/'}})();
+(function(){
+var C=document.getElementById('c'),mob=/Mobi|Android|iPhone/i.test(navigator.userAgent),login=mob?'/m/giris':'/';
+function show(icon,h,p){C.innerHTML='<div class="i">'+icon+'</div><h1>'+h+'</h1><p>'+p+'</p><a class="b" href="'+login+'">ISDAMBUL\'a dön</a><a class="s" href="/">Ana sayfaya git</a>'}
+var t=new URLSearchParams(location.search).get('t');
+if(!t){if(/error/.test(location.hash+location.search))show('⚠️','Bağlantının süresi dolmuş','Bu bağlantı kullanılmış ya da süresi geçmiş. Uygulamadan yeni doğrulama bağlantısı isteyebilirsin.');else{var b=document.querySelector('a.b');if(b)b.href=login}return}
+show('⏳','Doğrulanıyor…','Bir saniye…');
+fetch('https://pxfeaepuwuagwbgqxpqe.supabase.co/rest/v1/rpc/verify_email',{method:'POST',headers:{'content-type':'application/json',apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4ZmVhZXB1d3VhZ3diZ3F4cHFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNDYwMzUsImV4cCI6MjEwOTgyMjAzNX0.nc2irS2C0e_8A2v-AoTZ9G08XQ7u-Sa_kuJRFgjUOwM',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4ZmVhZXB1d3VhZ3diZ3F4cHFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNDYwMzUsImV4cCI6MjEwOTgyMjAzNX0.nc2irS2C0e_8A2v-AoTZ9G08XQ7u-Sa_kuJRFgjUOwM'},body:JSON.stringify({p_token:t})})
+.then(function(r){return r.json()}).then(function(j){if(j&&j.ok)show('✅','E-postan doğrulandı','Teşekkürler! Hesabın onaylandı. ISDAMBUL\'u kullanmaya devam edebilirsin.');else show('⚠️','Bağlantı geçersiz','Bu doğrulama bağlantısı geçersiz. Uygulamadan yeni bir bağlantı isteyebilirsin.')})
+.catch(function(){show('⚠️','Bağlantı kurulamadı','İnternet bağlantını kontrol edip sayfayı yenile.')});
+})();
 </script>
 </body></html>
