@@ -622,6 +622,8 @@ window.sbLock=window.sbLock||(async function(name,acquireTimeout,fn){if(!(naviga
  try{return await navigator.locks.request(name,{mode:"exclusive",signal:ac.signal},async()=>{got=true;clearTimeout(tm);return await fn()})}
  catch(e){if(!got&&e&&e.name==="AbortError")return await fn();throw e}finally{clearTimeout(tm)}});
 const sb=(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{lock:(...a)=>window.sbLock(...a),persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+/* Hata kaydı (yönetim paneli > Hatalar) */
+(function(){let n=0;const log=(e,u)=>{try{if(!sb||n++>20)return;const msg=String((e&&e.message)||e||"").slice(0,500);if(!msg||/Script error|ResizeObserver/i.test(msg))return;sb.rpc("log_error",{p_source:"site",p_message:msg,p_stack:String((e&&e.stack)||"").slice(0,3000),p_url:u||location.pathname+location.hash,p_ua:navigator.userAgent}).then(()=>{},()=>{})}catch(x){}};window.addEventListener("error",ev=>log(ev.error||ev.message));window.addEventListener("unhandledrejection",ev=>log(ev.reason))})();
 const fmt=s=>new Date(s).toLocaleString("tr-TR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 

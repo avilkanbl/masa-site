@@ -104,12 +104,22 @@ async function mfaView(){
 async function logout(){await sb.auth.signOut();location.reload()}
 $("#out").onclick=e=>{e.preventDefault();logout()};
 
-const TABS=[["ozet","Özet"],["odeme","Ödemeler","pending_payments"],["kart","Kart (Shopier)"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"]];
+const TABS=[["ozet","Özet"],["odeme","Ödemeler","pending_payments"],["kart","Kart (Shopier)"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
 async function render(){
  try{STATS=await rpc("admin_stats")}catch(e){STATS={}}
  app.innerHTML=`<nav>${TABS.map(([k,l,s])=>`<button data-tab="${k}" aria-selected="${TAB===k}">${l}${s&&STATS[s]?`<span class="badge">${STATS[s]}</span>`:""}</button>`).join("")}</nav><div class="msg" id="flash"></div><div id="pane"><p class="empty">Yükleniyor…</p></div>`;
  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
- try{await ({ozet,odeme,kart,foto,uye,oda,sik,mekan})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
+ try{await ({ozet,odeme,kart,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
+
+
+/* Hatalar (uygulama ve siteden gelen hata kayıtları) */
+async function hata(){const l=await rpc("admin_recent_errors",{p_limit:150});
+ $("#pane").innerHTML=l.length?`<p class="mute">Son ${l.length} hata kaydı (60 gün saklanır). Aynı hata tekrar ediyorsa bana iletebilirsin.</p><table><tr><th>Zaman</th><th>Kaynak</th><th>Üye</th><th>Hata</th></tr>${l.map(e=>`<tr><td>${dt(e.created_at)}</td><td>${esc(e.source)}</td><td>${esc(e.display_name||"–")}</td><td><b>${esc(e.message)}</b><br><span class="mute" style="font-size:.8rem">${esc(e.url||"")} ${esc((e.ua||"").slice(0,80))}</span>${e.stack?`<details><summary class="mute">Ayrıntı</summary><pre style="white-space:pre-wrap;font-size:.75rem">${esc(e.stack)}</pre></details>`:""}</td></tr>`).join("")}</table>`:`<p class="empty">Hata kaydı yok 🎉</p>`}
+
+/* Destek ayarları */
+async function ayar(){const s=await rpc("site_info");
+ $("#pane").innerHTML=`<div class="card" style="max-width:620px"><h3 style="margin-top:0">WhatsApp destek hattı</h3><p class="mute" style="margin-top:0">Uygulamadaki "Yardım" ekranında ve sitedeki SSS sayfasında WhatsApp butonu olarak görünür. Boş bırakırsan buton gizlenir. Örnek: 905xxxxxxxxx</p><div class="bar"><label>Numara<input id="wa_n" style="width:220px" value="${esc(s.support_whatsapp||"")}" placeholder="905..."></label><button class="g" id="wa_s">Kaydet</button></div></div>`;
+ $("#wa_s").onclick=async()=>{try{await rpc("admin_set_support_whatsapp",{p_number:$("#wa_n").value});flash("Kaydedildi.",true)}catch(e){flash(e.message)}}}
 
 /* Özet */
 async function ozet(){const s=STATS;
