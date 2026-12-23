@@ -44,6 +44,10 @@ dialog{border:0;border-radius:14px;padding:22px;max-width:680px;width:calc(100% 
 .chat{max-height:60vh;overflow-y:auto;background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
 .cm{padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}.cm b{color:var(--gold-d)}
 .cats{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px}.cats label{display:flex;gap:4px;align-items:center;color:var(--ink)}
+.chart{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px;margin-top:14px}
+.chart h3{margin:0 0 2px;font-size:1rem}.chart .lg{display:flex;gap:14px;font-size:.82rem;color:#666;margin:2px 0 6px}.chart .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto}.chart .tt{position:absolute;pointer-events:none;background:#191919;color:#fff;font-size:.8rem;padding:6px 9px;border-radius:7px;white-space:nowrap;display:none;z-index:3}
+.seg{display:inline-flex;border:1px solid var(--navy);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:5px 12px}.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
@@ -104,13 +108,52 @@ async function mfaView(){
 async function logout(){await sb.auth.signOut();location.reload()}
 $("#out").onclick=e=>{e.preventDefault();logout()};
 
-const TABS=[["ozet","Özet"],["odeme","Ödemeler","pending_payments"],["kart","Kart (Shopier)"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
+const TABS=[["ozet","Özet"],["satis","Satışlar"],["odeme","Ödemeler","pending_payments"],["kart","Kart (Shopier)"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
 async function render(){
  try{STATS=await rpc("admin_stats")}catch(e){STATS={}}
  app.innerHTML=`<nav>${TABS.map(([k,l,s])=>`<button data-tab="${k}" aria-selected="${TAB===k}">${l}${s&&STATS[s]?`<span class="badge">${STATS[s]}</span>`:""}</button>`).join("")}</nav><div class="msg" id="flash"></div><div id="pane"><p class="empty">Yükleniyor…</p></div>`;
  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
- try{await ({ozet,odeme,kart,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
+ try{await ({ozet,satis,odeme,kart,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
 
+
+/* Satışlar (gelir ve üye raporu) */
+let SATIS_GUN=30;
+const TL=n=>Number(n||0).toLocaleString("tr-TR",{maximumFractionDigits:0})+" ₺";
+const PLAN_AD={haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"};
+function barChart(el,rows,series,fmt,isInt){
+ const W=760,H=230,L=48,R=8,T=10,B=26,n=rows.length,pw=(W-L-R)/n,bw=Math.max(3,Math.min(22,pw-2));
+ const tot=r=>series.reduce((a,s)=>a+Number(r[s.k]||0),0);let mx=Math.max(1,...rows.map(tot));
+ if(isInt){mx=Math.max(4,Math.ceil(mx/4)*4)}else{const p=Math.pow(10,Math.floor(Math.log10(mx)));mx=Math.ceil(mx/p)*p;}const y=v=>T+(H-T-B)*(1-v/mx);
+ let g="";for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#666">${fmt(v)}</text>`}
+ let b="";rows.forEach((r,i)=>{const x=L+i*pw+(pw-bw)/2;let base=0;const segs=series.filter(s=>Number(r[s.k])>0);
+  segs.forEach((s,j)=>{const v=Number(r[s.k]),y1=y(base+v),y0=y(base);const top=j===segs.length-1;const h=Math.max(0,y0-y1-(j>0?2:0));
+   b+=top?`<path d="M${x},${y0-(j>0?2:0)}v${-Math.max(0,h-4)}q0,-4 4,-4h${bw-8}q4,0 4,4v${Math.max(0,h-4)}z" fill="${s.c}"/>`:`<rect x="${x}" y="${y0-h-(j>0?2:0)}" width="${bw}" height="${h}" fill="${s.c}"/>`;base+=v});
+  b+=`<rect class="hit" data-i="${i}" x="${L+i*pw}" y="${T}" width="${pw}" height="${H-T-B}" fill="transparent"/>`;
+  if(n<=14||i%Math.ceil(n/10)===0||i===n-1){const d=new Date(r.d);b+=`<text x="${L+i*pw+pw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#666">${d.getDate()}.${d.getMonth()+1}</text>`}});
+ el.querySelectorAll("svg,.tt").forEach(x=>x.remove());el.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 ${W} ${H}" role="img">${g}<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#bbb"/>${b}</svg><div class="tt"></div>`);
+ const tt=el.querySelector(".tt");el.querySelectorAll(".hit").forEach(h=>{h.onmousemove=e=>{const r=rows[h.dataset.i];const d=new Date(r.d);
+  tt.innerHTML=`<b>${d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}</b><br>`+series.map(s=>`<span style="color:${s.c}">■</span> ${s.l}: ${fmt(r[s.k])}`).join("<br>")+(series.length>1?`<br>Toplam: ${fmt(tot(r))}`:"");
+  const bx=el.getBoundingClientRect();tt.style.display="block";let lx=e.clientX-bx.left+12;if(lx+tt.offsetWidth>bx.width)lx=e.clientX-bx.left-tt.offsetWidth-12;tt.style.left=lx+"px";tt.style.top=(e.clientY-bx.top-10)+"px";h.setAttribute("fill","rgba(0,0,0,.04)")};
+  h.onmouseleave=()=>{tt.style.display="none";h.setAttribute("fill","transparent")}})}
+async function satis(){const d=await rpc("admin_sales_stats",{p_days:SATIS_GUN});const t=d.totals;
+ const k=(a,l)=>`<div class="card"><b>${a}</b><span>${l}</span></div>`;
+ const gel=x=>Number(x.havale)+Number(x.store);
+ const act=Object.entries(d.active_paid||{}).map(([p,n])=>`${PLAN_AD[p]||p}: <b>${n}</b>`).join(" · ")||"Henüz yok";
+ const kamp=(d.active||{}).haftalik&&!(d.active_paid||{}).haftalik?` <span class="mute">(+${d.active.haftalik} kampanya Gold)</span>`:"";
+ $("#pane").innerHTML=`<div class="bar" style="justify-content:space-between;align-items:center"><p class="mute" style="margin:0">Gelir = onaylanan havale/EFT + App Store/Google Play satışları (mağaza komisyonu düşülmeden, test satın alımları hariç).</p>
+ <div class="seg">${[7,30,90].map(g=>`<button data-g="${g}" aria-pressed="${g===SATIS_GUN}">${g} gün</button>`).join("")}</div></div>
+ <div class="cards">${k(TL(gel(t.bugun)),"Bugün gelir")}${k(TL(gel(t.hafta)),"Son 7 gün gelir")}${k(TL(gel(t.ay)),"Son 30 gün gelir")}${k(TL(gel(t.tum)),"Toplam gelir")}
+ ${k(t.hafta.users,"Son 7 gün yeni üye")}${k(t.ay.members,"Son 30 gün satılan üyelik")}${k(d.users_total,"Toplam üye")}${k(`${d.pending.n}`,`Onay bekleyen havale (${TL(d.pending.tl)})`)}</div>
+ <div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px">Şu an aktif ücretli üyelik — ${act}${kamp}</div>
+ <div class="chart" id="ch1"><h3>Günlük gelir</h3><div class="lg"><span><i style="background:#257de0"></i>Havale/EFT</span><span><i style="background:#f47230"></i>App Store / Google Play</span></div></div>
+ <div class="chart" id="ch2"><h3>Günlük yeni üye</h3></div>
+ <div class="chart" id="ch3"><h3>Günlük satılan üyelik</h3><div class="lg"><span><i style="background:#257de0"></i>Gold/Platinum</span><span><i style="background:#f47230"></i>VIP Elite</span></div></div>
+ <details style="margin-top:14px"><summary class="mute" style="cursor:pointer">Tablo olarak göster</summary><div class="tw" style="margin-top:8px"><table><tr><th>Gün</th><th>Havale</th><th>Mağaza</th><th>Yeni üye</th><th>Üyelik</th><th>VIP Elite</th></tr>${d.series.slice().reverse().map(r=>`<tr><td>${new Date(r.d).toLocaleDateString("tr-TR")}</td><td>${TL(r.h)}</td><td>${TL(r.s)}</td><td>${r.u}</td><td>${r.m}</td><td>${r.e}</td></tr>`).join("")}</table></div></details>`;
+ const rows=d.series.map(r=>({...r,gp:r.m-r.e}));
+ barChart($("#ch1"),rows,[{k:"h",l:"Havale/EFT",c:"#257de0"},{k:"s",l:"Mağaza",c:"#f47230"}],TL);
+ barChart($("#ch2"),rows,[{k:"u",l:"Yeni üye",c:"#257de0"}],v=>Math.round(v),true);
+ barChart($("#ch3"),rows,[{k:"gp",l:"Gold/Platinum",c:"#257de0"},{k:"e",l:"VIP Elite",c:"#f47230"}],v=>Math.round(v),true);
+ document.querySelectorAll(".seg [data-g]").forEach(b=>b.onclick=()=>{SATIS_GUN=+b.dataset.g;satis()})}
 
 /* Hatalar (uygulama ve siteden gelen hata kayıtları) */
 async function hata(){const l=await rpc("admin_recent_errors",{p_limit:150});
