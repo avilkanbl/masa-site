@@ -5,14 +5,18 @@
 
 <script>/* Kayıt kaynağı (ilk temas, 30 gün) */(function(){try{var q=new URLSearchParams(location.search),r=document.referrer,h="";try{h=r?new URL(r).hostname:""}catch(e){}var s=q.get("utm_source")||q.get("ref")||(q.get("gclid")||q.get("gbraid")||q.get("wbraid")?"google_ads":"")||(q.get("ttclid")?"tiktok":"")||(q.get("fbclid")?"facebook":"")||(q.get("qr")?"qr":"");if(!s&&h&&!/(^|\.)isdambul\.com\.tr$/.test(h))s=h.replace(/^www\./,"");if(!s)return;var o=JSON.parse(localStorage.getItem("isd_src")||"null");if(o&&Date.now()-o.t<2592e6)return;localStorage.setItem("isd_src",JSON.stringify({s:s.slice(0,40),m:(q.get("utm_medium")||"").slice(0,30),c:(q.get("utm_campaign")||q.get("qr")||"").slice(0,60),lp:location.pathname.slice(0,80),t:Date.now()}))}catch(e){}})();</script>
 
-<script>/* Mobil tarayıcı: uygulamanın aynısı (isdambul.com.tr/m). Arama motorları ve masaüstü ana siteyi görür. */
+<script>/* Üye girişi var mı? Üyeler ana sayfada kısa görünümü, diğerleri tanıtımı görür. */
+(function(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&/refresh_token/.test(localStorage.getItem(k)||"")){document.documentElement.classList.add("uye");return}}}catch(e){}})();
+/* Mobil tarayıcı: giriş yapan üye uygulamanın aynısına (isdambul.com.tr/m) gider. Üye olmayanlar ve arama motorları aynı ana sayfayı görür. */
 (function(){try{var q=new URLSearchParams(location.search);if(q.get("site")==="1"){sessionStorage.setItem("isd_site","1");return}
 if(sessionStorage.getItem("isd_site")==="1"||q.get("src")==="native"||sessionStorage.getItem("native")==="1")return;
 var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|telegram|preview|headless/i.test(u))return;
 if(!/iPhone|iPod|Android.+Mobile|Windows Phone|Mobi/i.test(u))return;
 var h=(location.hash||"").replace("#",""),m={odalar:"odalar","oda-kur":"oda-kur",coin:"uyelik",uyelik:"uyelik",giris:"giris",kayit:"giris",yakinimda:"yakinimda",mekanlar:"mekanlar"};
+var sa=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+if(!document.documentElement.classList.contains("uye")&&!sa&&q.get("src")!=="app"&&h!=="giris"&&h!=="kayit"){window.MWEB=true;return}
 location.replace("/m/"+(m[h]||"")+location.search)}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"></noscript><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1600" imagesrcset="https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=70&w=1600 1600w" imagesizes="100vw">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap"></noscript><link rel="preload" as="image" fetchpriority="high" href="/slider/2b.jpg">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -24,7 +28,7 @@ location.replace("/m/"+(m[h]||"")+location.search)}catch(e){}})();</script>
 <link rel="alternate" type="text/plain" title="LLM özeti" href="/llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#3d0716">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -395,6 +399,141 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 </style>
+<style id="ferah">
+/* === Ferah görünüm (2026-12): açık zemin, bordo ve şampanya. Yalnızca görünüm; metin ve bağlantılar değişmez. === */
+:root{--navy:#3d0716;--navy2:#4d0d1f;--gold:#efd3a0;--gold-d:#7d1230;--ivory:#f8f1f1;--ink:#33060f;--mute:#6b3a44;--line:#ecdada}
+body{font-family:Urbanist,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;font-size:18px;line-height:1.55;overflow-x:clip;position:relative}
+h1,h2,h3,.logo,.num,.acr h4,.psum b,.dn b,.av,.strip b,.pack .amt,.bh.nop .bi,.dimg .bi,.bp>p,#pgbar span{font-family:Urbanist,"Segoe UI",Roboto,Arial,sans-serif!important}
+h2{font-size:clamp(2.3rem,5.4vw,4.3rem);line-height:1.05;letter-spacing:-.03em;font-weight:300}h2 strong{font-weight:700}
+.bhn h2,#tiles h2{font-weight:700;letter-spacing:-.01em}.bhn h2{font-size:2rem}
+.wrap{max-width:1312px;padding:0 clamp(20px,4.4vw,60px)}
+section{padding:clamp(48px,7vw,104px) 0}
+.eyebrow{letter-spacing:0;text-transform:none;font-size:1.05rem;font-weight:600}
+.lead{font-size:1.1rem}
+button,.btn{border-radius:99px;border-color:#d9bcc1;color:#4a0a1c}
+.btn-g{background:#7d1230;border-color:#7d1230;color:#fff;font-weight:700}.btn-g:hover{background:#5c0b22}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#b98238}
+select:disabled{background:#f1e4e5}
+input,select,textarea{border-color:#dcc5c9;border-radius:14px;padding:12px 14px}
+input[type=checkbox],input[type=radio],input[type=range]{padding:0}
+.card{border-radius:28px;border-color:transparent;padding:30px}.card h3{font-size:1.45rem;letter-spacing:-.01em}.card p{font-size:1.05rem}
+.room .vimg{margin:-30px -30px 18px;height:190px;border-radius:28px 28px 0 0}
+.num{background:#7d1230;color:#fff}
+.chip,.fc,.ttag{border-color:#e3cdd0}.fc{padding:10px 18px;background:#fff;font-size:1rem;font-weight:600;border-color:transparent}
+details{border-radius:22px;border-color:transparent;padding:18px 24px}summary{font-weight:700;font-size:1.15rem}
+dialog{border-radius:28px}.note,.obban{border-radius:20px}
+.sbox,.dfil,.pc,.post,.acr,.hv,.bc{border-radius:22px;border-color:transparent}
+.dcard,.tl{border-radius:22px;border-color:transparent}
+/* üst menü */
+.logo{letter-spacing:0;font-weight:800;font-size:1.45rem}
+body>header{background:rgba(248,241,241,.94)}
+body>header .logo,body>header nav a,.navbtn button,.burger,.bell{color:#33060f}
+body>header .logo path,body>header .logo circle{fill:#7d1230}
+.navbtn button,.burger,.bell{border-color:#d9bcc1}.navbtn .btn-g{color:#fff;border-color:#7d1230}
+nav a{font-size:1.02rem;font-weight:500}nav a:hover{color:#7d1230}.nav{height:72px}
+.mnav{border-radius:0 0 28px 28px}
+.mnav #mauth .btn-g{background:var(--gold);border-color:var(--gold);color:#33060f}
+body:not(.pg)>header{position:absolute;left:12px;right:12px;top:12px;background:none;backdrop-filter:none}
+body:not(.pg)>header .logo,body:not(.pg)>header nav a,body:not(.pg) .navbtn button,body:not(.pg) .burger,body:not(.pg) .bell{color:#fff}
+body:not(.pg)>header .logo path,body:not(.pg)>header .logo circle{fill:#efd3a0}
+body:not(.pg) .navbtn button,body:not(.pg) .burger,body:not(.pg) .bell{border-color:rgba(255,255,255,.5)}
+body:not(.pg) .navbtn .btn-g{background:#fbe6e4;border-color:#fbe6e4;color:#4a0a1c}
+body:not(.pg) .mnav{border-radius:28px;margin:0 8px}
+#pgbar{background:transparent;border:0}#pgbar a{color:#7d1230}#pgbar span{color:var(--ink);font-weight:700}
+/* açılış */
+.hero{margin:12px 12px 0;border-radius:32px;min-height:min(820px,calc(100vh - 24px));display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 30%;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#3d0716,rgba(61,7,22,.86) 32%,rgba(61,7,22,0) 68%)}
+.hero .in1{padding:120px clamp(20px,4.4vw,60px) clamp(28px,4vw,56px);max-width:860px}
+.hero h2,.son h2{font-size:clamp(2.75rem,7vw,5.7rem);line-height:1;margin:0 0 22px}
+.hero p{font-size:clamp(1.1rem,1.7vw,1.3rem);max-width:32em;margin:0 0 24px}
+.hero p.kucuk{font-size:1rem;margin:20px 0 0;color:#f3dcd9}
+.dug{display:flex;flex-wrap:wrap;gap:10px}
+.dug .btn-g,.dug .btn{min-height:56px;padding:0 30px;display:flex;align-items:center;justify-content:center;font-size:1.08rem}
+.hero .btn-g,.son .btn-g{background:#efd3a0;border-color:#efd3a0;color:#33060f}.hero .btn-g:hover,.son .btn-g:hover{background:#f8e3bd}
+.hero .btn.cam,.son .btn.cam{border-color:rgba(255,255,255,.55);background:rgba(61,7,22,.55);color:#fff}
+.inapp .dlapp{display:none!important}
+/* sayılar */
+.strip{background:transparent;color:var(--ink);border:0;padding:20px 0 0}.strip .it{border:0!important}
+.strip b{color:#7d1230;font-size:2.7rem;line-height:1}.strip span{color:var(--mute);text-transform:none;letter-spacing:0;font-size:1.05rem}
+/* ana sayfa düzeni */
+body:not(.pg) main{display:flex;flex-direction:column}
+.ev{display:none}
+html:not(.uye) body:not(.pg) main>section.hm,html:not(.uye) body:not(.pg) .ev{display:block}
+html:not(.uye) #tiles{order:2;padding:26px 0 0}html:not(.uye) #tiles h2{display:none}
+html:not(.uye) #tiles .tg{display:flex;flex-wrap:wrap;gap:10px}
+html:not(.uye) #tiles .tl{min-height:0;flex-direction:row;padding:12px 20px;border-radius:99px;border-color:transparent;background:#fff;color:#7d1230}
+.hvb[hidden]{display:none}
+html:not(.uye) #tiles .tl svg,html:not(.uye) #tiles .tl small,html:not(.uye) #tiles .tl:nth-child(n+6){display:none}
+.strip{order:1}#tanis{order:3}#nasil{order:4}#gece{order:5}#guven{order:6}#pembe{order:7}#coin{order:8}#sehirler{order:9}#sss{order:10}#son{order:11}#isdambul-nedir{order:12}
+.uye .hero{min-height:400px}.uye .hero .dug,.uye .hero .kucuk{display:none}.uye #tiles{order:0}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.fgrid.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fk{position:relative;display:block;height:clamp(240px,27vw,350px);border-radius:26px;overflow:hidden;background:#3d0716;color:#fff;text-decoration:none}
+.fgrid.uc .fk{height:clamp(300px,34vw,440px)}
+.fk.g{grid-column:span 2}.fk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.fk:hover img{transform:scale(1.03)}
+.fk span{position:absolute;left:0;right:0;bottom:0;padding:80px 22px 20px;background:linear-gradient(0deg,rgba(40,4,14,.94),rgba(40,4,14,0));line-height:1.35}
+.fk b{display:block;font-size:1.25rem;line-height:1.2}.fgrid.uc b{font-size:1.7rem;margin-bottom:4px}
+#nasil .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;margin-top:44px}
+.pg #nasil .iki{grid-template-columns:1fr}.pg .demo{display:none}
+#nasil .grid{grid-template-columns:1fr;margin:0;gap:34px}.pg #nasil .grid{gap:28px}
+#nasil .card{background:none;padding:0;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:20px}#nasil .card p{grid-column:2}#nasil .num{margin:0;width:46px;height:46px}#nasil .card h3{margin:6px 0 6px;font-size:1.6rem}
+.demo{position:relative;border-radius:32px;background:#e9b8b8;padding:48px 20px 0;overflow:hidden}
+.demo>small{position:absolute;left:22px;top:14px;color:#4a0a1c}
+.tel{width:300px;max-width:100%;margin:0 auto;background:#1c040b;border:9px solid #0d0206;border-bottom:0;border-radius:44px 44px 0 0;color:#fff;padding:24px 14px 0}
+.tel .ust{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}.tel .ust i{font-style:normal;color:#efd3a0;font-size:.85rem}
+.tel .o{background:#3d0716;border-radius:22px;overflow:hidden;margin-bottom:14px}.tel .o:last-child{margin:0;border-radius:22px 22px 0 0}
+.tel img{display:block;width:100%;height:140px;object-fit:cover}.tel .y{padding:14px;line-height:1.3}.tel .y small{display:block;color:#f0d2d0;margin:6px 0 12px}.tel .y i{display:grid;place-items:center;height:44px;border-radius:99px;background:#efd3a0;color:#33060f;font:700 1rem Urbanist,sans-serif}
+#guven.dark{background:none;color:inherit;padding:0 12px}
+#guven>.wrap{background:#3d0716;color:#fff;border-radius:32px;max-width:none;padding-top:clamp(36px,6vw,84px);padding-bottom:clamp(36px,6vw,84px);position:relative;overflow:hidden}
+#guven .foto{position:absolute;left:0;top:0;width:44%;height:100%;object-fit:cover;object-position:50% 40%}
+#guven .eyebrow,#guven h2,#guven .grid{margin-left:calc(44% + 1vw)}
+#guven .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#guven .card{background:none;border:0;padding:0}#guven .card h3{font-size:1.25rem;color:#efd3a0}
+#pembe{margin:12px 12px 0;border-radius:32px;background:#e9b8b8;text-align:center;padding:clamp(64px,10vw,140px) 24px}
+#pembe h2{font-size:clamp(2.7rem,8vw,6.6rem);margin:0 0 20px}#pembe p{font-size:1.25rem;max-width:32em;margin:0 auto}
+/* üyelik */
+.pk2{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;align-items:stretch}
+#coin [style*="--gold"]{color:#7d1230!important}
+#coin .pack{text-align:left;border:0!important;box-shadow:none!important;padding:32px;display:flex;flex-direction:column;background:#ecca8a;color:#33060f}
+#coin .pack.plat{background:#d9dce1}#coin .pack.elite{background:#7d1230;color:#fff}
+#coin .pack .amt{font-size:2rem;color:inherit!important;background:none;text-shadow:none;-webkit-text-fill-color:currentColor}
+.pack .cl{color:inherit;text-transform:none;letter-spacing:0;font-size:1rem;margin:0 0 6px}
+#coin .pack .price{font-size:3.1rem;line-height:1.1;letter-spacing:-.03em}#coin .pack .price s{font-size:1.2rem;letter-spacing:0;opacity:.75}
+#coin .pack small{color:inherit;font-size:1rem}#coin .pack .btn-g{margin-top:auto;min-height:54px;background:#33060f;color:#fff;box-shadow:none}
+#coin .pack.elite .btn-g{background:#efd3a0;color:#33060f}#coin .pack.elite ul{color:#fff;font-size:1rem}#coin .pack.elite li:before{color:#efd3a0}
+#coin .tag{left:auto;right:22px;top:26px;transform:none;background:#fff;color:#33060f;box-shadow:none;font-size:.85rem;padding:4px 12px}
+.hvb{color:#7d1230;border-color:#d9a9ae;border-radius:22px}.hvb b{color:#7d1230}
+/* mekân listesi */
+.vc{background:#fff;border:0;border-radius:26px}.vc .b{padding:18px 20px 20px}.vimg{height:180px}
+.vc h3{font-size:1.25rem}.vc .m,.vst,.vcount{color:var(--mute)}.vc .chip{color:#4a0a1c;border-color:#e3cdd0}.vst .hot1{color:#15602e}
+.vc button{border-color:#d9bcc1}
+/* kapanış, alt bilgi */
+.son{position:relative;overflow:hidden;margin:0 12px;border-radius:32px;background:#3d0716;color:#fff;min-height:640px;isolation:isolate}
+html:not(.uye) body:not(.pg) .son{display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.son>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 30%;z-index:-2}
+.son:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#3d0716 8%,rgba(61,7,22,.8) 42%,rgba(61,7,22,0) 80%)}
+.son>div{padding:clamp(28px,5vw,64px) 24px;width:100%}.son .dug{justify-content:center}
+#isdambul-nedir{border:0;padding:64px 0 24px}#isdambul-nedir h1{font-weight:700;letter-spacing:-.02em}#isdambul-nedir .gl a,#isdambul-nedir .sosyal a{color:#7d1230;padding:4px 0}
+body>footer{background:transparent;color:var(--mute);font-size:1rem}body>footer strong{color:var(--ink)!important;letter-spacing:0!important}body>footer a{color:#7d1230}
+body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-radius:99px!important}
+/* alt menü ve bantlar */
+#tabbar{background:rgba(61,7,22,.97)!important;border-color:#5c1a2b!important}#tabbar a{color:#dcb9bd!important}#tabbar a.on{color:#efd3a0!important}
+.ckbar{background:#3d0716!important;border:0!important;border-radius:26px!important}.ckbar .btn-g{background:#efd3a0;border-color:#efd3a0;color:#33060f}
+@media(max-width:820px){html:not(.uye) #tabbar{display:none}html:not(.uye) body{padding-bottom:0}html:not(.uye) .ckbar{bottom:calc(12px + env(safe-area-inset-bottom))!important}}
+@media(max-width:760px){
+.hero{min-height:calc(100svh - 24px)}.hero>img{height:66%}
+.hero:before{background:linear-gradient(0deg,#3d0716 42%,rgba(61,7,22,0) 74%)}
+.hero .in1{padding-top:300px}.hero p{margin-bottom:20px}.dug>*{flex:1 1 100%}
+.uye .hero .in1{padding-top:180px}.uye .hero:before{background:linear-gradient(0deg,#3d0716 20%,rgba(61,7,22,.2))}.uye .hero>img{height:100%}
+.strip .wrap{gap:22px 8px}.strip .it{padding:8px 0;text-align:left}
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid.uc{grid-template-columns:1fr}.fgrid.uc .fk{height:270px}
+#nasil .iki{grid-template-columns:1fr}
+#guven .foto{position:static;width:calc(100% + 40px);margin:0 -20px 32px;height:340px;max-width:none}#guven>.wrap{padding-top:0}
+#guven .eyebrow,#guven h2,#guven .grid{margin-left:0}#guven .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.fk img{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -406,7 +545,11 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
 <main id="top">
 <div id="pgbar"><div class="wrap"><a href="#top">← Ana sayfa</a><span id="pgt"></span></div></div>
-<div class="hero" role="region" aria-roledescription="carousel" aria-label="Öne çıkanlar" id="hero"></div>
+<div class="hero" role="region" aria-label="Öne çıkanlar" id="hero"><img src="/slider/2b.jpg" width="1200" height="675" fetchpriority="high" alt="Gece kulübünde yeni tanıştıkları arkadaşlarıyla eğlenen dört kişi">
+<div class="in1"><h2>Mekâna yalnız gitme. <strong>Yeni arkadaşlarla tanış.</strong></h2>
+<p>Artık mekâna giderken dam aramaya son. Gideceğin mekânı seç, masanı kur; ekibin seni orada beklesin.</p>
+<div class="dug"><button class="btn-g" data-auth="register">Ücretsiz üye ol</button><a class="btn cam dlapp" href="https://apps.apple.com/tr/app/isdambul/id6849339831" target="_blank" rel="noopener">App Store'dan indir</a><a class="btn cam dlapp" href="/isdambul.apk" download="ISDAMBUL.apk">Android'e indir</a></div>
+<p class="kucuk">Göz atmak ve oda kurmak ücretsiz. 18 yaş ve üzeri için.</p></div></div>
 <div class="strip"><div class="wrap">
 <div class="it"><b id="sn1">8</b><span>büyükşehir</span></div>
 <div class="it"><b id="sn2">140+</b><span>seçkin mekân</span></div>
@@ -416,7 +559,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <div id="tiles"><div class="wrap"><div class="obban" id="obban" hidden><span>📸 Profil fotoğrafı eklemeden oda kuramaz, katılma ve arkadaşlık isteği gönderemezsin.</span><button type="button" class="btn-g" data-obopen="1">Fotoğraf ekle</button></div><h2>Ne yapmak istersin?</h2><p class="live3" data-live hidden></p><div class="tg"><a class="tl pr" href="#yakinda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg><b>Yakınlarda arkadaş bul</b><small>Şehir, yaş, boy filtresi</small></a><a class="tl pr" href="#odalar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 3.9 1.8 4.5 4.5"/></svg><b>Mekânda odaya katıl</b><small>Açık odalara katıl, ekibe dahil ol</small></a><a class="tl" href="#oda-kur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Mekânda oda kur</b><small>Mekânını seç, ekibini topla</small></a><a class="tl" href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.8 2.2-2.6 4-2.6s3.2.8 4 2.6"/></svg><b>Profilim</b><small>Fotoğraflar, zevklerin</small></a><a class="tl" href="#disarida"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><path d="M4 4l2 2M20 4l-2 2"/></svg><b>Bu gece dışarıdayım</b><small>Arkadaşlarına haber ver</small></a><a class="tl" href="#akis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><b>Akış</b><small>Arkadaşlarının paylaşımları</small></a><a class="tl" href="#arkadaslar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg><b>Arkadaşlar</b><small>Ekle, istekleri gör</small></a><a class="tl" href="#mesajlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Mesajlar</b><small>Arkadaşlarınla yazış</small></a><a class="tl" href="#mekanlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mekânlar</b><small>Seçkin mekânlar</small></a><a class="tl" href="#coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.6 2.5-1.6s2.5.7 2.5 1.7-1 1.4-2.5 1.6-2.5.6-2.5 1.7 1 1.7 2.5 1.7 2.5-.6 2.5-1.6"/></svg><b>Üyelik</b><small>Gold ve Platinum</small></a><a class="tl" href="#guven"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Güvenlik</b><small>Onaylı profiller</small></a><a class="tl" href="#sehirler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/></svg><b>Şehirler</b><small>8 büyükşehir</small></a><a class="tl" href="#sss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Sık sorulanlar</b><small>Merak ettiklerin</small></a><a class="tl" href="#hakkimizda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><b>Hakkımızda</b><small>ISDAMBUL kimdir</small></a><a class="tl" href="/app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>Uygulama</b><small>Telefonuna yükle</small></a></div></div></div>
 
 <section id="yakinda"><div class="wrap">
-<div class="eyebrow">Yakınlarda arkadaş bul</div><h2>Yakınındaki gece ekibi</h2>
+<div class="eyebrow">Yakınlarda arkadaş bul</div><h2>Yakınındaki <strong>gece ekibi</strong></h2>
 <p class="lead">Şehre, yaşa, boya göre filtrele ya da konumunu paylaşıp yakınındakileri gör. Kapak fotoğrafları tüm üyelere açıktır; diğer fotoğraflar arkadaş olunca görünür.</p><p class="live3" data-live hidden></p>
 <div id="dsb"><p class="empty">Yükleniyor…</p></div></div></section>
 
@@ -424,27 +567,27 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <div id="myb"><p class="empty">Yükleniyor…</p></div></div></section>
 
 <section id="disarida"><div class="wrap">
-<div class="eyebrow">Bu gece dışarıdayım</div><h2>Bu gece neredesin?</h2>
+<div class="eyebrow">Bu gece dışarıdayım</div><h2>Bu <strong>gece neredesin?</strong></h2>
 <p class="lead">Gittiğin mekânı tek dokunuşla arkadaşlarına haber ver, onlar da sana katılsın. Sinyalin sabah 06:00’da kendiliğinden kapanır.</p>
 <div id="outb"><p class="empty">Yükleniyor…</p></div></div></section>
 
 <section id="akis"><div class="wrap">
-<div class="eyebrow">Akış</div><h2>Arkadaşlarının geceleri</h2>
+<div class="eyebrow">Akış</div><h2>Arkadaşlarının <strong>geceleri</strong></h2>
 <p class="lead">Anlarını fotoğrafla paylaş, mekân etiketle. Paylaşımlarını yalnızca arkadaşların görür.</p>
 <div id="feedb"><p class="empty">Yükleniyor…</p></div></div></section>
 
 <section id="arkadaslar"><div class="wrap">
-<div class="eyebrow">Arkadaşlar</div><h2>Arkadaşlarını bul</h2>
+<div class="eyebrow">Arkadaşlar</div><h2>Arkadaşlarını <strong>bul</strong></h2>
 <p class="lead">Kişi ara, odalarından tanıdıklarını ekle. Arkadaşlık isteğin kabul edilince birbirinizin fotoğraflarını görebilir ve mesajlaşabilirsiniz.</p>
 <div id="frb"><p class="empty">Yükleniyor…</p></div></div></section>
 
 <section id="mesajlar"><div class="wrap">
-<div class="eyebrow">Mesajlar</div><h2>Özel mesajların</h2>
+<div class="eyebrow">Mesajlar</div><h2>Özel <strong>mesajların</strong></h2>
 <p class="lead">Yalnızca arkadaşlarınla mesajlaşabilirsin.</p>
 <div id="dmb"><p class="empty">Yükleniyor…</p></div></div></section>
 
 <section id="odalar"><div class="wrap">
-<div class="eyebrow">Mekânda odaya katıl</div><h2>Gideceğin mekândaki odaya katıl</h2>
+<div class="eyebrow">Mekânda odaya katıl</div><h2>Gideceğin mekândaki <strong>odaya katıl</strong></h2>
 <p class="lead" id="rlead">Tür, il, ilçe ya da mekâna göre filtrele; sana uygun odaya katılma isteği gönder.</p>
 <div class="chips" id="fchips" role="group" aria-label="Mekân türü"></div>
 <div class="filters">
@@ -459,7 +602,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </div></section>
 
 <section id="oda-kur" style="padding-top:0"><div class="wrap">
-<div class="eyebrow">Mekânda oda kur</div><h2>Mekânını seç, odanı kur, ekibini topla</h2>
+<div class="eyebrow">Mekânda oda kur</div><h2>Mekânını seç, odanı kur, <strong>ekibini topla</strong></h2>
 <p class="lead">Odalar yalnızca listedeki mekânlar için kurulabilir. Önce türü, ili ve ilçeyi seçerek listeyi daralt.</p>
 <div class="chips" id="cchips" role="group" aria-label="Mekân türü seç"></div>
 <form id="cf" class="cform">
@@ -477,8 +620,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <p class="vinfo">Aradığın mekân listede yok mu? Listeyi düzenli olarak genişletiyoruz; destek@isdambul.com.tr adresine yazabilirsin. ISDAMBUL listedeki mekânlarla bağlantılı ya da onların ortağı değildir.</p>
 </div></section>
 
-<section class="dark" id="mekanlar"><div class="wrap">
-<div class="eyebrow">Mekânlar</div><h2>Büyük şehirlerin gecesi, tek listede</h2>
+<section id="mekanlar"><div class="wrap">
+<div class="eyebrow">Mekânlar</div><h2>Büyük şehirlerin gecesi, <strong>tek listede</strong></h2>
 <p class="lead">Odalar yalnızca bu mekânlarda kurulur. Önce ili ve ilçeyi seç, sonra bir mekâna dokun; o mekândaki odaları gör.</p>
 <div class="filters vfil">
 <label>İl<select id="vs"><option value="">Tümü</option></select></label>
@@ -489,17 +632,18 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <p class="vcount" id="vcount" aria-live="polite"></p>
 <div class="vgrid" id="vgrid"></div><p class="mt"><button id="vmore"></button></p></div></section>
 
-<section id="nasil"><div class="wrap">
-<div class="eyebrow">Nasıl çalışır</div><h2>Üç adımda masana otur</h2>
+<section id="nasil" class="hm"><div class="wrap">
+<div class="eyebrow">Nasıl çalışır</div><h2>Üç adımda <strong>masana otur</strong></h2>
 <p class="lead">ISDAMBUL, gece hayatında yeni insanlarla tanışmak isteyen yetişkinleri, herkesin onayıyla küçük gruplar hâlinde buluşturur.</p>
+<div class="iki"><div class="demo" aria-hidden="true"><small>Örnek ekran</small><div class="tel"><div class="ust"><span>Açık odalar</span><i>Bu gece</i></div><div class="o"><img src="/img/mekan/monkey.jpg" width="720" height="479" loading="lazy" alt=""><div class="y"><b>Monkey İstanbul</b><small>Karaköy, 22.00. İki kişilik yer var.</small><i>Katılma isteği gönder</i></div></div><div class="o"><img src="/img/mekan/babylon.jpg" width="720" height="481" loading="lazy" alt=""><div class="y"><b>Babylon Bomonti</b></div></div></div></div>
 <div class="grid">
 <div class="card"><div class="num">1</div><h3>Üye ol, istersen profilini onaylat</h3><p>Kayıt ol ve hemen başla. Kendi çektiğin bir fotoğrafı gönderirsen ekibimiz inceler; onaylı profiller rozet taşır ve daha çok güven verir.</p></div>
 <div class="card"><div class="num">2</div><h3>Odanı kur ya da bir odaya katıl</h3><p>Mekânı, günü ve kaç kişi aradığını yaz. Ya da açık odalara göz at ve katılma isteği gönder.</p></div>
 <div class="card"><div class="num">3</div><h3>Onayla, yaz, buluş</h3><p>Oda sahibi isteği onaylar, grup mesajlaşma açılır. Herkes kamuya açık mekânda, kendi hesabını ödeyerek buluşur.</p></div>
-</div></div></section>
+</div></div></div></section>
 
-<section class="dark" id="guven"><div class="wrap">
-<div class="eyebrow">Güvenlik</div><h2>Güven, buluşmanın ilk şartı</h2>
+<section class="dark hm" id="guven"><div class="wrap"><img class="foto" src="/slider/3b.jpg" width="1200" height="675" loading="lazy" alt="Bir kulüp locasında sohbet eden dört arkadaş">
+<div class="eyebrow">Güvenlik</div><h2>Güven, buluşmanın <strong>ilk şartı</strong></h2>
 <div class="grid">
 <div class="card"><h3>18 yaş sınırı</h3><p>Yalnızca 18 yaşını doldurmuş kişiler üye olabilir.</p></div>
 <div class="card"><h3>Onaylı profil rozeti</h3><p>Fotoğraf gönderen üyelerin fotoğrafı insan gözüyle incelenir, onaylananlar rozet alır. İsteklerde kimin onaylı olduğunu görürsün.</p></div>
@@ -508,7 +652,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </div></div></section>
 
 <section id="hakkimizda"><div class="wrap">
-<div class="eyebrow">Hakkımızda</div><h2>Yalnız gitmek zorunda değilsin</h2>
+<div class="eyebrow">Hakkımızda</div><h2>Yalnız gitmek <strong>zorunda değilsin</strong></h2>
 <p class="lead">ISDAMBUL, gece dışarı çıkmak isteyip yanında kimse olmayan ya da yeni insanlarla tanışmak isteyen yetişkinler için kuruldu. Amacımız basit: güvenli, saygılı ve ölçülü bir ortamda küçük grupların bir araya gelmesi.</p>
 <div class="grid">
 <div class="card"><h3>Saygı ilk kural</h3><p>Rıza ve saygı olmadan masa kurulmaz. Taciz eden hesaplar kalıcı olarak kapatılır.</p></div>
@@ -520,8 +664,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <a class="btn btn-g" href="mailto:destek@isdambul.com.tr">destek@isdambul.com.tr</a>
 </div></div></section>
 
-<section class="dark" id="coin"><div class="wrap">
-<div class="eyebrow">Üyelik</div><h2>İlk isteğin bizden</h2>
+<section class="hm" id="coin"><div class="wrap">
+<div class="eyebrow">Üyelik</div><h2>İlk <strong>isteğin bizden</strong></h2>
 <p class="lead">Odalara göz atmak, oda kurmak ve yakınındaki üyeleri keşfetmek ücretsiz. <b style="color:var(--gold)">İlk katılma isteğin ücretsiz</b>; sonrasında <b>Gold</b> ya da <b>Platinum</b> üyelikle odalara sınırsız katılma isteği gönderirsin.</p>
 <p class="hvb" id="fwb" hidden><b>Kadın üyelere katılım ücretsiz</b> · Odalara katılmak için üyelik gerekmez.</p>
 <p class="hvb pay"><b>Havale/EFT ile <span id="hdisc">%15</span> indirim</b> · Ödemen onaylandığı anda üyeliğin başlar.</p>
@@ -535,14 +679,14 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <p class="lead" style="margin-top:20px">Fiyatlara KDV dahildir. Üyelik kişiseldir, devredilemez ve nakde çevrilemez. Ayrıntılar için <a href="mesafeli-satis.html" style="color:var(--gold)">Mesafeli Satış Sözleşmesi</a> ve <a href="iade-ve-coin.html" style="color:var(--gold)">Üyelik ve iade koşulları</a> sayfalarına bakabilirsin.</p>
 </div></section>
 
-<section id="sehirler" style="padding-top:0"><div class="wrap">
-<div class="eyebrow">Şehirler</div><h2>Şehir şehir gece hayatı</h2>
+<section id="sehirler" class="hm" style="padding-top:0"><div class="wrap">
+<div class="eyebrow">Şehirler</div><h2>Şehir şehir <strong>gece hayatı</strong></h2>
 <p class="lead">Mekâna yalnız gitmek zorunda değilsin. Şehrini seç, oda kurabileceğin mekânları gör.</p>
 <div class="chips"><a class="fc" href="istanbul-gece-hayati.html" style="text-decoration:none">İstanbul gece hayatı</a><a class="fc" href="ankara-gece-hayati.html" style="text-decoration:none">Ankara gece hayatı</a><a class="fc" href="izmir-gece-hayati.html" style="text-decoration:none">İzmir gece hayatı</a><a class="fc" href="bursa-gece-hayati.html" style="text-decoration:none">Bursa gece hayatı</a><a class="fc" href="antalya-gece-hayati.html" style="text-decoration:none">Antalya gece hayatı</a><a class="fc" href="bodrum-marmaris-gece-hayati.html" style="text-decoration:none">Bodrum ve Marmaris gece hayatı</a><a class="fc" href="eskisehir-gece-hayati.html" style="text-decoration:none">Eskişehir gece hayatı</a><a class="fc" href="izmit-gece-hayati.html" style="text-decoration:none">İzmit gece hayatı</a></div>
 </div></section>
 
-<section id="sss" style="padding-top:0"><div class="wrap">
-<div class="eyebrow">Sık sorulanlar</div><h2>Merak edilenler</h2>
+<section id="sss" class="hm" style="padding-top:0"><div class="wrap">
+<div class="eyebrow">Sık sorulanlar</div><h2>Merak <strong>edilenler</strong></h2>
 <details><summary>Üyelik ücretsiz mi?</summary><p>Evet. Kayıt, odalara göz atma ve oda kurma ücretsizdir. İlk katılma isteğin de ücretsiz; sonraki istekler için Gold (haftalık) ya da Platinum (aylık) üyelik gerekir. Kadın üyeler için katılım her zaman ücretsiz.</p></details>
 <details><summary>Fotoğrafımı kimler görür?</summary><p>Doğrulama için gönderdiğin fotoğrafı yalnızca sen ve inceleyen ekip görür. Başka üyelere gösterilmez.</p></details>
 <details><summary>Gold ve Platinum üyelik nasıl çalışır?</summary><p>Gold 7 gün (199 ₺), Platinum 30 gün (399 ₺) geçerlidir. Bu sürede odalara istediğin kadar katılma isteği gönderebilirsin. Ayrıntılar için <a href="iade-ve-coin.html">Üyelik ve iade koşulları</a> sayfasına bak.</p></details>
@@ -553,6 +697,15 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <details><summary>Para karşılığı buluşmaya izin var mı?</summary><p>Hayır. Böyle bir teklif yapan hesap kapatılır. ISDAMBUL yalnızca karşılıklı rızayla, ücret karşılığı olmayan sosyal buluşmalar içindir.</p></details>
 <details><summary>Rahatsız edici biriyle karşılaşırsam ne yaparım?</summary><p>Profilindeki ya da odadaki şikâyet düğmesini kullan ve kişiyi engelle. Bildirimler ekibimizce incelenir.</p></details>
 </div></section>
+<div class="ev" id="tanis" style="padding:clamp(56px,8vw,112px) 0 0"><div class="wrap"><h2>Aynı gece, aynı mekân, <strong>yeni arkadaşlar.</strong></h2>
+<p class="lead">Arkadaşların gelemiyor diye evde kalma. ISDAMBUL'da aynı yere gitmek isteyen insanlarla tanış, geceye birlikte çık.</p>
+<div class="fgrid uc"><a class="fk" href="#yakinda"><img src="/img/mekan/monkey.jpg" loading="lazy" alt=""><span><b>Yeni arkadaşlarla tanış</b>Yakınındaki üyeleri gör, arkadaş ekle.</span></a><a class="fk" href="#odalar"><img src="/img/mekan/sess16.jpg" loading="lazy" alt=""><span><b>Bir odaya katıl</b>Açık odalara bak, ekibe dahil ol.</span></a><a class="fk" href="#oda-kur"><img src="/img/mekan/hane.jpg" loading="lazy" alt=""><span><b>Kendi masanı kur</b>Mekânını seç, ekibini topla.</span></a></div></div></div>
+<div class="ev" id="gece" style="padding:0 0 clamp(56px,8vw,112px)"><div class="wrap"><h2>Bu gece <strong>nereye?</strong></h2>
+<div class="fgrid"><a class="fk g" href="#odalar" data-vq="suada"><img src="/img/mekan/suada.jpg" loading="lazy" alt=""><span><b>Suada Club</b>Kuruçeşme</span></a><a class="fk" href="#odalar" data-vq="karakoy-dem"><img src="/img/mekan/karakoy-dem.jpg" loading="lazy" alt=""><span><b>Karaköy Dem Meyhanesi</b>Beyoğlu</span></a><a class="fk" href="#odalar" data-vq="moise"><img src="/img/mekan/moise.jpg" loading="lazy" alt=""><span><b>Moise Karaköy</b>Beyoğlu</span></a><a class="fk" href="#odalar" data-vq="vertical"><img src="/img/mekan/vertical.jpg" loading="lazy" alt=""><span><b>Vertical İstanbul</b>Caddebostan</span></a><a class="fk" href="#odalar" data-vq="kloud"><img src="/img/mekan/kloud.jpg" loading="lazy" alt=""><span><b>Kloud</b>Kuruçeşme</span></a><a class="fk g" href="#odalar" data-vq="tershane"><img src="/img/mekan/tershane.jpg" loading="lazy" alt=""><span><b>Tershane Karaköy</b>Beyoğlu</span></a><a class="fk g" href="#odalar" data-vq="babylon"><img src="/img/mekan/babylon.jpg" loading="lazy" alt=""><span><b>Babylon Bomonti</b>Şişli</span></a><a class="fk g" href="#odalar" data-vq="summit"><img src="/img/mekan/summit.jpg" loading="lazy" alt=""><span><b>Summit Bar &amp; Terrace</b>Beyoğlu</span></a></div>
+<p style="margin:26px 0 0"><a class="btn" href="#mekanlar">Bütün mekânlara bak</a></p></div></div>
+<div class="ev" id="pembe"><h2>Kadınlara <strong>hep ücretsiz.</strong></h2><p>Kadın üyeler odalara her zaman ücretsiz katılır, yeni arkadaşlarla tanışır. Herkesin ilk katılma isteği de bizden.</p></div>
+<div class="ev son" id="son"><img src="/slider/1.jpg" width="1200" height="675" loading="lazy" alt="Kalabalık bir partide gülen arkadaşlar"><div><h2>Bu gece <strong>yeni arkadaşlarla tanış.</strong></h2>
+<div class="dug"><button class="btn-g" data-auth="register">Ücretsiz üye ol</button><a class="btn cam" href="#odalar">Açık odalara bak</a></div></div></div>
 <div id="isdambul-nedir"><div class="wrap">
 <h1>ISDAMBUL: Mekâna dam bul, gece ekibini tamamla</h1>
 <p><strong>ISDAMBUL</strong> (İsdambul), gece hayatında birlikte dışarı çıkacak ekip bulma platformudur. Kulübe, bara, rooftop'a ya da meyhaneye gitmek istiyorsun ama arkadaşların gelemiyor mu? ISDAMBUL'da gideceğin mekânı seç, oda kur ya da açık bir odaya katıl; onayladığın kişilerle küçük gruplar hâlinde buluş. İstanbul, Ankara, İzmir, Bursa, Antalya, Bodrum, Eskişehir ve İzmit'te 140'tan fazla mekân var.</p>
@@ -630,29 +783,6 @@ const sb=(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)?supabase.createClien
 (function(){let n=0;const log=(e,u)=>{try{if(!sb||n++>20)return;const msg=String((e&&e.message)||e||"").slice(0,500);if(!msg||/Script error|ResizeObserver/i.test(msg))return;sb.rpc("log_error",{p_source:"site",p_message:msg,p_stack:String((e&&e.stack)||"").slice(0,3000),p_url:u||location.pathname+location.hash,p_ua:navigator.userAgent}).then(()=>{},()=>{})}catch(x){}};window.addEventListener("error",ev=>log(ev.error||ev.message));window.addEventListener("unhandledrejection",ev=>log(ev.reason))})();
 const fmt=s=>new Date(s).toLocaleString("tr-TR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-/* ---- Slider ---- */
-const S=[
- {h:262,k:"Mekâna yalnız gitme",t:"Artık mekâna giderken dam aramaya son.",p:"Gideceğin mekânı seç, masanı kur; ekibin seni orada beklesin.",v:"ISDAMBUL ile tanış",l:"#nasil",lt:"Nasıl çalışır?"},
- {h:285,k:"Üç adımda masana otur",t:"Üye ol, mekânı seç, onayla ve buluş.",p:"Odanı kur ya da açık bir odaya katıl. Herkes kamuya açık mekânda, kendi hesabını ödeyerek buluşur.",v:"1 · Üye ol  2 · Arkadaş ara  3 · Buluş",l:"#oda-kur",lt:"Arkadaş ara"},
- {h:215,k:"Boğaz’ın gecesi",t:"Boğaz’ın ışıkları altında yeni sohbetler.",p:"Kuruçeşme’nin seçkin mekânlarında küçük, onaylı gruplarla buluş.",v:"İstanbul · Kuruçeşme"},
- {h:330,k:"Canlı müzik, açık masa",t:"Moda’dan Nişantaşı’na, geceye bir masa ekle.",p:"Canlı müzik, rooftop’lar ve kalabalık sokaklar arasında senin masan hazır.",v:"İstanbul · Kadıköy · Nişantaşı"},
- {h:195,k:"Sadece İstanbul değil",t:"İzmir, Ankara, Bursa, Antalya, Bodrum, Eskişehir, İzmit…",p:"Büyük şehirlerin seçkin mekânlarında oda kur ya da bir odaya katıl.",v:"8 büyükşehir · 140+ mekân",l:"#mekanlar",lt:"Mekânlara göz at"},
- {h:35,k:"Önce onay, sonra masa",t:"Odaya yalnızca oda sahibinin onayladığı kişiler katılır.",p:"18 yaş sınırı, onaylı profil rozeti, şikâyet ve engelleme: güven buluşmanın ilk şartı.",v:"Güvenli buluşma",l:"#guven",lt:"Güvenlik"},
- {h:150,k:"Sadece katıldığında öde",t:"Göz atmak ve oda kurmak ücretsiz.",p:"İlk katılma isteğin ücretsiz, sonrası Gold (haftalık 199 ₺) ya da Platinum (aylık 399 ₺) üyelikle sınırsız.",v:"Havale/EFT ile %15 indirim",l:"#coin",lt:"Üyelikler"}];
-function scene(h,seed){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,c="";
- for(let i=0;i<30;i++)c+=`<circle cx="${r()*100}%" cy="${r()*100}%" r="${1.5+r()*7}%" fill="hsl(${h+r()*60-15} 85% 62%)" opacity="${.1+r()*.3}"/>`;
- return `<svg aria-hidden="true"><defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 55% 14%)"/><stop offset="1" stop-color="hsl(${h+40} 60% 24%)"/></linearGradient><filter id="f${seed}"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="100%" height="100%" fill="url(#g${seed})"/><g filter="url(#f${seed})">${c}</g></svg>`}
-const HERO=["1519214605650-76a613ee3245","1572116469696-31de0f17cc34","1636537511494-c3e558e0702b","1514320291840-2e0a9bf2a9ae","1608677663465-bc94c1c72416","1758247706694-7830caadea8d","1470337458703-46ad1756a187"].map(id=>"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&q=70&w=");
-const hero=$("#hero"),pad=n=>String(n).padStart(2,"0");
-hero.innerHTML=`<div class="wm" aria-hidden="true">ISDAMBUL</div>`+S.map((x,i)=>`<div class="slide${i?"":" on"}" aria-hidden="${i?"true":"false"}">${scene(x.h,i+3)}<img class="hi" src="${HERO[i]?HERO[i]+1600:""}" srcset="${HERO[i]?HERO[i]+"800 800w, "+HERO[i]+"1200 1200w, "+HERO[i]+"1600 1600w":""}" sizes="100vw" alt="" ${i?'loading="lazy" ':'fetchpriority="high" '}onerror="this.remove()"><div class="wrap"><div class="kick"><b>ISDAMBUL</b><i></i><span>${x.k}</span></div><h2 class="sh">${x.t}</h2><p>${x.p}</p><p class="cta"><button class="btn-g" data-auth="register">Ücretsiz üye ol</button> <a class="btn ghost" href="${x.l||"#odalar"}">${x.lt||"Mekân arkadaşı bul"}</a></p><div class="vtag">${x.v}</div></div><div class="bar"></div></div>`).join("")+
- `<button class="arrow l" aria-label="Önceki">&#8249;</button><button class="arrow r" aria-label="Sonraki">&#8250;</button><div class="ctl"><span class="cnt" id="cnt">01 / ${pad(S.length)}</span>${S.map((_,i)=>`<button class="dot" aria-label="${i+1}. slayt" aria-current="${i==0}"></button>`).join("")}<button class="pp" id="pp" aria-label="Otomatik geçişi duraklat">&#10074;&#10074;</button></div>`;
-let cur=0;
-function go(n){cur=(n+S.length)%S.length;$$(".slide").forEach((e,i)=>{e.classList.toggle("on",i==cur);e.setAttribute("aria-hidden",i!=cur)});$$(".dot").forEach((e,i)=>e.setAttribute("aria-current",i==cur));$("#cnt").textContent=pad(cur+1)+" / "+pad(S.length)}
-$$(".slide .bar").forEach(b=>b.addEventListener("animationend",()=>go(cur+1)));
-$(".arrow.l").onclick=()=>go(cur-1);$(".arrow.r").onclick=()=>go(cur+1);
-$$(".dot").forEach((d,i)=>d.onclick=()=>go(i));
-$("#pp").onclick=()=>{const q=hero.classList.toggle("paused");$("#pp").innerHTML=q?"&#9654;":"&#10074;&#10074;";$("#pp").setAttribute("aria-label",q?"Otomatik geçişi başlat":"Otomatik geçişi duraklat")};
 
 const CATS={kokteyl:"Kokteyl",kulup:"Kulüp",bar:"Bar",pub:"Pub",raki:"Rakı masası",meyhane:"Yeni nesil meyhane",techno:"Techno",canli:"Canlı müzik",rooftop:"Rooftop"};
 const VENUES=[{"id": "360", "n": "360 İstanbul", "d": "Beyoğlu", "c": ["rooftop", "kulup", "kokteyl"]}, {"id": "mikla", "n": "Mikla Rooftop Bar", "d": "Beyoğlu", "c": ["rooftop", "kokteyl"]}, {"id": "summit", "n": "Summit Bar & Terrace", "d": "Beyoğlu", "c": ["rooftop", "kokteyl", "bar"]}, {"id": "nardis", "n": "Nardis Jazz Club (Galata)", "d": "Beyoğlu", "c": ["canli", "bar"]}, {"id": "kum-saati", "n": "Kum Saati Caz Blues", "d": "Beyoğlu", "c": ["canli", "bar"]}, {"id": "rock-n-rolla", "n": "Rock'N Rolla Beyoğlu", "d": "Beyoğlu", "c": ["pub", "canli"]}, {"id": "minimuzikhol", "n": "Minimüzikhol (Cihangir)", "d": "Beyoğlu", "c": ["techno", "kulup"]}, {"id": "moretenders", "n": "Moretenders (Cihangir)", "d": "Beyoğlu", "c": ["kokteyl", "bar"]}, {"id": "geyik", "n": "Geyik Coffee & Cocktail Bar (Cihangir)", "d": "Beyoğlu", "c": ["kokteyl", "bar"]}, {"id": "kulp", "n": "Kulp (Şehbender)", "d": "Beyoğlu", "c": ["kulup"]}, {"id": "escape", "n": "Escape Club İstanbul (Taksim)", "d": "Beyoğlu", "c": ["kulup"]}, {"id": "monkey", "n": "Monkey İstanbul (Karaköy)", "d": "Beyoğlu", "c": ["rooftop", "kokteyl"]}, {"id": "asmali-cavit", "n": "Asmalı Cavit (Asmalımescit)", "d": "Beyoğlu", "c": ["raki", "meyhane"]}, {"id": "sofyali-9", "n": "Sofyalı 9 (Asmalımescit)", "d": "Beyoğlu", "c": ["raki", "meyhane"]}, {"id": "refik", "n": "Refik (Asmalımescit)", "d": "Beyoğlu", "c": ["raki"]}, {"id": "imroz", "n": "İmroz (Balık Pazarı)", "d": "Beyoğlu", "c": ["raki"]}, {"id": "cumhuriyet", "n": "Cumhuriyet Meyhanesi (Nevizade)", "d": "Beyoğlu", "c": ["raki"]}, {"id": "yakup-2", "n": "Yakup 2 (Asmalımescit)", "d": "Beyoğlu", "c": ["raki"]}, {"id": "nevizade", "n": "Nevizade Sokağı", "d": "Beyoğlu", "c": ["raki", "meyhane"]}, {"id": "yeni-lokanta", "n": "Yeni Lokanta (Karaköy)", "d": "Beyoğlu", "c": ["meyhane"]}, {"id": "despina", "n": "Despina (Kurtuluş)", "d": "Şişli", "c": ["raki", "meyhane"]}, {"id": "klein", "n": "Klein (Harbiye)", "d": "Şişli", "c": ["techno", "kulup"]}, {"id": "babylon", "n": "Babylon Bomonti", "d": "Şişli", "c": ["canli", "kulup"]}, {"id": "lucca", "n": "Lucca (Bebek)", "d": "Beşiktaş", "c": ["bar", "kokteyl"]}, {"id": "ruby", "n": "Ruby İstanbul (Ortaköy)", "d": "Beşiktaş", "c": ["kulup"]}, {"id": "akaretler", "n": "Akaretler Caddesi", "d": "Beşiktaş", "c": ["bar", "kokteyl"]}, {"id": "lelabbo", "n": "Lelabbo Moda", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "fahri-konsolos", "n": "Fahri Konsolos", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "townhouse", "n": "The Townhouse (Suadiye)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "popmod", "n": "PopMod (Moda)", "d": "Kadıköy", "c": ["kulup", "pub"]}, {"id": "zeplin", "n": "Zeplin", "d": "Kadıköy", "c": ["bar", "canli"]}, {"id": "kadife", "n": "Kadife Sokağı (Barlar Sokağı)", "d": "Kadıköy", "c": ["bar", "pub"]}, {"id": "caddebostan", "n": "Caddebostan Bar Caddesi", "d": "Kadıköy", "c": ["bar", "kulup"]}, {"id": "sortie", "n": "Sortie (Kuruçeşme)", "d": "Beşiktaş", "c": ["kulup"]}, {"id": "noir", "n": "Noir Club İstanbul (Kuruçeşme)", "d": "Beşiktaş", "c": ["kulup"]}, {"id": "oligark", "n": "Oligark Club İstanbul (Kuruçeşme)", "d": "Beşiktaş", "c": ["kulup"]}, {"id": "ezberbozan", "n": "Ezberbozan Meyhane Sortie (Kuruçeşme)", "d": "Beşiktaş", "c": ["meyhane", "raki"]}, {"id": "alaf-2tek", "n": "ALAF 2TEK (Kuruçeşme)", "d": "Beşiktaş", "c": ["meyhane", "raki"]}, {"id": "incirli", "n": "İncirli Şaraphane (Kuruçeşme)", "d": "Beşiktaş", "c": ["bar"]}, {"id": "niwa", "n": "Sortie Niwa Bar (Kuruçeşme)", "d": "Beşiktaş", "c": ["bar", "kokteyl"]}, {"id": "la-bouteille", "n": "La Bouteille (Kuruçeşme)", "d": "Beşiktaş", "c": ["bar"]}, {"id": "o-maestros", "n": "O Maestros (Arnavutköy)", "d": "Beşiktaş", "c": ["meyhane", "raki"]}, {"id": "arkaoda", "n": "Arkaoda (Kadife Sokak)", "d": "Kadıköy", "c": ["kulup", "techno", "canli"]}, {"id": "karga", "n": "Karga Bar (Kadife Sokak)", "d": "Kadıköy", "c": ["bar", "kulup", "canli"]}, {"id": "monks", "n": "Monks (Moda)", "d": "Kadıköy", "c": ["kulup", "bar"]}, {"id": "zor", "n": "Zor (Moda)", "d": "Kadıköy", "c": ["kulup"]}, {"id": "bakkal", "n": "Bakkal Cocktail Bar (Moda)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "mathilda", "n": "Mathilda’s Cocktail Bar (Moda)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "ayi-disko", "n": "Ayı Disko (Moda)", "d": "Kadıköy", "c": ["pub", "canli"]}, {"id": "belfast", "n": "Belfast Irish Pub", "d": "Kadıköy", "c": ["pub"]}, {"id": "dorock", "n": "Dorock XL", "d": "Kadıköy", "c": ["canli", "kulup"]}, {"id": "kadikoy-sahne", "n": "Kadıköy Sahne", "d": "Kadıköy", "c": ["canli"]}, {"id": "hane", "n": "Hane Kadıköy", "d": "Kadıköy", "c": ["meyhane", "raki"]}, {"id": "perihan", "n": "Perihan Meyhane", "d": "Kadıköy", "c": ["meyhane", "raki"]}, {"id": "yelkenci", "n": "Yelkenci Karaköy", "d": "Beyoğlu", "c": ["raki", "meyhane"]}, {"id": "moise", "n": "Moise Karaköy", "d": "Beyoğlu", "c": ["meyhane", "raki"]}, {"id": "tershane", "n": "Tershane Karaköy", "d": "Beyoğlu", "c": ["meyhane", "raki"]}, {"id": "bonn", "n": "BONN Karaköy", "d": "Beyoğlu", "c": ["meyhane", "raki"]}, {"id": "karakoy-dem", "n": "Karaköy Dem Meyhanesi", "d": "Beyoğlu", "c": ["raki", "meyhane"]}, {"id": "veranda-pera", "n": "Veranda Pera", "d": "Beyoğlu", "c": ["meyhane", "raki"]}, {"id": "perri", "n": "Perri (Karaköy)", "d": "Beyoğlu", "c": ["meyhane", "rooftop", "raki"]}, {"id": "vertical", "n": "Vertical İstanbul (Caddebostan)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "peat-and-sherry", "n": "Peat and Sherry (Caddebostan)", "d": "Kadıköy", "c": ["bar"]}, {"id": "zest-society", "n": "Zest Society (Caddebostan)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "cheerz", "n": "Cheerz Caddebostan", "d": "Kadıköy", "c": ["kokteyl", "pub"]}, {"id": "bibucuk", "n": "BiBuçuk Caddebostan", "d": "Kadıköy", "c": ["pub", "bar"]}, {"id": "rakkas", "n": "Rakkas Bar & Restaurant (Caddebostan)", "d": "Kadıköy", "c": ["bar", "canli"]}, {"id": "paolina", "n": "Paolina Cocktail & Kitchen (Bağdat Caddesi)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "gou-society", "n": "GOU Society (Bağdat Caddesi)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "zurafa", "n": "Zurafa No203 Kitchen & Cocktail (Göztepe)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}, {"id": "allen", "n": "Allen Kitchen & Cocktail (Suadiye)", "d": "Kadıköy", "c": ["kokteyl", "bar"]}];
@@ -947,7 +1077,7 @@ let SITE={transfer_discount:15,packages:[{plan:"haftalik",name:"Gold",days:7,pri
 const tl=n=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2})+" ₺";
 async function loadSite(){if(!sb)return;try{const{data,error}=await sb.rpc("site_info");if(error||!data)return;SITE=data;if(data.web_packages&&!document.documentElement.classList.contains("native"))SITE.packages=data.web_packages;
  (SITE.packages||[]).forEach(p=>{const a=document.querySelector(`[data-tp="${p.plan}"]`),b=document.querySelector(`[data-lp="${p.plan}"]`);if(a)a.textContent=tl(p.transfer_price);if(b){b.textContent=tl(p.price);b.hidden=Number(p.price)===Number(p.transfer_price)}});
- $("#hdisc").textContent="%"+(SITE.transfer_discount||0);
+ $("#hdisc").textContent="%"+(SITE.transfer_discount||0);{const hp=document.querySelector(".hvb.pay");if(hp)hp.hidden=!Number(SITE.transfer_discount)}
  document.querySelectorAll(".cardp").forEach(e=>{const pk=(SITE.packages||[]).find(p=>p.plan===e.dataset.cardp);e.hidden=!SITE.card_enabled||!pk||pk.card===false});$("#cinfo").textContent=SITE.company_info||"";$("#fwb").hidden=!SITE.free_for_women;drawRooms()}catch(e){}}
 loadSite();
 let PAY=null;
@@ -1107,7 +1237,7 @@ const REFK="isd_ref";try{const rp=new URLSearchParams(location.search).get("ref"
 async function claimRef(u){if(!u||!sb)return;let c=null;try{c=localStorage.getItem(REFK)}catch(e){}if(!c)return;try{const r=await sb.rpc("claim_referral",{p_code:c});if(!r.error&&r.data!=="no_profile")localStorage.removeItem(REFK)}catch(e){}}
 async function refreshNav(){const u=await user();
  const x=u?`<button class="btn-g" data-auth="account">Profilim</button>`:`<button data-auth="login">Giriş yap</button><button class="btn-g" data-auth="register">Üye ol</button>`;
- $("#navbtn").innerHTML=x;$("#mauth").innerHTML=x;notifStart(u);claimRef(u);if(typeof socialAuth==="function")socialAuth(u)}
+ $("#navbtn").innerHTML=x;$("#mauth").innerHTML=x;document.documentElement.classList.toggle("uye",!!u);if(u&&window.MWEB){window.MWEB=false;await claimRef(u);location.replace("/m/");return}notifStart(u);claimRef(u);if(typeof socialAuth==="function")socialAuth(u)}
 if(sb){refreshNav();sb.auth.onAuthStateChange((ev,ss)=>{if(ev==="SIGNED_OUT")__uLast=null;else if(ss&&ss.user)__uLast=ss.user;setTimeout(()=>{refreshNav();if(ev==="PASSWORD_RECOVERY")$("#pwd").showModal()},0)})}
 $("#mauth").innerHTML=$("#navbtn").innerHTML;
 /* mobil menü */
@@ -1546,7 +1676,7 @@ var INAPP=(function(){let v=false;try{v=NATIVE||new URLSearchParams(location.sea
 <dialog id="promod" style="border:0;border-radius:22px;padding:0;max-width:420px;width:92vw;background:#140709;color:#fff6ea;box-shadow:0 30px 80px rgba(0,0,0,.6)">
 <div style="padding:34px 28px 26px;text-align:center;background:radial-gradient(circle at 50% 0,#7a0f24 0,#140709 70%)">
 <div style="font-size:54px;line-height:1">🎉</div>
-<div style="font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:700;margin:10px 0 6px">Tebrikler!</div>
+<div style="font-family:Urbanist,sans-serif;font-size:30px;font-weight:700;margin:10px 0 6px">Tebrikler!</div>
 <div id="promot" style="font-size:20px;font-weight:800;color:#f2d48f;margin-bottom:10px"></div>
 <p id="promop" style="margin:0 0 18px;line-height:1.55;color:#eadfd3;font-size:15.5px"></p>
 <div style="background:rgba(242,212,143,.1);border:1px solid rgba(242,212,143,.35);border-radius:14px;padding:12px 14px;font-size:14px;color:#f2d48f;margin-bottom:20px">📱 ISDAMBUL iPhone uygulaması App Store'da! Android uygulamasını da sitemizden indirebilirsin.</div>
@@ -1578,7 +1708,7 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pro
 <div style="position:relative;padding:32px 26px 22px;text-align:center;background:radial-gradient(circle at 50% 0,#5a0c1d 0,#140709 70%)">
 <button type="button" id="appdx" aria-label="Kapat" style="position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#f6e9ec;font-size:20px;line-height:1;cursor:pointer">×</button>
 <div style="font-size:46px;line-height:1">📲</div>
-<div style="font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;margin:10px 0 6px">ISDAMBUL uygulaması yayında!</div>
+<div style="font-family:Urbanist,sans-serif;font-size:28px;font-weight:700;margin:10px 0 6px">ISDAMBUL uygulaması yayında!</div>
 <p style="margin:0 0 18px;color:#d8c7c9;font-size:15px;line-height:1.5">Bildirimleri kaçırma, odalara tek dokunuşla katıl. Uygulamayı ücretsiz indir.</p>
 <a href="https://apps.apple.com/tr/app/isdambul/id6849339831" target="_blank" rel="noopener" class="appdl" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:13px;text-decoration:none;font-weight:800;font-size:16px;margin-bottom:10px"><svg width="18" height="20" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9M262.1 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3"/></svg>App Store'dan indir</a>
 <a href="/isdambul.apk" download="ISDAMBUL.apk" class="appdl" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#0f3d22;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px;text-decoration:none;font-weight:800;font-size:16px">🤖 Android uygulamasını indir</a>
@@ -1588,7 +1718,7 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pro
 <div style="position:relative;padding:34px 26px 24px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#4a1275 0%,#14061f 55%,#07030b 100%)">
 <button type="button" id="vipx" aria-label="Kapat" style="position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(216,155,255,.45);background:rgba(0,0,0,.35);color:#f0d9ff;font-size:20px;line-height:1;cursor:pointer">×</button>
 <div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 12px;border-radius:99px;background:linear-gradient(90deg,#c86bff,#ff5fd2);color:#fff;box-shadow:0 0 18px rgba(200,107,255,.6)">YENİ</div>
-<div style="font-family:'Playfair Display',Georgia,serif;font-size:40px;font-weight:700;margin:14px 0 4px;background:linear-gradient(90deg,#f0c2ff,#c86bff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent">VIP Elite</div>
+<div style="font-family:Urbanist,sans-serif;font-size:40px;font-weight:700;margin:14px 0 4px;background:linear-gradient(90deg,#f0c2ff,#c86bff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent">VIP Elite</div>
 <div style="font-size:15px;color:#d9c3ee;margin-bottom:16px">Kapılar sana açık: beklemeden içeri gir.</div>
 <ul style="list-style:none;padding:0;margin:0 0 18px;text-align:left;font-size:15px;line-height:1.5">
 <li style="margin:8px 0">🔓 <b>Onay beklemeden istediğin odaya anında gir</b> — istek gönderme, cevap bekleme yok</li>
@@ -1617,9 +1747,10 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pro
  document.getElementById("appdx").onclick=closeApp;document.getElementById("appdy").onclick=closeApp;
  a.addEventListener("click",function(e){if(e.target===a)closeApp()});a.addEventListener("cancel",function(e){e.preventDefault();closeApp()});
  Array.prototype.forEach.call(a.querySelectorAll(".appdl"),function(l){l.addEventListener("click",function(){setTimeout(closeApp,300)})});
- setTimeout(function(){try{var h=document.documentElement.classList;if(h.contains("native")||h.contains("inapp"))return;
+ var bas=0;(function bekle(){if(document.querySelector("dialog[open]")){bas=0;setTimeout(bekle,1000);return}if(!bas)bas=Date.now();if(Date.now()-bas<12000){setTimeout(bekle,1000);return}ac()})();
+ function ac(){try{var h=document.documentElement.classList;if(h.contains("native")||h.contains("inapp"))return;if(window.MWEB){vip();return}
   var p=document.getElementById("promod");if(p&&p.open){setTimeout(vip,1000);return}
-  a.showModal();shown=true}catch(e){vip()}},800);
+  a.showModal();shown=true}catch(e){vip()}}
 })();
 </script>
 </body>
