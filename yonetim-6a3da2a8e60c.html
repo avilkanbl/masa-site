@@ -108,12 +108,12 @@ async function mfaView(){
 async function logout(){await sb.auth.signOut();location.reload()}
 $("#out").onclick=e=>{e.preventDefault();logout()};
 
-const TABS=[["ozet","Özet"],["satis","Satışlar"],["kaynak","Kaynaklar"],["odeme","Ödemeler","pending_payments"],["kart","Kart (Shopier)"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
+const TABS=[["ozet","Özet"],["satis","Satışlar"],["kaynak","Kaynaklar"],["odeme","Ödemeler","pending_payments"],["uyelik","Üyelikler"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
 async function render(){
  try{STATS=await rpc("admin_stats")}catch(e){STATS={}}
  app.innerHTML=`<nav>${TABS.map(([k,l,s])=>`<button data-tab="${k}" aria-selected="${TAB===k}">${l}${s&&STATS[s]?`<span class="badge">${STATS[s]}</span>`:""}</button>`).join("")}</nav><div class="msg" id="flash"></div><div id="pane"><p class="empty">Yükleniyor…</p></div>`;
  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
- try{await ({ozet,satis,kaynak,odeme,kart,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
+ try{await ({ozet,satis,kaynak,odeme,uyelik,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
 
 
 /* Satışlar (gelir ve üye raporu) */
@@ -177,11 +177,10 @@ async function ayar(){const s=await rpc("site_info");
 async function ozet(){const s=STATS;
  const c=[["pending_payments","Onay bekleyen ödeme"],["revenue_30d","Son 30 gün gelir (₺)"],["users","Toplam üye"],["users_7d","Son 7 gün yeni üye"],["verified","Onaylı üye"],["pending_photos","Bekleyen fotoğraf"],["open_rooms","Açık oda"],["rooms_total","Toplam oda"],["pending_requests","Bekleyen katılma isteği"],["messages","Sohbet mesajı"],["open_reports","Açık şikâyet"],["banned","Askıya alınan"]];
  $("#pane").innerHTML=`<div class="cards">${c.map(([k,l])=>`<div class="card"><b>${s[k]??0}</b><span>${l}</span></div>`).join("")}</div>
- <div class="card" style="margin-top:16px;max-width:720px"><h3 style="margin-top:0">Üyelik (Gold / Platinum)</h3><p class="mute" style="margin-top:0">Sitede kartla satış için Shopier'de "Gold üyelik – 199 TL" ve "Platinum üyelik – 399 TL" ürünlerini oluştur ve ürün linklerini buraya yapıştır. Link boşsa o üyelik yalnızca havale/EFT ile satılır. Mobil uygulama App Store / Google Play satın alımını kullanır.</p>
- <div class="bar"><label>Gold (haftalık) Shopier linki<input id="mp_g" style="width:320px" placeholder="https://www.shopier.com/..."></label></div>
- <div class="bar"><label>Platinum (aylık) Shopier linki<input id="mp_p" style="width:320px" placeholder="https://www.shopier.com/..."></label><button class="g" id="mps">Kaydet</button></div>
+ <div class="card" style="margin-top:16px;max-width:720px"><h3 style="margin-top:0">Üyelik ver (Gold / Platinum)</h3><p class="mute" style="margin-top:0">Kimin hangi üyeliği olduğunu <a href="#" id="go_uy" style="color:var(--gold)">Üyelikler</a> sekmesinde görebilirsin.</p>
  <div class="bar" style="margin-top:10px"><label>Üyelik ver (e-posta)<input id="mg_e" style="width:240px" placeholder="uye@ornek.com"></label><label>Üyelik<select id="mg_p"><option value="haftalik">Gold · 7 gün</option><option value="aylik">Platinum · 30 gün</option></select></label><button id="mgs">Tanımla</button></div>
- <div id="mlist" class="mute" style="margin-top:8px;font-size:.88rem"></div></div>`;
+ </div>`;
+ $("#go_uy").onclick=e=>{e.preventDefault();TAB="uyelik";render()};
  const st=s.settings||{};
  $("#pane").insertAdjacentHTML("beforeend",`<div class="card" style="margin-top:16px;max-width:720px"><h3 style="margin-top:0">Havale / ödeme ayarları</h3>
  <div class="bar"><label>IBAN<input id="s_iban" value="${esc(st.iban||"")}" style="width:300px"></label><label>Alıcı (hesap sahibi)<input id="s_holder" value="${esc(st.account_holder||"")}" style="width:240px" placeholder="Ad Soyad / Ünvan"></label></div>
@@ -194,9 +193,6 @@ async function ozet(){const s=STATS;
   await rpc("admin_set_setting",{p_key:"transfer_discount",p_value:parseInt($("#s_disc").value||"0",10)});flash("Ayarlar kaydedildi.",true)}catch(e){flash(e.message,false)}};
  rpc("admin_seed_count").then(n=>{if(!n)return;$("#pane").insertAdjacentHTML("beforeend",`<div class="card" style="margin-top:16px;max-width:520px;border:1px solid #b3361f"><h3 style="margin-top:0">Demo hesaplar</h3><p class="mute" style="margin-top:0">Sitede deneme için açılmış <b>${n}</b> demo hesap ve odaları var. Siteyi herkese açmadan önce sil.</p><button class="r" id="purge">Demo hesapların hepsini sil</button></div>`);
   $("#purge").onclick=async()=>{if(!confirm(n+" demo hesap, odaları, istekleri ve mesajları kalıcı olarak silinecek. Emin misin?"))return;try{const k=await rpc("admin_purge_seed");flash(k+" demo hesap silindi.",true);render()}catch(e){flash(e.message,false)}}}).catch(()=>{});
- rpc("admin_get_membership_products").then(v=>{v=v||{};if(v.haftalik)$("#mp_g").value=v.haftalik.url||"";if(v.aylik)$("#mp_p").value=v.aylik.url||""}).catch(()=>{});
- rpc("admin_memberships").then(L=>{const A=(L||[]).filter(x=>x.active);$("#mlist").innerHTML=A.length?`<b>Aktif üyelikler (${A.length}):</b><br>`+A.slice(0,50).map(x=>`${esc(x.name||"")} · ${esc(x.email||"")} · ${esc(x.plan||"Özel")} · ${new Date(x.expires_at).toLocaleDateString("tr-TR")} · ${esc(x.source)}${x.auto_renew?" · otomatik yenilenir":""}`).join("<br>"):"Henüz aktif üyelik yok."}).catch(()=>{});
- $("#mps").onclick=async()=>{try{await rpc("admin_set_membership_products",{p_gold_url:$("#mp_g").value,p_platinum_url:$("#mp_p").value});flash("Shopier üyelik linkleri kaydedildi.",true)}catch(e){flash(e.message,false)}};
  $("#mgs").onclick=async()=>{const em=$("#mg_e").value.trim();if(!em)return flash("E-posta yaz.",false);try{const u=await rpc("admin_grant_membership_email",{p_email:em,p_plan:$("#mg_p").value,p_note:"Yönetim panelinden"});flash("Üyelik tanımlandı: "+new Date(u).toLocaleDateString("tr-TR")+" tarihine kadar.",true);render()}catch(e){flash(e.message,false)}}}
 
 /* Ödemeler */
@@ -221,34 +217,31 @@ async function odeme(){const L=await rpc("admin_payments",{p_status:PSCOPE});
   try{if(b.dataset.pok){if(!confirm("Ödeme hesabına geçtiyse onayla. Üyelik hemen başlayacak."))return;b.disabled=true;await rpc("admin_decide_payment",{p_id:b.dataset.pok,p_approve:true});flash("Ödeme onaylandı, üyelik başlatıldı.",true)}
    else{const why=prompt("Reddetme nedeni (üyeye gösterilir, isteğe bağlı):","Ödeme hesabımıza ulaşmadı.");if(why===null)return;await rpc("admin_decide_payment",{p_id:b.dataset.pno,p_approve:false,p_note:why});flash("Ödeme reddedildi.",true)}
    render()}catch(x){flash(x.message,false);b.disabled=false}}}
-/* Kart ödemeleri (Shopier) */
-let KSCOPE="all";
-async function kart(){const L=await rpc("admin_shopier_orders",{p_status:KSCOPE});
- const sl={credited:["Tanımlandı","ok"],unmatched:["Eşleşmedi","wait"],test:["Test","" ],ignored:["Tanınmayan ürün","no"]};
- $("#pane").innerHTML=`<div class="bar"><label>Göster<select id="kss"><option value="all">Tümü</option><option value="unmatched">Eşleşmeyenler</option><option value="credited">Yüklenenler</option><option value="test">Testler</option></select></label>
- <span class="mute">Shopier'den gelen kart ödemeleri burada listelenir. Üye, sipariş notuna yazdığı e-postayla otomatik eşleştirilir.</span></div>
- ${L.length?`<div class="tw"><table><thead><tr><th>Tarih</th><th>Sipariş</th><th>Alıcı (Shopier)</th><th>Paket / tutar</th><th>Not</th><th>Durum · üye</th><th>İşlem</th></tr></thead><tbody>${L.map(o=>`<tr>
- <td>${dt(o.created_at)}</td><td><b style="font-family:monospace">${esc(o.order_id)}</b></td>
- <td>${esc(o.buyer_name||"–")}<br><span class="mute">${esc(o.email||"")}</span></td>
- <td>${o.plan?(o.plan==="haftalik"?"Gold":"Platinum")+" üyelik":(o.coins??"?")+" coin"}<br><span class="mute">${o.price!=null?tl(o.price):"–"}</span></td>
- <td><span class="mute">${esc(o.note||"–")}</span></td>
- <td><span class="st ${(sl[o.status]||["",""])[1]}">${(sl[o.status]||[o.status])[0]}</span>${o.user_email?`<br><span class="mute">${esc(o.user_name||"")} · ${esc(o.user_email)}</span>`:""}</td>
- <td>${o.status==="unmatched"?`<button class="sm g" data-kas="${esc(o.order_id)}">Üyeye ata</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Henüz kart ödemesi yok.</p>'}
- <p class="mute" style="font-size:.85rem">"Eşleşmedi" görünen ödemelerde, alıcıyla iletişime geçip sitedeki üyelik e-postasını öğren ve "Üyeye ata" ile üyeliği tanımla.</p>`;
- $("#kss").value=KSCOPE;$("#kss").onchange=e=>{KSCOPE=e.target.value;render()};
- $("#pane").onclick=async e=>{const b=e.target.closest("[data-kas]");if(!b)return;
-  const m=prompt("Ödemenin tanımlanacağı üyenin sitedeki e-posta adresi:","");if(!m)return;
-  try{b.disabled=true;await rpc("admin_assign_shopier",{p_order:b.dataset.kas,p_email:m.trim()});flash("Ödeme üyeye tanımlandı.",true);render()}catch(x){flash(x.message,false);b.disabled=false}}}
-function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
-function watchPayments(){if(PWATCH)return;let last=null;
- const notify=(t,b)=>{beep();document.title="(!) "+BASE_TITLE;try{if(("Notification" in window)&&Notification.permission==="granted")new Notification(t,{body:b})}catch(e){}};
- const poll=async()=>{try{const s=await rpc("admin_stats");const n=s.pending_payments||0;if(last!==null&&n>last)notify("Yeni havale bildirimi","Onay bekleyen "+n+" ödeme var.");last=n;
-  const bd=document.querySelector('[data-tab="odeme"]');if(bd)bd.innerHTML="Ödemeler"+(n?`<span class="badge">${n}</span>`:"");if(!n)document.title=BASE_TITLE;
-  if(TAB==="odeme"&&n!==STATS.pending_payments){STATS.pending_payments=n;if(!document.querySelector("dialog[open]"))odeme().catch(()=>{})}}catch(e){}};
- PWATCH=setInterval(poll,20000);poll();
- try{sb.channel("adm-pay").on("postgres_changes",{event:"*",schema:"public",table:"payments"},()=>poll()).subscribe()}catch(e){}
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)document.title=BASE_TITLE})}
-
+/* Üyelikler: kimin hangi üyeliği var */
+let UYF="aktif",UYQ="";
+const KAYNAK={ios:"Apple",android:"Google Play",havale:"Havale",shopier:"Kart",kampanya:"Kampanya",panel:"Panel",admin:"Panel"};
+async function uyelik(){const L=(await rpc("admin_memberships"))||[],now=Date.now();
+ const st=x=>x.revoked_at?"iptal":x.active?"aktif":new Date(x.starts_at)>now?"bekliyor":"bitti";
+ const paid=x=>x.source!=="kampanya";
+ const A=L.filter(x=>st(x)==="aktif");
+ const cnt=(f)=>new Set(A.filter(f).map(x=>x.user_id)).size;
+ const cards=[["Aktif ücretli üye",cnt(paid)],["Platinum",cnt(x=>paid(x)&&x.plan_key==="aylik")],["Gold",cnt(x=>paid(x)&&x.plan_key==="haftalik")],["VIP Elite",cnt(x=>paid(x)&&x.plan_key==="elite")],["Ücretsiz / kampanya",cnt(x=>!paid(x))],["Otomatik yenilenen",cnt(x=>x.auto_renew)]];
+ const q=UYQ.toLowerCase();
+ const R=L.filter(x=>(UYF==="hepsi"||st(x)===UYF||(UYF==="ucretli"&&paid(x)&&st(x)==="aktif"))&&(!q||(x.name||"").toLowerCase().includes(q)||(x.email||"").toLowerCase().includes(q)));
+ const kalan=x=>{const d=Math.ceil((new Date(x.expires_at)-now)/864e5);return d>0?d+" gün":"—"};
+ const dt=v=>v?new Date(v).toLocaleDateString("tr-TR",{day:"2-digit",month:"short",year:"numeric"}):"—";
+ const badge=s=>({aktif:'<span style="color:#3bbf6e;font-weight:700">● Aktif</span>',bitti:'<span class="mute">Bitti</span>',iptal:'<span style="color:#d9534f">İptal</span>',bekliyor:'<span style="color:var(--gold)">Bekliyor</span>'})[s];
+ $("#pane").innerHTML=`<div class="cards">${cards.map(([l,v])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+ <div class="bar" style="margin:16px 0 10px">${[["aktif","Aktif"],["ucretli","Ücretli aktif"],["bitti","Biten"],["iptal","İptal"],["hepsi","Hepsi"]].map(([k,l])=>`<button data-uyf="${k}" class="${UYF===k?"g":""}">${l}</button>`).join("")}
+ <input id="uyq" placeholder="İsim veya e-posta ara" value="${esc(UYQ)}" style="width:240px"></div>
+ ${R.length?`<div class="tw"><table><thead><tr><th>Üye</th><th>E-posta</th><th>Cinsiyet</th><th>Üyelik</th><th>Kaynak</th><th>Başlangıç</th><th>Bitiş</th><th>Kalan</th><th>Yenileme</th><th>Durum</th></tr></thead><tbody>${R.map(x=>`<tr>
+ <td><b>${esc(x.name||"—")}</b></td><td>${esc(x.email||"")}</td><td>${esc(x.gender||"—")}</td>
+ <td><b>${esc(x.plan||"Özel")}</b></td><td>${esc(KAYNAK[x.source]||x.source||"")}${x.env==="Sandbox"?' <span class="mute">(test)</span>':""}</td>
+ <td>${dt(x.starts_at)}</td><td>${dt(x.expires_at)}</td><td>${st(x)==="aktif"?kalan(x):"—"}</td>
+ <td>${x.auto_renew?"Otomatik":"—"}</td><td>${badge(st(x))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Bu filtrede üyelik yok.</p>`}
+ <p class="mute" style="font-size:.85rem">Toplam ${R.length} kayıt. "Kampanya" ücretsiz verilen üyeliklerdir; diğer kaynaklar ücretlidir.</p>`;
+ app.querySelectorAll("[data-uyf]").forEach(b=>b.onclick=()=>{UYF=b.dataset.uyf;uyelik()});
+ const qi=$("#uyq");qi.oninput=()=>{UYQ=qi.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{uyelik().then(()=>{const n=$("#uyq");n.focus();n.setSelectionRange(n.value.length,n.value.length)})},250)}}
 /* Fotoğraflar */
 async function foto(){const L=await rpc("admin_pending_photos");
  if(!L.length){$("#pane").innerHTML='<p class="empty">Bekleyen fotoğraf yok.</p>';return}
