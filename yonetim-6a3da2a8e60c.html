@@ -198,6 +198,7 @@ async function ozet(){const s=STATS;
 /* Ödemeler */
 let PSCOPE="open",PWATCH=null,BASE_TITLE=document.title;
 const tl=n=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺";
+const payAd=p=>p.product==="jeton"?p.coins+" jeton":p.plan?({haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"}[p.plan]||p.plan)+" üyelik":p.coins+" coin";
 async function odeme(){const L=await rpc("admin_payments",{p_status:PSCOPE});
  const sl={awaiting:["Ödeme bekleniyor",""],submitted:["Ödendi bildirildi","wait"],approved:["Onaylandı","ok"],rejected:["Reddedildi","no"]};
  const perm=("Notification" in window)?Notification.permission:"unsupported";
@@ -206,15 +207,15 @@ async function odeme(){const L=await rpc("admin_payments",{p_status:PSCOPE});
  <span class="mute">Yeni ödeme bildirimi geldiğinde bu sekme açıkken sesli uyarı ve bildirim alırsın.</span></div>
  ${L.length?`<div class="tw"><table><thead><tr><th>Tarih</th><th>Üye</th><th>Paket / tutar</th><th>Referans · gönderen</th><th>Durum</th><th>İşlemler</th></tr></thead><tbody>${L.map(p=>`<tr>
  <td>${dt(p.submitted_at||p.created_at)}</td><td><strong>${esc(p.name)}</strong><br><span class="mute">${esc(p.email)}</span></td>
- <td><b>${tl(p.amount)}</b><br><span class="mute">${p.plan?esc(p.name||p.plan)+" üyelik":p.coins+" coin"} · liste ${tl(p.list_price)}</span></td>
+ <td><b>${tl(p.amount)}</b><br><span class="mute">${payAd(p)} · liste ${tl(p.list_price)}</span></td>
  <td><b style="font-family:monospace">${esc(p.ref_code)}</b><br><span class="mute">${esc(p.sender_name||"–")}</span></td>
  <td><span class="st ${(sl[p.status]||["",""])[1]}">${(sl[p.status]||[p.status])[0]}</span>${p.admin_note?`<br><span class="mute">${esc(p.admin_note)}</span>`:""}</td>
- <td><div class="acts">${p.status==="awaiting"||p.status==="submitted"?`<button class="sm g" data-pok="${p.id}">Onayla · ${p.plan?esc(p.name||p.plan)+" üyeliği başlat":p.coins+" coin yükle"}</button><button class="sm r" data-pno="${p.id}">Reddet</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Ödeme yok.</p>'}
- <p class="mute" style="font-size:.85rem">Onaylamadan önce banka hesabında tutarın ve açıklamadaki referans kodunun geldiğini kontrol et. Onayladığında üyelik (Gold/Platinum) üyenin hesabında anında başlar ve üyeye "Ödemeniz onaylandı" mesajı gösterilir.</p>`;
+ <td><div class="acts">${p.status==="awaiting"||p.status==="submitted"?`<button class="sm g" data-pok="${p.id}">Onayla · ${p.plan?payAd(p)+" başlat":payAd(p)+" yükle"}</button><button class="sm r" data-pno="${p.id}">Reddet</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Ödeme yok.</p>'}
+ <p class="mute" style="font-size:.85rem">Onaylamadan önce banka hesabında tutarın ve açıklamadaki referans kodunun geldiğini kontrol et. Onayladığında üyelik başlar ya da jeton üyenin hesabına yüklenir ve üyeye "Ödemeniz onaylandı" mesajı gösterilir.</p>`;
  $("#pss").value=PSCOPE;$("#pss").onchange=e=>{PSCOPE=e.target.value;render()};
  const np=$("#nperm");if(np)np.onclick=async()=>{await Notification.requestPermission();render()};
  $("#pane").onclick=async e=>{const b=e.target.closest("[data-pok],[data-pno]");if(!b)return;
-  try{if(b.dataset.pok){if(!confirm("Ödeme hesabına geçtiyse onayla. Üyelik hemen başlayacak."))return;b.disabled=true;await rpc("admin_decide_payment",{p_id:b.dataset.pok,p_approve:true});flash("Ödeme onaylandı, üyelik başlatıldı.",true)}
+  try{if(b.dataset.pok){if(!confirm("Para banka hesabına geçtiyse onayla. Üyelik ya da jeton üyeye hemen tanımlanır."))return;b.disabled=true;await rpc("admin_decide_payment",{p_id:b.dataset.pok,p_approve:true});flash("Ödeme onaylandı, üyeye tanımlandı.",true)}
    else{const why=prompt("Reddetme nedeni (üyeye gösterilir, isteğe bağlı):","Ödeme hesabımıza ulaşmadı.");if(why===null)return;await rpc("admin_decide_payment",{p_id:b.dataset.pno,p_approve:false,p_note:why});flash("Ödeme reddedildi.",true)}
    render()}catch(x){flash(x.message,false);b.disabled=false}}}
 /* Üyelikler: kimin hangi üyeliği var */

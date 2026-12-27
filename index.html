@@ -398,6 +398,29 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .ckbar{bottom:calc(76px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* jeton ve hediye */
+html:not(.gifts) .jtw,html:not(.gifts) [data-jeton],html:not(.gifts) #dmg{display:none!important}
+.jbar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:22px;background:#3d0716;color:#fff;padding:16px 20px;margin:0 0 18px;cursor:pointer}
+#myb .jbar{max-width:570px;margin-left:auto;margin-right:auto}
+.jbar b{display:block;font-size:1.35rem;line-height:1.2}.jbar span{font-size:.9rem;opacity:.85}.jbar i{margin-left:auto;font-style:normal;font-weight:700;background:#efd3a0;color:#33060f;border-radius:99px;padding:8px 16px;white-space:nowrap}
+.jq{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.jq button{padding:8px 16px}.jq button.on{background:#7d1230;border-color:#7d1230;color:#fff}
+.jtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.jtot b{font-size:1.7rem}
+.jhis div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}.jhis small{color:var(--mute);display:block}
+#dmg{padding:10px 13px;font-size:1.2rem;line-height:1}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.ggrid button{display:flex;flex-direction:column;align-items:center;border-radius:16px;background:var(--ivory);border:2px solid transparent;padding:10px 4px;font-size:.84rem;line-height:1.2;color:var(--ink)}
+.ggrid button em{font-style:normal;font-size:2.2rem;line-height:1.25}.ggrid button b{margin-top:auto;padding-top:4px;color:var(--gold-d)}.ggrid button.on{border-color:#7d1230;background:#fbe6e4}
+#giftd{max-width:480px;max-height:88vh;overflow:auto}#giftd h4{margin:0;font-size:.95rem;color:var(--mute)}
+.gmsg{text-align:center;padding:4px 14px}.gmsg em{display:block;font-style:normal;font-size:3.4rem;line-height:1.2}.gmsg strong{display:block;font-size:1.05rem}.gmsg small{opacity:.8}.gmsg button{display:block;margin:6px auto 0;border:0;background:none;padding:2px 6px;font-size:.8rem;text-decoration:underline;color:inherit;opacity:.8}.gmsg.off{opacity:.55}
+.gshelf{display:flex;flex-wrap:wrap;gap:14px}.gshelf span{text-align:center;font-size:.85rem;color:var(--mute)}.gshelf em{display:block;font-style:normal;font-size:2rem;line-height:1.2}
+#gburst{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;border-radius:0;background:rgba(20,4,10,.78);color:#fff;overflow:hidden;pointer-events:none;animation:gbg 2.4s both}
+#gburst::backdrop{background:none}#gburst:not(:popover-open){display:none}
+#gburst .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:gpop 2.4s both}
+#gburst .c em{font-style:normal;font-size:8rem;line-height:1.15}#gburst .c b{font-size:1.7rem}#gburst .p{position:absolute;bottom:-12%;animation:gup 2.1s linear both}
+@keyframes gbg{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
+@keyframes gpop{0%{transform:scale(.2)}12%{transform:scale(1.25)}20%{transform:scale(.92)}28%{transform:scale(1)}100%{transform:scale(1.04)}}
+@keyframes gup{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120vh) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#gburst .p{display:none}#gburst .c{animation:none}}
 </style>
 <style id="ferah">
 /* === Ferah görünüm (2026-12): açık zemin, bordo ve şampanya. Yalnızca görünüm; metin ve bağlantılar değişmez. === */
@@ -541,7 +564,7 @@ body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-ra
 <nav aria-label="Ana menü"><ul><li><a href="#yakinda">Yakınımdaki kişiler</a></li><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li></ul></nav>
 <div class="navbtn" id="navbtn"><button data-auth="login">Giriş yap</button><button class="btn-g" data-auth="register">Üye ol</button></div>
 <button class="bell" id="bell" aria-label="Bildirimler" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mnav">&#9776;</button></div>
-<div class="mnav" id="mnav" hidden><div class="wrap"><ul><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#yakinda">Yakınlarda arkadaş bul</a></li><li><a href="#profil">Profilim</a></li><li><a href="#disarida">Bu gece dışarıdayım</a></li><li><a href="#akis">Akış</a></li><li><a href="#arkadaslar">Arkadaşlar</a></li><li><a href="#mesajlar">Mesajlar</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul><div id="mauth"></div></div></div></header>
+<div class="mnav" id="mnav" hidden><div class="wrap"><ul><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#yakinda">Yakınlarda arkadaş bul</a></li><li><a href="#profil">Profilim</a></li><li><a href="#disarida">Bu gece dışarıdayım</a></li><li><a href="#akis">Akış</a></li><li><a href="#arkadaslar">Arkadaşlar</a></li><li><a href="#mesajlar">Mesajlar</a></li><li class="jtw"><a href="#profil" data-jeton="1">🪙 Jetonlarım</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul><div id="mauth"></div></div></div></header>
 
 <main id="top">
 <div id="pgbar"><div class="wrap"><a href="#top">← Ana sayfa</a><span id="pgt"></span></div></div>
@@ -1021,6 +1044,7 @@ async function accProfile(u,p){
  ${p.banned?`<p class="msg err" style="display:block">Hesabın askıya alındı. Bir hata olduğunu düşünüyorsan destek@isdambul.com.tr adresine yaz.</p>`:`<p style="color:var(--mute)">${ST[p.photo_status]||""}</p>`}
  ${canUp?`<label>Kendi çektiğin bir fotoğraf (yüzün net görünmeli)<input type="file" id="ph" accept="image/*" capture="user"></label><div class="chk"><input type="checkbox" id="phc"><label for="phc" style="margin:0;color:var(--ink)">Yüzümün göründüğü fotoğrafımın yalnızca profil doğrulaması amacıyla ISDAMBUL ekibince incelenmesine ve saklanmasına açık rıza veriyorum. <a href="gizlilik-kvkk.html" target="_blank" rel="noopener">Aydınlatma Metni</a></label></div><div style="margin-top:14px"><button type="button" class="btn-g" id="up">Fotoğrafı gönder</button></div>`:""}
  <p style="margin-top:16px"><strong>Üyelik:</strong> ${MC&&MC.free?"Kadın üye · katılım ücretsiz":MC&&MC.active?`${esc(MC.plan_name||"")} · ${new Date(MC.until).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})} tarihine kadar${MC.auto_renew?" (otomatik yenilenir)":""}`:"Yok"}${MC&&!MC.free?` <a href="#coin" data-plans="1" data-coinbuy="1" style="margin-left:8px;font-size:.9rem">${MC.active?"Süreyi uzat":"Gold / Platinum üye ol"}</a>`:""}<br><span style="color:var(--mute);font-size:.88rem">${MC&&MC.free?"Odalara üyelik olmadan, sınırsız katılabilirsin.":MC&&MC.active?"Odalara sınırsız katılma isteği gönderebilirsin.":MC&&MC.first_free?"İlk katılma isteğin ücretsiz! Sonrası için Gold (haftalık 199 ₺) ya da Platinum (aylık 399 ₺) üyelik.":"Odalara katılmak için Gold (haftalık 199 ₺) ya da Platinum (aylık 399 ₺) üyelik gerekir."}</span></p>
+ <button type="button" class="jbar" data-jeton="1" style="margin-top:16px"><div><span>Jeton bakiyen</span><b>${await jetonBal()}</b></div><i>Jeton yükle</i></button>
  ${await accInvite()}
  ${await accPays()}
  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">${adm&&admUrl()?`<a class="btn btn-g" href="${admUrl()}">Admin paneli</a>`:""}<button type="button" id="out">Çıkış yap</button></div>`}
@@ -1072,7 +1096,7 @@ $("#accb").addEventListener("click",async e=>{const b=e.target.closest("button,a
   if(r.error){b.disabled=false;return msg(m,"Gönderilemedi: "+terr(r.error),false)}
   msg(m,"Fotoğrafın gönderildi. İnceleme sonucu hesabına yansıyacak.",true);openAcc()}});
 /* ---- Gold / Platinum üyelik satın alma ---- */
-const payLbl=p=>p.plan?(p.name||({haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"}[p.plan]||p.plan))+" üyelik":(p.coins+" coin");
+const payLbl=p=>p.product==="jeton"?p.coins+" jeton":p.plan?(p.name||({haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"}[p.plan]||p.plan))+" üyelik":(p.coins+" coin");
 let SITE={transfer_discount:15,packages:[{plan:"haftalik",name:"Gold",days:7,price:199,transfer_price:169.15},{plan:"aylik",name:"Platinum",days:30,price:399,transfer_price:339.15}],iban:"",account_holder:"",bank_name:"",company_info:""};
 const tl=n=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2})+" ₺";
 async function loadSite(){if(!sb)return;try{const{data,error}=await sb.rpc("site_info");if(error||!data)return;SITE=data;if(data.web_packages&&!document.documentElement.classList.contains("native"))SITE.packages=data.web_packages;
@@ -1142,20 +1166,64 @@ function payStep(p){$("#pym").className="msg";
   $("#pcancel").onclick=async()=>{await sb.rpc("cancel_payment",{p_id:p.id});$("#payd").close()};
   return}
  if(p.status==="submitted"){$("#pyt").textContent="Ödemen kontrol ediliyor";
-  $("#pyb").innerHTML=`<div class="pdone"><div class="ic wait">⏳</div><p style="margin:0 0 6px"><b>Ödeme bildirimin alındı.</b></p><p style="margin:0;color:var(--mute)">Referans: ${esc(p.ref_code)} · ${tl(p.amount)}<br>Ödemen onaylandığında ${payLbl(p)} hesabında otomatik başlayacak. Bu pencereyi kapatabilirsin; durumu Profilim bölümünden de görebilirsin.</p><div class="spin" aria-hidden="true"></div></div>`;
+  $("#pyb").innerHTML=`<div class="pdone"><div class="ic wait">⏳</div><p style="margin:0 0 6px"><b>Ödeme bildirimin alındı.</b></p><p style="margin:0;color:var(--mute)">Referans: ${esc(p.ref_code)} · ${tl(p.amount)}<br>Ödemen onaylandığında ${payLbl(p)} hesabına ${p.product==="jeton"?"yüklenecek ve bildirim alacaksın":"tanımlanacak"}. Bu pencereyi kapatabilirsin; durumu Profilim bölümünden de görebilirsin.</p><div class="spin" aria-hidden="true"></div></div>`;
   payWatch(p);return}
  if(p.status==="approved"){$("#pyt").textContent="Ödemeniz onaylandı";
-  $("#pyb").innerHTML=`<div class="pdone"><div class="ic ok">✓</div><p style="margin:0 0 6px"><b>Ödemeniz onaylandı!</b></p><p style="margin:0;color:var(--mute)">${payLbl(p)} hesabında başladı. Artık odalara sınırsız katılma isteği gönderebilirsin.</p><p style="margin-top:14px"><a class="btn btn-g" href="#odalar" data-pclose="1">Odalara göz at</a></p></div>`;
+  $("#pyb").innerHTML=`<div class="pdone"><div class="ic ok">✓</div><p style="margin:0 0 6px"><b>Ödemeniz onaylandı!</b></p><p style="margin:0;color:var(--mute)">${p.product==="jeton"?`${payLbl(p)} hesabına yüklendi. Sohbette 🎁 düğmesine basıp hediye gönderebilirsin.</p><p style="margin-top:14px"><a class="btn btn-g" href="#mesajlar" data-pclose="1">Mesajlara git</a></p>`:`${payLbl(p)} hesabında başladı. Artık odalara sınırsız katılma isteği gönderebilirsin.</p><p style="margin-top:14px"><a class="btn btn-g" href="#odalar" data-pclose="1">Odalara göz at</a></p>`}</div>`;
   $("#pyb").onclick=e=>{if(e.target.closest("[data-pclose]"))$("#payd").close()};return}
  if(p.status==="rejected"){$("#pyt").textContent="Ödeme onaylanmadı";
   $("#pyb").innerHTML=`<div class="pdone"><div class="ic wait">!</div><p>Bu ödemeyi hesabımızda göremedik.${p.admin_note?`<br><span style="color:var(--mute)">${esc(p.admin_note)}</span>`:""}</p><p style="color:var(--mute);font-size:.9rem">Bir hata olduğunu düşünüyorsan referans kodun (${esc(p.ref_code)}) ve dekontunla destek@isdambul.com.tr adresine yaz.</p></div>`}}
 function payWatch(p){payClose();PAY={id:p.id,t:null,ch:null};
- const check=async()=>{if(!PAY||PAY.id!==p.id)return;const r=await sb.rpc("my_payments");if(!r.data)return;const x=r.data.find(q=>q.id===p.id);if(x&&x.status!=="submitted"){Object.assign(p,x);payClose();payStep(p);if(x.status==="approved")loadRooms()}};
+ const check=async()=>{if(!PAY||PAY.id!==p.id)return;const r=await sb.rpc("my_payments");if(!r.data)return;const x=r.data.find(q=>q.id===p.id);if(x&&x.status!=="submitted"){Object.assign(p,x);payClose();payStep(p);if(x.status==="approved"){loadRooms();jetonBal()}}};
  try{PAY.ch=sb.channel("pay-"+p.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"payments",filter:"id=eq."+p.id},check).subscribe()}catch(e){}
  PAY.t=setInterval(check,8000)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(b){e.preventDefault();openBuy(b.dataset.buy);return}
  const pl=e.target.closest("[data-plans]");if(pl){e.preventDefault();if($("#accd").open)$("#accd").close();openPlans(false);return}
  const o=e.target.closest("[data-paystat]");if(o){e.preventDefault();sb.rpc("my_payments").then(r=>{const x=(r.data||[]).find(q=>q.id===o.dataset.paystat);if(x){if($("#accd").open)$("#accd").close();$("#payd").showModal();payStep(x)}})}});
+/* ---- Jeton yükleme ve hediye (1 jeton = 1 TL) ---- */
+async function giftsOn(){if(!sb||document.documentElement.classList.contains("native"))return;const r=await sb.rpc("gift_status");document.documentElement.classList.toggle("gifts",!r.error&&!!r.data)}
+async function jetonBal(){try{const r=await sb.rpc("my_call_tokens");const t=r.error?"—":Number(r.data.balance).toLocaleString("tr-TR")+" jeton";const e=$("#jbal");if(e)e.textContent=t;return t}catch(e){return "—"}}
+async function openJeton(n){if(!document.documentElement.classList.contains("gifts")||!sb)return;const u=await user();
+ if(!u){tab(true);$("#authd").showModal();msg($("#amsg"),"Jeton yüklemek için önce giriş yap.",true);return}
+ ["#accd","#dmd","#giftd"].forEach(k=>{const x=$(k);if(x&&x.open)x.close()});payClose();$("#pym").className="msg";$("#pyt").textContent="Jetonlarım";$("#pyb").onclick=null;$("#pyb").innerHTML='<p class="empty">Yükleniyor…</p>';if(!$("#payd").open)$("#payd").showModal();
+ const[b,h,p]=await Promise.all([sb.rpc("my_call_tokens"),sb.rpc("my_jeton_history"),sb.rpc("my_payments")]);if(b.error){$("#pyb").innerHTML=err(b.error);return}
+ const w=(p.data||[]).find(x=>x.product==="jeton"&&(x.status==="awaiting"||x.status==="submitted"));if(w&&!n)return payStep(w);
+ const q=[50,100,250,500,1000];n=n||100;
+ $("#pyb").innerHTML=`<div class="psum"><div><span style="color:var(--mute);font-size:.9rem">Bakiyen</span><br><b>${Number(b.data.balance).toLocaleString("tr-TR")} jeton</b></div><div class="pc"><span style="color:var(--mute);font-size:.85rem">1 jeton = 1 TL</span></div></div>
+ <label>Kaç jeton istiyorsun?<input id="jn" type="number" inputmode="numeric" min="20" max="5000" value="${+n}"></label>
+ <div class="jq">${q.map(x=>`<button type="button" data-jq="${x}">${x}</button>`).join("")}</div>
+ <div class="jtot"><span>Ödeyeceğin tutar</span><b id="jt"></b></div>
+ <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mute);margin:12px 0;cursor:pointer"><input type="checkbox" id="jacc" style="margin-top:3px;width:18px;height:18px;flex:none"><span><a href="mesafeli-satis.html" target="_blank" rel="noopener">Ön Bilgilendirme Formu</a>'nu okudum, <a href="mesafeli-satis.html" target="_blank" rel="noopener">Mesafeli Satış Sözleşmesi</a>'ni kabul ediyorum. Jetonlar hesabıma yüklendiğinde <b>cayma hakkımın bulunmadığını</b> biliyorum.</span></label>
+ <button type="button" class="btn-g" id="jgo" style="width:100%">Ödeme sayfasına geç</button>
+ <p style="font-size:.82rem;color:var(--mute);margin:12px 0 0">Jetonla sohbette 🎁 hediye gönderirsin. Hediyen kabul edilmezse jetonun geri yüklenir. Jetonun süresi dolmaz; paraya çevrilemez, başka hesaba aktarılamaz.</p>
+ ${(h.data||[]).length?`<details style="margin-top:12px"><summary>Son hareketler</summary><div class="jhis">${h.data.map(x=>`<div><span>${esc(x.reason)}<small>${fmt(x.at)}</small></span><b>${x.amount>0?"+":""}${x.amount}</b></div>`).join("")}</div></details>`:""}`;
+ const i=$("#jn"),up=()=>{const v=parseInt(i.value||"0",10)||0;$("#jt").textContent=tl(v);document.querySelectorAll("#pyb [data-jq]").forEach(x=>x.classList.toggle("on",+x.dataset.jq===v));return v};
+ i.oninput=up;up();
+ $("#pyb").onclick=async e=>{const c=e.target.closest("[data-jq]");if(c){i.value=c.dataset.jq;up();return}
+  const g=e.target.closest("#jgo");if(!g)return;const v=up();
+  if(v<20||v>5000)return msg($("#pym"),"Tek seferde en az 20, en fazla 5.000 jeton alabilirsin.",false);
+  if(!$("#jacc").checked)return msg($("#pym"),"Devam etmek için sözleşme onay kutusunu işaretle.",false);
+  g.disabled=true;const r=await sb.rpc("create_jeton_payment",{p_jeton:v,p_accept:true});g.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);payStep(r.data)}}
+function giftMsg(m){const g=m.gift,off=g.status==="declined";return `<div class="gmsg${off?" off":""}"><em>${esc(g.emoji)}</em><strong>${esc(g.name)}</strong><small>${off?"Kabul edilmedi · jeton iade edildi":m.mine?"Gönderdin · "+g.price+" jeton":"Sana hediye gönderdi"}</small>${g.can_decline?`<button type="button" data-gno="${g.id}">Kabul etme</button>`:""}</div>`}
+let GBT=null;
+function giftBurst(g,t){const d=$("#gburst");if(!d||!d.showPopover)return;clearTimeout(GBT);try{d.hidePopover()}catch(e){}
+ d.innerHTML=Array.from({length:14},(_,i)=>`<span class="p" style="left:${(i*37)%96}%;font-size:${1.4+(i%4)*.5}rem;animation-delay:${(i%6)*.09}s">${i%3?esc(g.emoji):"✨"}</span>`).join("")+`<div class="c"><em>${esc(g.emoji)}</em><b>${esc(g.name)}</b><span>${esc(t||"")}</span></div>`;
+ d.showPopover();GBT=setTimeout(()=>{try{d.hidePopover()}catch(e){}},2400)}
+async function giftShelf(uid,box){if(!box||!document.documentElement.classList.contains("gifts"))return;const r=await sb.rpc("gifts_of",{p_user:uid});if(r.error||!(r.data||[]).length||!box.isConnected||box.querySelector(".gshelf"))return;
+ const c=document.createElement("div");c.className="bc";c.innerHTML=`<h4>🎁 Aldığı hediyeler</h4><div class="gshelf">${r.data.map(g=>`<span title="${esc(g.name)}"><em>${esc(g.emoji)}</em>×${g.n}</span>`).join("")}</div>`;const f=box.children[1];f?box.insertBefore(c,f):box.appendChild(c)}
+async function openGifts(){if(!DM||!document.documentElement.classList.contains("gifts"))return;const to=DM.id,d=$("#giftd"),B=$("#gfb");B.innerHTML='<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
+ const[g,b]=await Promise.all([sb.rpc("gift_catalog"),sb.rpc("my_call_tokens")]);if(g.error||b.error){B.innerHTML=err(g.error||b.error);return}
+ const L=g.data.gifts,bal=b.data.balance;let S=null;const grid=k=>`<div class="ggrid">${L.filter(x=>x.grp===k).map(x=>`<button type="button" data-gk="${x.key}" aria-pressed="false"><em>${x.emoji}</em>${esc(x.name)}<b>${x.price} jeton</b></button>`).join("")}</div>`;
+ B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler sanaldır, paraya çevrilemez. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
+ B.onclick=async e=>{const k=e.target.closest("[data-gk]");
+  if(k){S=L.find(x=>x.key===k.dataset.gk);B.querySelectorAll("[data-gk]").forEach(x=>{x.classList.toggle("on",x===k);x.setAttribute("aria-pressed",x===k)});const s=$("#gsend");s.disabled=false;s.textContent=bal<S.price?`${S.price-bal} jeton eksik · Jeton yükle`:`${S.name} gönder · ${S.price} jeton`;return}
+  if(e.target.closest("#gadd"))return openJeton(S&&S.price>bal?Math.max(20,S.price-bal):0);
+  const s=e.target.closest("#gsend");if(!s||!S)return;if(bal<S.price)return openJeton(Math.max(20,S.price-bal));
+  s.disabled=true;const r=await sb.rpc("send_gift",{p_user:to,p_gift:S.key});s.disabled=false;if(r.error)return msg($("#gfm"),terr(r.error),false);
+  d.close();giftBurst(S,"Hediyen gönderildi");pullDM()}}
+document.addEventListener("click",async e=>{if(e.target.closest("[data-jeton]")){e.preventDefault();const m=$("#mnav");if(m&&!m.hidden&&typeof menu==="function")menu(false);return openJeton()}
+ if(e.target.closest("#dmg"))return openGifts();
+ const n=e.target.closest("[data-gno]");if(n&&confirm("Hediyeyi reddetmek istiyor musun? Jeton gönderene geri yüklenir ve ona bildirilir.")){n.disabled=true;const r=await sb.rpc("decline_gift",{p_id:+n.dataset.gno});if(r.error){n.disabled=false;return toast(terr(r.error))}const b=n.closest(".gmsg");b.classList.add("off");b.querySelector("small").textContent="Kabul edilmedi · jeton iade edildi";n.remove()}});
 /* ---- Oda sohbeti ---- */
 let CH=null,pulling=false;
 async function openChat(rid){const d=$("#chatd");closeChat();CH={id:rid,last:0,mem:{},me:null,timer:null,ch:null};$("#chco").hidden=true;$("#chco").innerHTML="";
@@ -1226,6 +1294,7 @@ function openNotif(n){if(!n.read)sb.rpc("mark_notifications_read",{p_ids:[n.id]}
  if(k==="like"){goSec("akis");return}
  if(k==="venue"){location.hash="#odalar";return}
  if((k==="message"||k==="approved"||k==="joined")&&n.room_id){openChat(n.room_id);return}
+ if(k==="payment_ok"&&/jeton/i.test(n.title+n.body))return openJeton();
  if(k==="request"||k==="left")return openAcc("r");
  if(k==="rejected"||k==="removed"||k==="cancelled")return openAcc("q");
  openAcc("p")}
@@ -1295,8 +1364,10 @@ $("#sn1").textContent=CITIES.length;$("#sn2").textContent=VENUES.length;
 <dialog id="onbd" aria-labelledby="onbt"><div id="onbb"></div></dialog>
 <dialog id="dmd" class="wide" aria-labelledby="dmt"><button class="close" aria-label="Kapat" data-close>&times;</button>
 <div id="dmh"></div><div class="clog" id="dmlog" aria-live="polite"></div>
-<form id="dmf" class="cin"><input id="dmi" maxlength="1000" autocomplete="off" placeholder="Mesaj yaz…" aria-label="Mesaj"><button class="btn-g" type="submit">Gönder</button></form>
+<form id="dmf" class="cin"><button type="button" id="dmg" aria-label="Hediye gönder" title="Hediye gönder">🎁</button><input id="dmi" maxlength="1000" autocomplete="off" placeholder="Mesaj yaz…" aria-label="Mesaj"><button class="btn-g" type="submit">Gönder</button></form>
 <div class="msg" id="dmm" role="status"></div></dialog>
+<dialog id="giftd" aria-labelledby="gft"><button class="close" aria-label="Kapat" data-close>&times;</button><div id="gfb"></div></dialog>
+<div id="gburst" popover="manual" aria-hidden="true"></div>
 <script>
 /* ===== Sosyal: profil, arkadaşlık, akış, özel mesaj, dışarıdayım, mekân takibi, grup koordinasyonu ===== */
 const TASTE={venue_types:["Kulüp","Rooftop","Kokteyl bar","Pub","Meyhane","Rakı masası","Canlı müzik","Techno kulübü","Jazz bar","Beach club","Lounge","Karaoke"],
@@ -1396,15 +1467,16 @@ async function pullDM(full){if(!DM||DM.busy)return;DM.busy=true;const id=DM.id;
   const x=r.data;SO.me=x.me;const log=$("#dmlog");
   if(full){$("#dmh").innerHTML=`<div class="pc" style="border:0;padding:0 0 8px">${av(x.other.name,x.other.avatar,40)}<div class="pi"><b id="dmt" class="pl" data-prof="${x.other.id}">${esc(x.other.name)}${vb(x.other.verified)}</b><span>Özel mesaj</span></div></div>`;signAll($("#dmh"));
    log.innerHTML=x.messages.length?"":'<p class="empty" id="dmempty">Henüz mesaj yok. İlk mesajı sen yaz. Güvenliğin için kişisel bilgilerini paylaşmadan önce düşün.</p>';
-   $("#dmi").disabled=!x.can_send;$("#dmf button").disabled=!x.can_send;if(!x.can_send)msg($("#dmm"),window.MYC&&window.MYC.elite?"İlk mesajını gönderdin ya da bugünkü 10 hakkın doldu; karşı taraf cevap verince sohbet açılır.":"Mesaj göndermek için arkadaş olmanız gerekir. VIP Elite üyeler arkadaş olmadan da ilk mesajı atabilir.",false)}
+   $("#dmi").disabled=!x.can_send;$("#dmf .btn-g").disabled=$("#dmg").disabled=!x.can_send;if(!x.can_send)msg($("#dmm"),window.MYC&&window.MYC.elite?"İlk mesajını gönderdin ya da bugünkü 10 hakkın doldu; karşı taraf cevap verince sohbet açılır.":"Mesaj göndermek için arkadaş olmanız gerekir. VIP Elite üyeler arkadaş olmadan da ilk mesajı atabilir.",false)}
   const atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<80;
-  x.messages.forEach(m=>{if(m.id<=DM.last)return;DM.last=m.id;log.insertAdjacentHTML("beforeend",`<div class="cm${m.mine?" me":""}"><div class="cb">${esc(m.body)}<time>${new Date(m.created_at).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</time></div></div>`)});
+  x.messages.forEach(m=>{if(m.id<=DM.last)return;DM.last=m.id;log.insertAdjacentHTML("beforeend",`<div class="cm${m.mine?" me":""}"><div class="cb">${m.gift?giftMsg(m):esc(m.body)}<time>${new Date(m.created_at).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</time></div></div>`)});
+  if(!full){const g=[...x.messages].reverse().find(m=>m.gift&&!m.mine);if(g)giftBurst(g.gift,(x.other.name||"Üye")+" sana gönderdi")}
   if(x.messages.length){const em=$("#dmempty");if(em)em.remove()}
   if(full||atEnd)log.scrollTop=log.scrollHeight;if(x.messages.some(m=>!m.mine)&&typeof loadNotifs==="function")loadNotifs()}
  finally{if(DM&&DM.id===id)DM.busy=false}}
 function closeDM(quiet){if(!DM)return;clearInterval(DM.t);try{if(DM.ch)sb.removeChannel(DM.ch)}catch(e){}DM=null;if(!quiet&&location.hash==="#mesajlar")loadDms()}
 $("#dmd").addEventListener("close",()=>closeDM());
-$("#dmf").onsubmit=async e=>{e.preventDefault();const i=$("#dmi"),t=i.value.trim();if(!t||!DM)return;const b=$("#dmf button");b.disabled=true;
+$("#dmf").onsubmit=async e=>{e.preventDefault();const i=$("#dmi"),t=i.value.trim();if(!t||!DM)return;const b=$("#dmf .btn-g");b.disabled=true;
  const r=await sb.rpc("send_dm",{p_user:DM.id,p_body:t});b.disabled=false;if(r.error)return msg($("#dmm"),terr(r.error),false);
  i.value="";$("#dmm").className="msg";await pullDM();i.focus()};
 
@@ -1433,7 +1505,7 @@ async function openProfile(uid){if(uid===SO.me){const d=$("#prd");if(d.open)d.cl
  const act={none:`<button type="button" class="btn-g" data-fr="${p.id}">Arkadaş ekle</button>${vdm}`,sent:`<button type="button" data-frm="${p.id}" data-c="1">İsteği geri çek</button>${vdm}`,
   received:`<button type="button" class="btn-g" data-fa="${p.id}">Kabul et</button><button type="button" data-fd="${p.id}">Reddet</button>${vdm}`,friends:`<button type="button" class="btn-g" data-dm="${p.id}">Mesaj gönder</button><button type="button" data-frm="${p.id}">Arkadaşlıktan çıkar</button>`}[p.state]||"";
  $("#prb").innerHTML=bumble(p)+`<div class="pacts">${act}</div><div class="bwrap"><h4 class="sh" style="font-size:1.05rem">Paylaşımlar</h4>${p.open?(p.posts.length?p.posts.map(postHtml).join(""):`<p class="empty">Henüz paylaşım yok.</p>`):`<div class="lock">🔒 Fotoğraflar ve paylaşımlar yalnızca arkadaşlara açık. Arkadaşlık isteğin kabul edilince birbirinizin fotoğraflarını görebilir ve mesajlaşabilirsiniz.</div>`}<p style="margin-top:14px"><button type="button" class="lnk" data-urep="${p.id}" data-n="${esc(p.name)}">⚑ Şikâyet et / engelle</button></p></div>`;
- signAll($("#prb"))}
+ signAll($("#prb"));giftShelf(uid,$("#prb .bwrap"))}
 
 /* ---- Profilim sayfası ---- */
 SO.pm="edit";
@@ -1460,7 +1532,7 @@ function editHtml(p){const sc=pscore(p);
 async function loadMyProfile(){const box=$("#myb");const u=await needLogin(box,"Profilini oluşturmak için giriş yap.");if(!u)return;
  const r=await sb.rpc("user_profile",{p_user:u.id});if(r.error){box.innerHTML=err(r.error);return}const p=SO.myp=r.data;
  const tb=k=>`<button type="button" role="tab" data-pm="${k}" class="${SO.pm===k?"on":""}" aria-selected="${SO.pm===k}">${k==="edit"?"Düzenle":"Önizle"}</button>`;
- box.innerHTML=`<div class="ptabs" role="tablist">${tb("edit")}${tb("view")}</div>`+(SO.pm==="view"?`<p class="sm" style="text-align:center;margin:-6px 0 14px">Arkadaşların profilini böyle görür.</p>`+bumble(p)+`<div class="pacts"><button type="button" class="btn-g" data-pm="edit">Profili düzenle</button><button type="button" data-accopen="1">Hesap ayarları</button></div>`:editHtml(p));signAll(box)}
+ box.innerHTML=`<div class="ptabs" role="tablist">${tb("edit")}${tb("view")}</div><button type="button" class="jbar" data-jeton="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🪙</span><div><span>Jetonlarım</span><b id="jbal">…</b></div><i>Jeton yükle</i></button>`+(SO.pm==="view"?`<p class="sm" style="text-align:center;margin:-6px 0 14px">Arkadaşların profilini böyle görür.</p>`+bumble(p)+`<div class="pacts"><button type="button" class="btn-g" data-pm="edit">Profili düzenle</button><button type="button" data-accopen="1">Hesap ayarları</button></div>`:editHtml(p));signAll(box);jetonBal();if(SO.pm==="view")giftShelf(u.id,$("#myb .bwrap"))}
 async function savePhotos(ph){const m=$("#phm");const r=await sb.rpc("set_my_photos",{p_photos:ph});if(r.error){msg(m,terr(r.error),false);return false}
  SO.myp.photos=ph;$("#pgrid").innerHTML=slotsHtml(ph);m.className="msg";signAll($("#pgrid"));return true}
 $("#myb").addEventListener("click",async e=>{const b=e.target.closest("[data-pm],[data-pmain],[data-pdelp],[data-accopen],[data-tg],[data-tadd],[data-mygeo],#psave");if(!b)return;
@@ -1629,8 +1701,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-dres
 SECLOAD.yakinda=()=>loadDiscover(false);
 const _socialAuth=socialAuth;
 let OBRUN=false;const obCheck=()=>{if($("#onbd").open||OBRUN)return;let sk=false;try{sk=sessionStorage.getItem("ob_skip")==="1"}catch(x){}OBRUN=true;needOnboarding().then(n=>{OBRUN=false;if(n&&!sk&&!$("#onbd").open)openOnboarding();obBanner()})};
-socialAuth=function(u){_socialAuth(u);loadCoins();loadLive();if(u)obCheck();else{const b=$("#obban");if(b)b.hidden=true}};
-loadLive();if(sb)user().then(u=>{if(u){loadCoins();obCheck()}});
+socialAuth=function(u){_socialAuth(u);if(u)giftsOn();else document.documentElement.classList.remove("gifts");loadCoins();loadLive();if(u)obCheck();else{const b=$("#obban");if(b)b.hidden=true}};
+loadLive();if(sb)user().then(u=>{if(u){giftsOn();loadCoins();obCheck()}});
 </script>
 <script>
 /* PWA: servis çalışanı ve "uygulamayı yükle" bandı */
