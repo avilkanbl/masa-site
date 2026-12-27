@@ -1214,7 +1214,7 @@ async function giftShelf(uid,box){if(!box||!document.documentElement.classList.c
 async function openGifts(){if(!DM||!document.documentElement.classList.contains("gifts"))return;const to=DM.id,d=$("#giftd"),B=$("#gfb");B.innerHTML='<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
  const[g,b]=await Promise.all([sb.rpc("gift_catalog"),sb.rpc("my_call_tokens")]);if(g.error||b.error){B.innerHTML=err(g.error||b.error);return}
  const L=g.data.gifts,bal=b.data.balance;let S=null;const grid=k=>`<div class="ggrid">${L.filter(x=>x.grp===k).map(x=>`<button type="button" data-gk="${x.key}" aria-pressed="false"><em>${x.emoji}</em>${esc(x.name)}<b>${x.price} jeton</b></button>`).join("")}</div>`;
- B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler sanaldır, paraya çevrilemez. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
+ B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler iPhone uygulamasında görünmez; karşı taraf siteden ya da Android uygulamasından görür. Sanaldır, paraya çevrilemez. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
  B.onclick=async e=>{const k=e.target.closest("[data-gk]");
   if(k){S=L.find(x=>x.key===k.dataset.gk);B.querySelectorAll("[data-gk]").forEach(x=>{x.classList.toggle("on",x===k);x.setAttribute("aria-pressed",x===k)});const s=$("#gsend");s.disabled=false;s.textContent=bal<S.price?`${S.price-bal} jeton eksik · Jeton yükle`:`${S.name} gönder · ${S.price} jeton`;return}
   if(e.target.closest("#gadd"))return openJeton(S&&S.price>bal?Math.max(20,S.price-bal):0);
@@ -1287,14 +1287,14 @@ function renderNotifs(){const L=NT.items;
 function openNotif(n){if(!n.read)sb.rpc("mark_notifications_read",{p_ids:[n.id]}).then(()=>loadNotifs());
  if($("#notd").open)$("#notd").close();const k=n.kind;
  if(k.startsWith("admin_")){if(admUrl())location.href=admUrl();return}
- if((k==="dm"||k==="out_join")&&n.room_id){openDM(n.room_id);return}
+ if(k==="gift"&&!n.room_id)return openJeton();
+ if((k==="dm"||k==="out_join"||k==="gift")&&n.room_id){openDM(n.room_id);return}
  if(k==="friend_ok"&&n.room_id){openProfile(n.room_id);return}
  if(k==="friend_req"){goSec("arkadaslar");return}
  if(k==="out"){goSec("disarida");return}
  if(k==="like"){goSec("akis");return}
  if(k==="venue"){location.hash="#odalar";return}
  if((k==="message"||k==="approved"||k==="joined")&&n.room_id){openChat(n.room_id);return}
- if(k==="payment_ok"&&/jeton/i.test(n.title+n.body))return openJeton();
  if(k==="request"||k==="left")return openAcc("r");
  if(k==="rejected"||k==="removed"||k==="cancelled")return openAcc("q");
  openAcc("p")}
