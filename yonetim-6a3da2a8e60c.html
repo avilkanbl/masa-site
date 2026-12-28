@@ -108,12 +108,13 @@ async function mfaView(){
 async function logout(){await sb.auth.signOut();location.reload()}
 $("#out").onclick=e=>{e.preventDefault();logout()};
 
-const TABS=[["ozet","Özet"],["satis","Satışlar"],["kaynak","Kaynaklar"],["odeme","Ödemeler","pending_payments"],["uyelik","Üyelikler"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
+const TABS=[["ozet","Özet"],["satis","Satışlar"],["kaynak","Kaynaklar"],["odeme","Ödemeler","pending_payments"],["hediye","Hediye ödemeleri","pending_payouts"],["uyelik","Üyelikler"],["foto","Fotoğraf onayı","pending_photos"],["uye","Üyeler"],["oda","Odalar"],["sik","Şikâyetler","open_reports"],["mekan","Mekânlar"],["hata","Hatalar"],["ayar","Destek"]];
 async function render(){
  try{STATS=await rpc("admin_stats")}catch(e){STATS={}}
+ try{STATS.pending_payouts=(await rpc("admin_payouts",{p_status:"pending"})).pending_n}catch(e){}
  app.innerHTML=`<nav>${TABS.map(([k,l,s])=>`<button data-tab="${k}" aria-selected="${TAB===k}">${l}${s&&STATS[s]?`<span class="badge">${STATS[s]}</span>`:""}</button>`).join("")}</nav><div class="msg" id="flash"></div><div id="pane"><p class="empty">Yükleniyor…</p></div>`;
  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
- try{await ({ozet,satis,kaynak,odeme,uyelik,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
+ try{await ({ozet,satis,kaynak,odeme,hediye,uyelik,foto,uye,oda,sik,mekan,hata,ayar})[TAB]()}catch(e){$("#pane").innerHTML=`<p class="msg err" style="display:block">${esc(e.message)}</p>`}}
 
 
 /* Satışlar (gelir ve üye raporu) */
@@ -218,6 +219,35 @@ async function odeme(){const L=await rpc("admin_payments",{p_status:PSCOPE});
   try{if(b.dataset.pok){if(!confirm("Para banka hesabına geçtiyse onayla. Üyelik ya da jeton üyeye hemen tanımlanır."))return;b.disabled=true;await rpc("admin_decide_payment",{p_id:b.dataset.pok,p_approve:true});flash("Ödeme onaylandı, üyeye tanımlandı.",true)}
    else{const why=prompt("Reddetme nedeni (üyeye gösterilir, isteğe bağlı):","Ödeme hesabımıza ulaşmadı.");if(why===null)return;await rpc("admin_decide_payment",{p_id:b.dataset.pno,p_approve:false,p_note:why});flash("Ödeme reddedildi.",true)}
    render()}catch(x){flash(x.message,false);b.disabled=false}}}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+function watchPayments(){if(PWATCH)return;let last=null,hl=null;
+ const notify=(t,b)=>{beep();document.title="(!) "+BASE_TITLE;try{if(("Notification" in window)&&Notification.permission==="granted")new Notification(t,{body:b})}catch(e){}};
+ const poll=async()=>{try{const s=await rpc("admin_stats");const n=s.pending_payments||0;if(last!==null&&n>last)notify("Yeni havale bildirimi","Onay bekleyen "+n+" ödeme var.");last=n;
+  try{const h=(await rpc("admin_payouts",{p_status:"pending"})).pending_n||0;if(hl!==null&&h>hl)notify("Yeni hediye ödemesi talebi",h+" talep bekliyor.");hl=h;const hb=document.querySelector('[data-tab="hediye"]');if(hb)hb.innerHTML="Hediye ödemeleri"+(h?`<span class="badge">${h}</span>`:"")}catch(e){}
+  const bd=document.querySelector('[data-tab="odeme"]');if(bd)bd.innerHTML="Ödemeler"+(n?`<span class="badge">${n}</span>`:"");if(!n)document.title=BASE_TITLE;
+  if(TAB==="odeme"&&n!==STATS.pending_payments){STATS.pending_payments=n;if(!document.querySelector("dialog[open]"))odeme().catch(()=>{})}}catch(e){}};
+ PWATCH=setInterval(poll,30000);poll();
+ try{sb.channel("adm-pay").on("postgres_changes",{event:"*",schema:"public",table:"payments"},()=>poll()).subscribe()}catch(e){}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)document.title=BASE_TITLE})}
+/* Hediye ödemeleri: üyelerin %40 kazanç talepleri */
+let HSCOPE="pending";
+async function hediye(){const D=await rpc("admin_payouts",{p_status:HSCOPE}),L=D.rows,s=D.summary;
+ const sl={pending:["Bekliyor","wait"],paid:["Gönderildi","ok"],rejected:["Reddedildi","no"],cancelled:["Üye iptal etti",""]},ib=x=>esc(x.replace(/(.{4})(?=.)/g,"$1 "));
+ $("#pane").innerHTML=`<div class="cards">${[["Gönderilecek toplam",tl(D.pending)],["Gönderilen toplam",tl(D.paid)],["Toplam hediye değeri",tl(s.gross)],["Üyelerin payı (%40)",tl(s.users)],["Bize kalan (%60)",tl(s.site)]].map(([l,v])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+ <div class="bar" style="margin-top:12px"><label>Göster<select id="hss"><option value="pending">Bekleyenler</option><option value="paid">Gönderilenler</option><option value="rejected">Reddedilenler</option><option value="all">Tümü</option></select></label></div>
+ ${L.length?`<div class="tw"><table><thead><tr><th>Tarih</th><th>Üye</th><th>IBAN · alıcı adı</th><th>Gönderilecek</th><th>Durum</th><th>İşlemler</th></tr></thead><tbody>${L.map(r=>`<tr>
+ <td>${dt(r.created_at)}</td><td><strong>${esc(r.name||"–")}</strong><br><span class="mute">${esc(r.email||"")}</span>${r.banned?' <span class="st no">askıda / silinmiş</span>':r.locked?' <span class="st no">açık şikâyet var</span>':""}<br><span class="mute">${r.senders} farklı kişiden hediye</span></td>
+ <td><b style="font-family:monospace;white-space:nowrap">${ib(r.iban)}</b> <button class="sm" data-hc="${esc(r.iban)}">Kopyala</button><br>${esc(r.full_name)}</td>
+ <td><b style="font-size:1.15rem">${tl(r.amount)}</b><br><span class="mute">Hediye değeri ${tl(r.gross)} · bize kalan ${tl(r.site)}</span></td>
+ <td><span class="st ${sl[r.status][1]}">${sl[r.status][0]}</span>${r.decided_at?`<br><span class="mute">${dt(r.decided_at)}</span>`:""}${r.note?`<br><span class="mute">${esc(r.note)}</span>`:""}</td>
+ <td><div class="acts">${r.status==="pending"?`${r.banned||r.locked?"":`<button class="sm g" data-hp="${r.id}" data-t="${esc(r.full_name)} · ${tl(r.amount)}">Parayı gönderdim</button>`}<button class="sm r" data-hn="${r.id}">Reddet</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Talep yok.</p>'}
+ <p class="mute" style="font-size:.85rem">Önce bankandan gönder, sonra "Parayı gönderdim"e bas; üyeye bildirim gider. Sistem kendiliğinden para göndermez. Reddedilen tutar üyenin çekilebilir kazancına geri döner. Askıdaki ya da hakkında açık şikâyet olan hesaba ödeme işaretlenemez.</p>`;
+ $("#hss").value=HSCOPE;$("#hss").onchange=e=>{HSCOPE=e.target.value;render()};
+ $("#pane").onclick=async e=>{const b=e.target.closest("[data-hp],[data-hn],[data-hc]");if(!b)return;
+  try{if(b.dataset.hc){await navigator.clipboard.writeText(b.dataset.hc);b.textContent="Kopyalandı";return}
+   if(b.dataset.hp){if(!confirm(b.dataset.t+"\n\nParayı bankandan gönderdin mi? Üyeye bildirim gidecek."))return;b.disabled=true;await rpc("admin_decide_payout",{p_id:b.dataset.hp,p_paid:true});flash("Ödeme gönderildi olarak işaretlendi.",true)}
+   else{const why=prompt("Reddetme nedeni (üyeye gösterilir):","");if(why===null)return;await rpc("admin_decide_payout",{p_id:b.dataset.hn,p_paid:false,p_note:why});flash("Talep reddedildi.",true)}
+   render()}catch(x){flash(x.message,false);b.disabled=false}}}
 /* Üyelikler: kimin hangi üyeliği var */
 let UYF="aktif",UYQ="";
 const KAYNAK={ios:"Apple",android:"Google Play",havale:"Havale",shopier:"Kart",kampanya:"Kampanya",panel:"Panel",admin:"Panel"};
@@ -309,10 +339,11 @@ async function sik(){const L=await rpc("admin_reports",{p_status:PSTAT});
  <td>${dt(r.created_at)}<br><span class="st ${r.status==="open"?"wait":"ok"}">${r.status==="open"?"Açık":"Çözüldü"}</span></td>
  <td>${esc(r.reporter_name||"–")}</td><td>${esc(r.reported_name||"–")}${r.reported_banned?' <span class="st no">askıda</span>':""}</td>
  <td>${esc(r.reason)}${r.room_title?`<br><span class="mute">Oda: ${esc(r.room_title)}</span>`:""}${r.message?`<br><span class="mute">Mesaj: “${esc(r.message)}”</span>`:""}</td>
- <td><div class="acts">${r.room_id?`<button class="sm" data-chat="${r.room_id}">Sohbet</button>`:""}${r.reported_id&&!r.reported_banned?`<button class="sm r" data-ban="${r.reported_id}">Askıya al</button>`:""}${r.status==="open"?`<button class="sm g" data-res="${r.id}">Çözüldü</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Şikâyet yok.</p>'}`;
+ <td><div class="acts">${r.room_id?`<button class="sm" data-chat="${r.room_id}">Sohbet</button>`:""}<button class="sm" data-rph="${r.id}">Fotoğraflar</button>${r.reported_id&&!r.reported_banned?`<button class="sm r" data-ban="${r.reported_id}">Askıya al</button>`:""}${r.status==="open"?`<button class="sm g" data-res="${r.id}">Çözüldü</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Şikâyet yok.</p>'}`;
  $("#ps").value=PSTAT;$("#ps").onchange=e=>{PSTAT=e.target.value;render()};
  $("#pane").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
-  try{if(b.dataset.res){await rpc("admin_resolve_report",{p_report:+b.dataset.res});flash("Şikâyet kapatıldı.",true);render()}
+  try{if(b.dataset.rph){const P=await rpc("admin_report_photos",{p_report:+b.dataset.rph});if(!P.length)return dlg("<p>Bu şikâyette gönderilmiş fotoğraf yok.</p>");const g=await sb.storage.from("dm").createSignedUrls(P.map(x=>x.path),600);if(g.error)throw g.error;dlg(`<h3>Şikâyet edilenin gönderdiği fotoğraflar (${P.length})</h3>`+g.data.map((x,i)=>x.signedUrl?`<p class="mute">${dt(P[i].at)}</p><details><summary>Fotoğrafı göster</summary><img src="${esc(x.signedUrl)}" alt="" style="max-width:100%"></details>`:"").join(""));return}
+   if(b.dataset.res){await rpc("admin_resolve_report",{p_report:+b.dataset.res});flash("Şikâyet kapatıldı.",true);render()}
    else if(b.dataset.ban){const why=prompt("Askıya alma nedeni (isteğe bağlı):");if(why===null)return;await rpc("admin_set_ban",{p_user:b.dataset.ban,p_banned:true,p_reason:why});flash("Üye askıya alındı.",true);render()}
    else if(b.dataset.chat)showChat(b.dataset.chat)}catch(x){flash(x.message,false)}}}
 
