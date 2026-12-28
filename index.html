@@ -428,7 +428,25 @@ html:not(.gifts) .jtw,html:not(.gifts) [data-jeton],html:not(.gifts) #dmg{displa
 @keyframes gbg{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
 @keyframes gpop{0%{transform:scale(.2)}12%{transform:scale(1.25)}20%{transform:scale(.92)}28%{transform:scale(1)}100%{transform:scale(1.04)}}
 @keyframes gup{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120vh) rotate(160deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){#gburst .p{display:none}#gburst .c{animation:none}}
+.gart{display:inline-block;line-height:1.2}.gcar{display:block;margin:auto;overflow:visible;width:1.95em;height:.76em}.gmsg em{overflow:hidden;width:172px;max-width:100%;margin:auto;position:relative;padding:8px 0}
+.gcar .wh{transform-box:fill-box;transform-origin:center}
+.gmsg .gart{animation:2.4s ease-in-out infinite}.gmsg.off .gart,.gmsg.off .gcar .wh,.gmsg.off .gsp{animation:none}.gmsg.off .gsp{display:none}
+.gmsg .g-sway{animation-name:gsway}.gmsg .g-bob{animation-name:gbob}.gmsg .g-shine{animation-name:gshine;animation-duration:1.4s}.gmsg .g-bubble{animation-name:gbob;animation-duration:3s}.gmsg .g-boom{animation-name:gboom}
+.gmsg .g-gallop{animation:ghop .6s ease-in-out infinite alternate}.gmsg .g-drive{animation:gdrive 3.4s linear infinite}.g-drive .wh{animation:gspin .5s linear infinite}
+.gsp{position:absolute;font-size:1.05rem;line-height:1;opacity:0;animation:gsp 2s ease-in-out infinite}
+@keyframes gsway{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes gbob{0%,50%,100%{transform:none}25%{transform:translateY(-8px) rotate(-7deg)}75%{transform:translateY(-8px) rotate(7deg)}}
+@keyframes gshine{50%{transform:scale(1.16)}}
+@keyframes gboom{0%,100%{transform:scale(.2)}25%{transform:scale(1.25)}40%,90%{transform:scale(1)}}
+@keyframes ghop{0%{transform:translate(-14px,0) rotate(5deg)}50%{transform:translate(0,-14px) rotate(-9deg)}100%{transform:translate(14px,0) rotate(5deg)}}
+@keyframes gdrive{0%{transform:translateX(-180px)}30%{transform:none}72%{transform:translateX(6px)}100%{transform:translateX(190px)}}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@keyframes gsp{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}70%{opacity:0}}
+#gburst .cross{animation:gcross 3.2s cubic-bezier(.3,.6,.6,.5) both}#gburst.long,#gburst.long .c{animation-duration:3.2s}
+@keyframes gcross{0%{transform:translateX(-110vw)}30%{transform:none}72%{transform:translateX(10px)}100%{transform:translateX(120vw)}}
+#gburst .g-gallop{animation:ghop .5s ease-in-out infinite alternate}
+#gburst.boom .p{bottom:50%;left:50%!important;animation:gray 2s ease-out both}@keyframes gray{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@media (prefers-reduced-motion:reduce){.gart,.gcar .wh,.gsp,#gburst .cross{animation:none!important}#gburst .p{display:none}#gburst .c{animation:none}}
 </style>
 <style id="ferah">
 /* === Ferah görünüm (2026-12): açık zemin, bordo ve şampanya. Yalnızca görünüm; metin ve bağlantılar değişmez. === */
@@ -1212,16 +1230,25 @@ async function openJeton(n){if(!document.documentElement.classList.contains("gif
   if(v<20||v>5000)return msg($("#pym"),"Tek seferde en az 20, en fazla 5.000 jeton alabilirsin.",false);
   if(!$("#jacc").checked)return msg($("#pym"),"Devam etmek için sözleşme onay kutusunu işaretle.",false);
   g.disabled=true;const r=await sb.rpc("create_jeton_payment",{p_jeton:v,p_accept:true});g.disabled=false;if(r.error)return msg($("#pym"),terr(r.error),false);payStep(r.data)}}
-function giftMsg(m){const g=m.gift,off=g.status==="declined";return `<div class="gmsg${off?" off":""}"><em>${esc(g.emoji)}</em><strong>${esc(g.name)}</strong><small>${off?"Kabul edilmedi · jeton iade edildi":m.mine?"Gönderdin · "+g.price+" jeton":"Sana hediye gönderdi"}</small>${g.can_decline?`<button type="button" data-gno="${g.id}">Kabul etme</button>`:""}</div>`}
+/* Hediye çizimleri: markasız spor araba çizimdir, diğerleri emoji; hareketler CSS'te (g-*) */
+const GK={gul:"sway",elbise:"sway",kralice_taci:"shine",pirlanta:"shine",jakuzi:"bubble",unicorn:"gallop",havai_fisek:"boom",spor_araba:"drive"};
+const gKind=k=>GK[k]||"bob";
+const gWh=x=>`<g class="wh"><circle cx="${x}" cy="60" r="14" fill="#15110f"/><circle cx="${x}" cy="60" r="9.6" fill="#d9dde2"/><path d="M${x} 51V69M${x-7.8} 55.5l15.6 9M${x-7.8} 64.5l15.6-9" stroke="#4a4f57" stroke-width="2.4"/><circle cx="${x}" cy="60" r="2.8" fill="#efd3a0"/></g>`;
+let gN=0;const gCar=()=>{const id="gcr"+(++gN);return `<svg class="gcar" viewBox="0 0 200 78" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4d"/><stop offset=".45" stop-color="#e01020"/><stop offset="1" stop-color="#8c0713"/></linearGradient></defs><ellipse cx="100" cy="73" rx="92" ry="4" fill="rgba(0,0,0,.35)"/><path d="M4 27L32 29 30 33 4 31ZM14 31L18 31 22 41 17 41Z" fill="#5a0710"/><path d="M8 54Q5 43 18 40L54 35Q76 17 104 16 128 16 147 34L180 40Q196 44 195 54L193 60Q192 62 186 62L14 62Q8 62 8 54Z" fill="url(#${id})"/><path d="M66 35Q83 22 104 21L106 36Z" fill="#1d2733"/><path d="M111 21.4Q126 23 139 36L112 36Z" fill="#27384a"/><path d="M116 24L124 27 117 35 113 35Z" fill="rgba(255,255,255,.35)"/><path d="M64 44L88 43 80 53 66 53Z" fill="#4d050d"/><path d="M20 43Q90 36 178 43" stroke="rgba(255,255,255,.45)" stroke-width="1.8" fill="none"/><path d="M172 43L189 47 187 50 174 47Z" fill="#fff3c4"/><rect x="7" y="46" width="9" height="4" rx="2" fill="#ffb09a"/><rect x="64" y="58" width="74" height="4" fill="#2a0408"/>${gWh(46)}${gWh(157)}</svg>`};
+const gPic=g=>g.key==="spor_araba"?gCar():esc(g.emoji);
+const gArt=g=>`<span class="gart g-${gKind(g.key)}">${gPic(g)}</span>`;
+const gSpk=g=>{const k=gKind(g.key),c=k==="gallop"?["✨","🌈"]:k==="shine"||k==="boom"?["✨","✨"]:k==="bubble"?["🫧","🫧"]:null;return c?[[8,8],[78,4],[14,62],[80,58]].map((p,i)=>`<i class="gsp" style="left:${p[0]}%;top:${p[1]}%;font-style:normal;animation-delay:${i*.45}s">${c[i%2]}</i>`).join(""):""};
+function giftMsg(m){const g=m.gift,off=g.status==="declined";return `<div class="gmsg${off?" off":""}"><em>${gArt(g)}${gSpk(g)}</em><strong>${esc(g.name)}</strong><small>${off?"Kabul edilmedi · jeton iade edildi":m.mine?"Gönderdin · "+g.price+" jeton":"Sana hediye gönderdi"}</small>${g.can_decline?`<button type="button" data-gno="${g.id}">Kabul etme</button>`:""}</div>`}
 let GBT=null;
 function giftBurst(g,t){const d=$("#gburst");if(!d||!d.showPopover)return;clearTimeout(GBT);try{d.hidePopover()}catch(e){}
- d.innerHTML=Array.from({length:14},(_,i)=>`<span class="p" style="left:${(i*37)%96}%;font-size:${1.4+(i%4)*.5}rem;animation-delay:${(i%6)*.09}s">${i%3?esc(g.emoji):"✨"}</span>`).join("")+`<div class="c"><em>${esc(g.emoji)}</em><b>${esc(g.name)}</b><span>${esc(t||"")}</span></div>`;
- d.showPopover();GBT=setTimeout(()=>{try{d.hidePopover()}catch(e){}},2400)}
+ const k=gKind(g.key),x=k==="drive"||k==="gallop";d.className=(x?"long ":"")+(k==="boom"?"boom":"");
+ d.innerHTML=Array.from({length:14},(_,i)=>`<span class="p" style="left:${(i*37)%96}%;font-size:${1.4+(i%4)*.5}rem;animation-delay:${(i%6)*.09}s;--x:${Math.round(Math.cos(i*.449)*42)}vw;--y:${Math.round(Math.sin(i*.449)*42)}vh">${i%3&&k!=="drive"?(k==="gallop"?(i%2?"🌈":"⭐"):esc(g.emoji)):"✨"}</span>`).join("")+`<div class="c"><em${x?' class="cross"':""}>${x?gArt(g):gPic(g)}</em><b>${esc(g.name)}</b><span>${esc(t||"")}</span></div>`;
+ d.showPopover();GBT=setTimeout(()=>{try{d.hidePopover()}catch(e){}},x?3200:2400)}
 async function giftShelf(uid,box){if(!box||!document.documentElement.classList.contains("gifts"))return;const r=await sb.rpc("gifts_of",{p_user:uid});if(r.error||!(r.data||[]).length||!box.isConnected||box.querySelector(".gshelf"))return;
- const c=document.createElement("div");c.className="bc";c.innerHTML=`<h4>🎁 Aldığı hediyeler</h4><div class="gshelf">${r.data.map(g=>`<span title="${esc(g.name)}"><em>${esc(g.emoji)}</em>×${g.n}</span>`).join("")}</div>`;const f=box.children[1];f?box.insertBefore(c,f):box.appendChild(c)}
+ const c=document.createElement("div");c.className="bc";c.innerHTML=`<h4>🎁 Aldığı hediyeler</h4><div class="gshelf">${r.data.map(g=>`<span title="${esc(g.name)}"><em>${gPic(g)}</em>×${g.n}</span>`).join("")}</div>`;const f=box.children[1];f?box.insertBefore(c,f):box.appendChild(c)}
 async function openGifts(){if(!DM||!document.documentElement.classList.contains("gifts"))return;const to=DM.id,d=$("#giftd"),B=$("#gfb");B.innerHTML='<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
  const[g,b]=await Promise.all([sb.rpc("gift_catalog"),sb.rpc("my_call_tokens")]);if(g.error||b.error){B.innerHTML=err(g.error||b.error);return}
- const L=g.data.gifts,bal=b.data.balance;let S=null;const grid=k=>`<div class="ggrid">${L.filter(x=>x.grp===k).map(x=>`<button type="button" data-gk="${x.key}" aria-pressed="false"><em>${x.emoji}</em>${esc(x.name)}<b>${x.price} jeton</b></button>`).join("")}</div>`;
+ const L=g.data.gifts,bal=b.data.balance;let S=null;const grid=k=>`<div class="ggrid">${L.filter(x=>x.grp===k).map(x=>`<button type="button" data-gk="${x.key}" aria-pressed="false"><em>${gPic(x)}</em>${esc(x.name)}<b>${x.price} jeton</b></button>`).join("")}</div>`;
  B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler iPhone uygulamasında görünmez; karşı taraf siteden ya da Android uygulamasından görür. Sanaldır, paraya çevrilemez. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
  B.onclick=async e=>{const k=e.target.closest("[data-gk]");
   if(k){S=L.find(x=>x.key===k.dataset.gk);B.querySelectorAll("[data-gk]").forEach(x=>{x.classList.toggle("on",x===k);x.setAttribute("aria-pressed",x===k)});const s=$("#gsend");s.disabled=false;s.textContent=bal<S.price?`${S.price-bal} jeton eksik · Jeton yükle`:`${S.name} gönder · ${S.price} jeton`;return}
