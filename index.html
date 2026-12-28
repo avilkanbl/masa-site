@@ -786,6 +786,7 @@ body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-ra
 <label>Görünen ad<input name="n" required minlength="2" maxlength="30" autocomplete="nickname"></label>
 <label>Cinsiyet<select name="g" required><option value="">Seçin</option><option>Kadın</option><option>Erkek</option></select></label>
 <label>Doğum tarihi<input type="date" name="b" required></label>
+<label>Cep telefonu<input type="tel" name="t" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX"></label>
 <label>E-posta<input type="email" name="e" required autocomplete="email"></label>
 <label>Şifre (en az 8 karakter)<input type="password" name="p" required minlength="8" autocomplete="new-password"></label>
 <div class="chk"><input type="checkbox" name="a" id="a18" required><label for="a18" style="margin:0;color:var(--ink)">18 yaşını doldurduğumu beyan ederim.</label></div>
@@ -1032,13 +1033,15 @@ async function user(){if(!sb)return null;if(__uP)return __uP;
   __uLast=r&&r.data&&r.data.session?r.data.session.user:null;return __uLast}catch(e){return __uLast||__uStored()}finally{setTimeout(()=>{__uP=null},0)}})();
  return __uP}
 function adult(b){const d=new Date(b),n=new Date();if(isNaN(d))return false;let y=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))y--;return y>=18}
-const ERR=[[/rate limit|too many/i,"Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar dene."],[/already registered|already been registered|already exists/i,"Bu e-posta ile zaten bir hesap var. Giriş yapmayı ya da şifreni sıfırlamayı dene."],[/Invalid login credentials/i,"E-posta ya da şifre hatalı."],[/Email not confirmed/i,"E-posta adresin henüz onaylanmamış. Gelen kutunu kontrol et."],[/Password should be at least/i,"Şifre en az 8 karakter olmalı."],[/valid email|invalid format|Unable to validate email/i,"Geçerli bir e-posta adresi yaz."],[/Failed to fetch|NetworkError|Load failed/i,"Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."],[/Database error saving new user/i,"Kayıt bilgilerinde bir sorun var. Doğum tarihi, cinsiyet ve görünen adı kontrol et."],[/JWT|not authenticated|session/i,"Oturumun sona ermiş. Lütfen tekrar giriş yap."]];
+const ERR=[[/rate limit|too many/i,"Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar dene."],[/already registered|already been registered|already exists/i,"Bu e-posta ile zaten bir hesap var. Giriş yapmayı ya da şifreni sıfırlamayı dene."],[/Invalid login credentials/i,"E-posta ya da şifre hatalı."],[/Email not confirmed/i,"E-posta adresin henüz onaylanmamış. Gelen kutunu kontrol et."],[/Password should be at least/i,"Şifre en az 8 karakter olmalı."],[/valid email|invalid format|Unable to validate email/i,"Geçerli bir e-posta adresi yaz."],[/Failed to fetch|NetworkError|Load failed/i,"Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."],[/Database error saving new user/i,"Kayıt bilgilerinde bir sorun var. Doğum tarihi, cinsiyet, telefon ve görünen adı kontrol et."],[/JWT|not authenticated|session/i,"Oturumun sona ermiş. Lütfen tekrar giriş yap."]];
 function terr(e){const t=(e&&(e.message||e.error_description||e.msg))||String(e||"");for(const[r,m]of ERR)if(r.test(t))return m;return t}
+function normPhone(v){let d=String(v||"").replace(/[^0-9+]/g,"");if(d.startsWith("00"))d="+"+d.slice(2);if(/^0?5\d{9}$/.test(d))d="+90"+d.slice(-10);else if(/^905\d{9}$/.test(d))d="+"+d;if(d.startsWith("+90")&&!/^\+905\d{9}$/.test(d))return null;return/^\+[1-9]\d{7,14}$/.test(d)?d:null}
 $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#amsg");if(!sb)return msg(m,"Üyelik sistemi henüz açık değil.",false);
  const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]");
  if(!adult(f.get("b")))return msg(m,"Üye olmak için 18 yaşını doldurmuş olmalısın.",false);
+ const ph=normPhone(f.get("t"));if(!ph)return msg(m,"Geçerli bir cep telefonu numarası yaz. Örn. 0532 123 45 67",false);
  btn.disabled=true;msg(m,"Kaydın oluşturuluyor…",true);
- const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+"/dogrulandi.html",data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),marketing:!!f.get("m"),src:(function(){try{return JSON.parse(localStorage.getItem("isd_src")||"null")||{s:"direct"}}catch(e){return null}})()}}});
+ const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+"/dogrulandi.html",data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),phone:ph,marketing:!!f.get("m"),src:(function(){try{return JSON.parse(localStorage.getItem("isd_src")||"null")||{s:"direct"}}catch(e){return null}})()}}});
  btn.disabled=false;
  if(error)return msg(m,"Kayıt yapılamadı: "+terr(error),false);
  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return msg(m,"Bu e-posta ile zaten bir hesap var. Giriş yap sekmesini kullan.",false);

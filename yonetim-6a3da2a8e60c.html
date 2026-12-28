@@ -286,9 +286,9 @@ async function foto(){const L=await rpc("admin_pending_photos");
 let USEARCH="";
 async function uye(){const L=await rpc("admin_users",{p_search:USEARCH||null});
  const ps={none:["Fotoğraf yok",""],pending:["İnceleniyor","wait"],approved:["Onaylı","ok"],rejected:["Reddedildi","no"]};
- $("#pane").innerHTML=`<div class="bar"><label>Ara (e-posta ya da ad)<input id="us" value="${esc(USEARCH)}" style="width:260px"></label><button id="usb">Ara</button><span class="mute">${L.length} üye</span></div>
+ $("#pane").innerHTML=`<div class="bar"><label>Ara (e-posta, ad ya da telefon)<input id="us" value="${esc(USEARCH)}" style="width:260px"></label><button id="usb">Ara</button><span class="mute">${L.length} üye</span></div>
  <div class="tw"><table><thead><tr><th>Üye</th><th>Durum</th><th>Coin (eski)</th><th>Kayıt / son giriş</th><th>İşlemler</th></tr></thead><tbody>${L.map(u=>`<tr>
- <td><strong>${esc(u.name)}</strong>${u.admin?' <span class="st ok">admin</span>':""}<br><span class="mute">${esc(u.email)}</span><br>${esc(u.gender)}, ${u.age} yaş</td>
+ <td><strong>${esc(u.name)}</strong>${u.admin?' <span class="st ok">admin</span>':""}<br><span class="mute">${esc(u.email)}</span>${u.phone?`<br><span class="mute">${esc(u.phone)}</span>`:""}<br>${esc(u.gender)}, ${u.age} yaş</td>
  <td><span class="st ${(ps[u.photo_status]||["",""])[1]}">${(ps[u.photo_status]||[u.photo_status])[0]}</span>${u.banned?`<br><span class="st no">Askıda</span>${u.banned_reason?`<br><span class="mute">${esc(u.banned_reason)}</span>`:""}`:""}${u.reports?`<br><span class="st no">${u.reports} şikâyet</span>`:""}<br><span class="mute">${u.rooms} oda</span></td>
  <td><b>${u.balance}</b></td>
  <td>${dt(u.created_at)}<br><span class="mute">${dt(u.last_sign_in)}</span></td>

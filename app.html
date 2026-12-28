@@ -284,6 +284,7 @@ button:disabled{opacity:.5}
    <label class="fld"><span>Cinsiyet</span><select name="g" required><option value="">Seç</option><option>Kadın</option><option>Erkek</option></select></label>
    <label class="fld"><span>Doğum tarihi</span><input type="date" name="b" required></label>
   </div>
+  <label class="fld"><span>Cep telefonu</span><input type="tel" name="t" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX"></label>
   <label class="fld"><span>E-posta</span><input type="email" name="e" required autocomplete="email" inputmode="email"></label>
   <label class="fld"><span>Şifre (en az 8 karakter)</span><input type="password" name="p" required minlength="8" autocomplete="new-password"></label>
   <label class="chk"><input type="checkbox" name="a" required><span>18 yaşını doldurduğumu beyan ederim.</span></label>
@@ -421,10 +422,12 @@ $("#t1").onclick=()=>authTab(false);$("#t2").onclick=()=>authTab(true);
 function showAuth(reg){$("#aimg").src=INTRO_PH[hsh(Date.now())%INTRO_PH.length];authTab(reg!==false);$("#auth").hidden=false;$("#auth").classList.add("fadein")}
 function msg(el,t,ok){el.className="msg "+(ok?"ok":"err");el.textContent=t}
 function adult(b){const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a>=18&&a<100}
+function normPhone(v){let d=String(v||"").replace(/[^0-9+]/g,"");if(d.startsWith("00"))d="+"+d.slice(2);if(/^0?5\d{9}$/.test(d))d="+90"+d.slice(-10);else if(/^905\d{9}$/.test(d))d="+"+d;if(d.startsWith("+90")&&!/^\+905\d{9}$/.test(d))return null;return/^\+[1-9]\d{7,14}$/.test(d)?d:null}
 $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#rm"),f=new FormData(e.target),btn=e.target.querySelector("[type=submit]");
  if(!adult(f.get("b")))return msg(m,"Üye olmak için 18 yaşını doldurmuş olmalısın.",false);
+ const ph=normPhone(f.get("t"));if(!ph)return msg(m,"Geçerli bir cep telefonu numarası yaz. Örn. 0532 123 45 67",false);
  btn.disabled=true;msg(m,"Hesabın oluşturuluyor…",true);
- const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+"/app",data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),marketing:!!f.get("m"),src:(function(){try{return JSON.parse(localStorage.getItem("isd_src")||"null")||{s:"direct"}}catch(e){return null}})()}}});
+ const{data,error}=await sb.auth.signUp({email:f.get("e").trim(),password:f.get("p"),options:{emailRedirectTo:location.origin+"/app",data:{display_name:f.get("n").trim(),gender:f.get("g"),birth_date:f.get("b"),phone:ph,marketing:!!f.get("m"),src:(function(){try{return JSON.parse(localStorage.getItem("isd_src")||"null")||{s:"direct"}}catch(e){return null}})()}}});
  btn.disabled=false;if(error)return msg(m,"Kayıt yapılamadı: "+terr(error),false);
  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return msg(m,"Bu e-posta ile zaten bir hesap var. Giriş yap sekmesini kullan.",false);
  if(data.session){e.target.reset();$("#auth").hidden=true;await enterMain();welcomeSheet(f.get("n"));return}
