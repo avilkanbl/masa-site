@@ -1744,7 +1744,7 @@ async function askGeo(m){if(!("geolocation" in navigator)){if(m)msg(m,"Cihazın 
 /* ---- Yakınlarda arkadaş bul ---- */
 const DF=(()=>{try{return Object.assign({city:"",gender:"",amin:"",amax:"",hmin:"",hmax:"",wmin:"",wmax:"",near:false,km:"10",out:false},JSON.parse(localStorage.getItem("isd_df")||"{}"))}catch(e){return {city:"",gender:"",amin:"",amax:"",hmin:"",hmax:"",wmin:"",wmax:"",near:false,km:"10",out:false}}})();
 let DOFF=0,DBUSY=false;
-async function loadLive(){if(!sb)return;try{const r=await sb.rpc("live_stats");if(r.error||!r.data)return;const d=r.data,t=[d.rooms?`${d.rooms} açık oda`:"",d.out?`${d.out} kişi bu gece dışarıda`:"",d.online?`${d.online} üye çevrimiçi`:""].filter(Boolean).join(" · ");
+async function loadLive(){if(!sb)return;try{const r=await sb.rpc("live_stats");if(r.error||!r.data)return;const d=r.data,t=[d.rooms?`${d.rooms} açık oda`:"",d.out?`${d.out} kişi bu gece dışarıda`:""].filter(Boolean).join(" · ");
  document.querySelectorAll("[data-live]").forEach(e=>{e.innerHTML=t?`<i></i>${t}`:"";e.hidden=!t})}catch(e){}}
 function dfForm(){const opt=(v,l,c)=>`<option value="${esc(v)}"${c===v?" selected":""}>${esc(l)}</option>`;
  return `<form id="dff" class="dfil"><div class="drow"><label>Şehir<select name="city">${opt("","Tüm şehirler",DF.city)}${CITIES.map(c=>opt(c,c,DF.city)).join("")}</select></label>
