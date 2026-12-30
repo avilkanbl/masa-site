@@ -274,13 +274,21 @@ async function uyelik(){const L=(await rpc("admin_memberships"))||[],now=Date.no
  app.querySelectorAll("[data-uyf]").forEach(b=>b.onclick=()=>{UYF=b.dataset.uyf;uyelik()});
  const qi=$("#uyq");qi.oninput=()=>{UYQ=qi.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{uyelik().then(()=>{const n=$("#uyq");n.focus();n.setSelectionRange(n.value.length,n.value.length)})},250)}}
 /* Fotoğraflar */
-async function foto(){const L=await rpc("admin_pending_photos");
- if(!L.length){$("#pane").innerHTML='<p class="empty">Bekleyen fotoğraf yok.</p>';return}
- const urls={};await Promise.all(L.map(async p=>{const r=await sb.storage.from("selfies").createSignedUrl(p.photo_path,600);urls[p.id]=r.data&&r.data.signedUrl}));
+async function foto(){
+ const [L,CH]=await Promise.all([rpc("admin_pending_photos"),rpc("admin_pending_dm_photos").catch(()=>[])]);
  const age=b=>{const d=new Date(b),n=new Date();let y=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))y--;return y};
- $("#pane").innerHTML=`<p class="mute">Yüzün net göründüğü, kişinin kendisine ait gerçek bir fotoğraf olmalı. Ünlü fotoğrafı, çizim, grup fotoğrafı ya da uygunsuz içerik reddedilmeli.</p><div class="ph">${L.map(p=>`<div class="card">${urls[p.id]?`<a href="${urls[p.id]}" target="_blank" rel="noopener"><img src="${urls[p.id]}" alt="${esc(p.display_name)} fotoğrafı"></a>`:'<p class="mute">Fotoğraf açılamadı</p>'}<p><strong>${esc(p.display_name)}</strong> · ${esc(p.gender)}, ${age(p.birth_date)}<br><span class="mute">Kayıt: ${dt(p.created_at)}</span></p><div class="acts"><button class="g" data-ap="${p.id}">Onayla</button><button class="r" data-rj="${p.id}">Reddet</button></div></div>`).join("")}</div>`;
- $("#pane").onclick=async e=>{const a=e.target.closest("[data-ap],[data-rj]");if(!a)return;a.disabled=true;
-  try{await rpc("admin_review_photo",{p_user:a.dataset.ap||a.dataset.rj,p_approve:!!a.dataset.ap});flash(a.dataset.ap?"Profil onaylandı.":"Fotoğraf reddedildi.",true);render()}catch(x){flash(x.message,false);a.disabled=false}}}
+ const urls={};await Promise.all((L||[]).map(async p=>{const r=await sb.storage.from("selfies").createSignedUrl(p.photo_path,600);urls[p.id]=r.data&&r.data.signedUrl}));
+ const curls={};await Promise.all((CH||[]).map(async p=>{const r=await sb.storage.from("dm").createSignedUrl(p.photo_path,600);curls[p.id]=r.data&&r.data.signedUrl}));
+ let html=`<h3 style="margin:0 0 6px">Sohbet fotoğrafları (${(CH||[]).length})</h3><p class="mute">Üyelerin sohbette gönderdiği, karşı tarafa iletilmeden önce onay bekleyen fotoğraflar. Çıplaklık/uygunsuz içerik reddedilmeli.</p>`;
+ html+=(CH||[]).length?`<div class="ph">${CH.map(p=>`<div class="card">${curls[p.id]?`<a href="${curls[p.id]}" target="_blank" rel="noopener"><img src="${curls[p.id]}" alt=""></a>`:'<p class="mute">Fotoğraf açılamadı</p>'}<p><strong>${esc(p.sender_name)}</strong> → ${esc(p.recipient_name)}<br><span class="mute">${dt(p.created_at)}</span></p><div class="acts"><button class="g" data-cap="${p.id}">Onayla ve ilet</button><button class="r" data-crj="${p.id}">Reddet</button></div></div>`).join("")}</div>`:'<p class="empty">Bekleyen sohbet fotoğrafı yok.</p>';
+ html+=`<h3 style="margin:18px 0 6px">Profil fotoğrafları (${(L||[]).length})</h3><p class="mute">Yüzün net göründüğü, kişinin kendisine ait gerçek bir fotoğraf olmalı. Ünlü fotoğrafı, çizim, grup fotoğrafı ya da uygunsuz içerik reddedilmeli.</p>`;
+ html+=(L||[]).length?`<div class="ph">${L.map(p=>`<div class="card">${urls[p.id]?`<a href="${urls[p.id]}" target="_blank" rel="noopener"><img src="${urls[p.id]}" alt="${esc(p.display_name)} fotoğrafı"></a>`:'<p class="mute">Fotoğraf açılamadı</p>'}<p><strong>${esc(p.display_name)}</strong> · ${esc(p.gender)}, ${age(p.birth_date)}<br><span class="mute">Kayıt: ${dt(p.created_at)}</span></p><div class="acts"><button class="g" data-ap="${p.id}">Onayla</button><button class="r" data-rj="${p.id}">Reddet</button></div></div>`).join("")}</div>`:'<p class="empty">Bekleyen profil fotoğrafı yok.</p>';
+ $("#pane").innerHTML=html;
+ $("#pane").onclick=async e=>{const a=e.target.closest("[data-ap],[data-rj],[data-cap],[data-crj]");if(!a)return;a.disabled=true;
+  try{
+   if(a.dataset.cap||a.dataset.crj){await rpc("admin_review_dm_photo",{p_id:+(a.dataset.cap||a.dataset.crj),p_approve:!!a.dataset.cap});flash(a.dataset.cap?"Fotoğraf onaylandı ve karşı tarafa iletildi.":"Fotoğraf reddedildi.",true);render()}
+   else{await rpc("admin_review_photo",{p_user:a.dataset.ap||a.dataset.rj,p_approve:!!a.dataset.ap});flash(a.dataset.ap?"Profil onaylandı.":"Fotoğraf reddedildi.",true);render()}
+  }catch(x){flash(x.message,false);a.disabled=false}}}
 
 /* Üyeler */
 let USEARCH="";
