@@ -229,9 +229,22 @@ function watchPayments(){if(PWATCH)return;let last=null,hl=null;
  PWATCH=setInterval(poll,30000);poll();
  try{sb.channel("adm-pay").on("postgres_changes",{event:"*",schema:"public",table:"payments"},()=>poll()).subscribe()}catch(e){}
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)document.title=BASE_TITLE})}
+/* Kimin ne hediyesi var + talebi */
+function giftHolders(G){
+ if(G&&G.error)return`<h3 style="margin-top:22px">Kimin ne hediyesi var</h3><p class="msg err" style="display:block">${esc(G.error)}</p>`;
+ const L=Array.isArray(G)?G:[],gs={waiting:["Bozdurulmadı","wait"],cashed:["Bozduruldu","ok"],declined:["Reddetti","no"]},
+  rs={pending:["Talep bekliyor","wait"],paid:["Ödendi","ok"],rejected:["Reddedildi","no"],cancelled:["Üye iptal etti",""]},
+  tot=L.reduce((a,r)=>a+Number(r.gross||0),0),cnt=L.reduce((a,r)=>a+Number(r.count||0),0);
+ return`<h3 style="margin-top:22px">Kimin ne hediyesi var</h3>
+ <div class="cards">${[["Hediye alan kişi",L.length],["Toplam hediye",cnt],["Toplam hediye değeri",cnt?tl(tot):tl(0)]].map(([l,v])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+ ${L.length?`<div class="tw"><table><thead><tr><th>Üye</th><th>Aldığı hediyeler</th><th>Değer</th><th>Talebi</th></tr></thead><tbody>${L.map(r=>{const q=r.request;return`<tr>
+ <td><strong>${esc(r.name||"–")}</strong><br><span class="mute">${esc(r.email||"")}</span>${r.banned?' <span class="st no">askıda</span>':""}</td>
+ <td>${r.items.map(i=>`<div style="margin:2px 0">${esc(i.emoji||"🎁")} <b>${esc(i.name)}</b> <span class="mute">· gönderen: ${esc(i.from||"Bir üye")} · ${dt(i.at)}${i.type==="shop"?" · mağaza":""}</span> <span class="st ${(gs[i.st]||["",""])[1]}">${esc((gs[i.st]||[i.st])[0])}</span></div>`).join("")}</td>
+ <td><b>${tl(r.gross)}</b><br><span class="mute">${r.count} hediye</span><br><span class="mute">Bozdurmayı bekleyen payı: ${tl(r.waiting_value)}</span><br><span class="mute">Çekilebilir: ${tl(r.available)}</span></td>
+ <td>${q?`<span class="st ${(rs[q.status]||["",""])[1]}">${esc((rs[q.status]||[q.status])[0])}</span><br><b>${tl(q.amount)}</b><br><span class="mute">${dt(q.created_at)}</span>${q.note?`<br><span class="mute">${esc(q.note)}</span>`:""}${r.requests_n>1?`<br><span class="mute">toplam ${r.requests_n} talep</span>`:""}`:'<span class="mute">Talep yok</span>'}</td></tr>`}).join("")}</tbody></table></div>`:'<p class="empty">Henüz kimse hediye almadı.</p>'}`}
 /* Hediye ödemeleri: üyelerin %40 kazanç talepleri */
 let HSCOPE="pending";
-async function hediye(){const D=await rpc("admin_payouts",{p_status:HSCOPE}),L=D.rows,s=D.summary;
+async function hediye(){const [D,G]=await Promise.all([rpc("admin_payouts",{p_status:HSCOPE}),rpc("admin_gift_holders").catch(e=>({error:e.message}))]),L=D.rows,s=D.summary;
  const sl={pending:["Bekliyor","wait"],paid:["Gönderildi","ok"],rejected:["Reddedildi","no"],cancelled:["Üye iptal etti",""]},ib=x=>esc(x.replace(/(.{4})(?=.)/g,"$1 "));
  $("#pane").innerHTML=`<div class="cards">${[["Gönderilecek toplam",tl(D.pending)],["Gönderilen toplam",tl(D.paid)],["Toplam hediye değeri",tl(s.gross)],["Üyelerin payı (%40)",tl(s.users)],["Bize kalan (%60)",tl(s.site)]].map(([l,v])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
  <div class="bar" style="margin-top:12px"><label>Göster<select id="hss"><option value="pending">Bekleyenler</option><option value="paid">Gönderilenler</option><option value="rejected">Reddedilenler</option><option value="all">Tümü</option></select></label></div>
@@ -241,7 +254,7 @@ async function hediye(){const D=await rpc("admin_payouts",{p_status:HSCOPE}),L=D
  <td><b style="font-size:1.15rem">${tl(r.amount)}</b><br><span class="mute">Hediye değeri ${tl(r.gross)} · bize kalan ${tl(r.site)}</span></td>
  <td><span class="st ${sl[r.status][1]}">${sl[r.status][0]}</span>${r.decided_at?`<br><span class="mute">${dt(r.decided_at)}</span>`:""}${r.note?`<br><span class="mute">${esc(r.note)}</span>`:""}</td>
  <td><div class="acts">${r.status==="pending"?`${r.banned||r.locked?"":`<button class="sm g" data-hp="${r.id}" data-t="${esc(r.full_name)} · ${tl(r.amount)}">Parayı gönderdim</button>`}<button class="sm r" data-hn="${r.id}">Reddet</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">Talep yok.</p>'}
- <p class="mute" style="font-size:.85rem">Önce bankandan gönder, sonra "Parayı gönderdim"e bas; üyeye bildirim gider. Sistem kendiliğinden para göndermez. Reddedilen tutar üyenin çekilebilir kazancına geri döner. Askıdaki ya da hakkında açık şikâyet olan hesaba ödeme işaretlenemez.</p>`;
+ <p class="mute" style="font-size:.85rem">Önce bankandan gönder, sonra "Parayı gönderdim"e bas; üyeye bildirim gider. Sistem kendiliğinden para göndermez. Reddedilen tutar üyenin çekilebilir kazancına geri döner. Askıdaki ya da hakkında açık şikâyet olan hesaba ödeme işaretlenemez.</p>${giftHolders(G)}`;
  $("#hss").value=HSCOPE;$("#hss").onchange=e=>{HSCOPE=e.target.value;render()};
  $("#pane").onclick=async e=>{const b=e.target.closest("[data-hp],[data-hn],[data-hc]");if(!b)return;
   try{if(b.dataset.hc){await navigator.clipboard.writeText(b.dataset.hc);b.textContent="Kopyalandı";return}
