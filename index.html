@@ -1702,7 +1702,7 @@ async function pullDM(full){if(!DM||DM.busy)return;DM.busy=true;const id=DM.id;
   log.querySelectorAll(".dph[data-own]:not([data-ok])").forEach(dphLoad);
   if(!full){const g=[...x.messages].reverse().find(m=>m.gift&&!m.mine);if(g)giftBurst(g.gift,(x.other.name||"Üye")+" sana gönderdi")}
   if(x.messages.length){const em=$("#dmempty");if(em)em.remove()}
-  if(full||atEnd)log.scrollTop=log.scrollHeight;if(x.messages.some(m=>!m.mine)&&typeof loadNotifs==="function")loadNotifs()}
+  if(full||atEnd){log.scrollTop=log.scrollHeight;if(full){const toEnd=()=>{if(DM&&DM.id===id)log.scrollTop=log.scrollHeight};requestAnimationFrame(toEnd);setTimeout(toEnd,150);setTimeout(toEnd,450)}}if(x.messages.some(m=>!m.mine)&&typeof loadNotifs==="function")loadNotifs()}
  finally{if(DM&&DM.id===id)DM.busy=false}}
 function closeDM(quiet){if(!DM)return;clearInterval(DM.t);try{if(DM.ch)sb.removeChannel(DM.ch)}catch(e){}DM=null;if(!quiet&&location.hash==="#mesajlar")loadDms()}
 $("#dmd").addEventListener("close",()=>closeDM());
