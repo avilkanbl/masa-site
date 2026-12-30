@@ -408,6 +408,61 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
 /* jeton ve hediye */
 html:not(.gifts) .jtw,html:not(.gifts) [data-kzn],html:not(.gifts) [data-jeton],html:not(.gifts) #dmg{display:none!important}
+html:not(.gifts) [data-shop]{display:none!important}
+/* mağaza: profil çerçeveleri */
+.bh.fr::before{content:"";position:absolute;inset:9px;border:1.2px solid var(--frl,rgba(255,226,160,.8));border-radius:15px;z-index:2;pointer-events:none}
+.bh.fr-kral{--frl:rgba(255,228,160,.85);box-shadow:0 0 0 2px #6b4210,0 0 0 6px #f0c66f,0 0 0 7px #8a5a22,0 14px 40px rgba(201,143,53,.5)}
+.bh.fr-kralice{--frl:rgba(255,214,226,.9);box-shadow:0 0 0 2px #8a3b4f,0 0 0 6px #f4b7c4,0 0 0 7px #b0607a,0 14px 40px rgba(244,140,170,.5)}
+.bh.fr-elmas{--frl:rgba(214,244,255,.95);box-shadow:0 0 0 2px #2a6f9a,0 0 0 6px #bfeaff,0 0 0 7px #4aa8d8,0 0 40px rgba(120,210,255,.6)}
+.bh.fr-yildiz{--frl:rgba(255,226,140,.9);box-shadow:0 0 0 2px #7a5a14,0 0 0 5px #ffd76e,0 0 30px rgba(255,214,110,.55)}
+.bh.fr-ates{--frl:rgba(255,190,120,.9);animation:frFire 1.4s ease-in-out infinite alternate}
+.bh.fr-neon{--frl:rgba(255,160,240,.95);animation:frNeon 2.6s ease-in-out infinite}
+.bh.fr-gul{--frl:rgba(255,190,200,.9);box-shadow:0 0 0 2px #5c0716,0 0 0 6px #c8213f,0 0 0 7px #7a0a1e,0 14px 34px rgba(179,18,46,.5)}
+@keyframes frFire{from{box-shadow:0 0 0 4px #ff5a1f,0 0 18px 4px rgba(255,90,31,.55)}to{box-shadow:0 0 0 4px #ffb020,0 0 34px 10px rgba(255,60,20,.7)}}
+@keyframes frNeon{0%,100%{box-shadow:0 0 0 3px #ff4fd8,0 0 18px 4px rgba(255,79,216,.7),0 0 40px 10px rgba(140,80,255,.4)}50%{box-shadow:0 0 0 3px #8c5cff,0 0 22px 6px rgba(140,92,255,.75),0 0 46px 12px rgba(255,79,216,.4)}}
+@media (prefers-reduced-motion:reduce){.bh.fr-ates,.bh.fr-neon{animation:none;box-shadow:0 0 0 4px #ff6a2a,0 0 24px rgba(255,90,31,.6)}}
+.bh .frc{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;z-index:3;filter:drop-shadow(0 0 14px rgba(255,207,112,.85));pointer-events:none}
+.bh .frc svg{display:block;width:100%;height:auto}
+.bh .fre{position:absolute;z-index:3;font-size:24px;line-height:1;font-style:normal;pointer-events:none;filter:drop-shadow(0 0 6px rgba(0,0,0,.45))}
+.bh .frd{position:absolute;width:13px;height:13px;transform:rotate(45deg);z-index:3;pointer-events:none}
+.frpill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.72rem;letter-spacing:.09em}
+.frpill.kral{background:linear-gradient(135deg,#f7dd9e,#d9a74e 60%,#b07a30);color:#3a1a08;box-shadow:0 0 14px rgba(255,207,112,.55)}
+.frpill.kralice{background:linear-gradient(135deg,#ffe3ea,#f2a7bb 60%,#c8698a);color:#4a0d22;box-shadow:0 0 14px rgba(244,150,180,.6)}
+.bh.mini{width:96px;aspect-ratio:4/5;margin:4px auto 10px;border-radius:14px;flex:none}
+.bh.mini::before{inset:5px;border-radius:9px}
+.bh.mini .frc{width:46px;top:3px}
+.bh.mini .fre{font-size:14px}
+.bh.mini .frd{width:7px;height:7px}
+.bh.mini .bi{font-size:2rem;padding-top:26px}
+.shtabs{display:flex;gap:6px;background:#ece6d8;padding:4px;border-radius:99px;margin:0 0 14px}
+.shtabs button{flex:1;border:0;border-radius:99px;padding:9px;color:var(--ink);background:none;font:inherit;font-weight:700;cursor:pointer}
+.shtabs button.on{background:var(--navy);color:var(--gold)}
+.shgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
+.shc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:12px 10px}
+.shc>b{font-size:.95rem;line-height:1.25}
+.shc small{color:var(--mute);font-size:.76rem;line-height:1.3;margin:4px 0 6px}
+.shc .shp{font-weight:800;color:var(--gold-d);margin:auto 0 8px}
+.shc .shbd{position:absolute;top:8px;left:8px;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#7d1230;color:#fff;z-index:4}
+.shc .sha{display:flex;flex-direction:column;gap:6px;width:100%}
+.shc .sha button{width:100%;border-radius:12px;padding:9px 6px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.shc .sha .btn-g,.shrow .shb2 .btn-g{border:0;background:#7d1230;color:#fff}
+.shc .sha .own{background:#e9f6ec;border-color:#bfe3c8;color:#1d6b35}
+.shc .shg{font-size:.74rem;color:var(--mute)}
+.shrow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px;background:var(--ivory)}
+.shrow .bh.mini{width:62px;margin:0}
+.shrow .bh.mini .frc{width:32px;top:2px}
+.shrow .bh.mini .fre{font-size:11px}
+.shrow .shi{flex:1;min-width:0}
+.shrow .shi b{display:block}
+.shrow .shi small{color:var(--mute);font-size:.78rem}
+.shrow .shb2{display:flex;flex-direction:column;gap:6px}
+.shrow .shb2 button{border-radius:10px;padding:7px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);white-space:nowrap}
+.shrow .shb2 .btn-g{border:0}
+.shf{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.shf:hover{border-color:#7d1230}
+.shf .av{width:40px;height:40px;border-radius:50%;background:#3d0716;color:#f2d79b;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden}
+.shf .av img{width:100%;height:100%;object-fit:cover}
+.shlist{max-height:46vh;overflow:auto;margin:8px 0}
 .jbar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:22px;background:#3d0716;color:#fff;padding:16px 20px;margin:0 0 18px;cursor:pointer}
 #myb .jbar{max-width:570px;margin-left:auto;margin-right:auto}
 .jbar b{display:block;font-size:1.35rem;line-height:1.2}.jbar span{font-size:.9rem;opacity:.85}.jbar i{margin-left:auto;font-style:normal;font-weight:700;background:#efd3a0;color:#33060f;border-radius:99px;padding:8px 16px;white-space:nowrap}
@@ -593,7 +648,7 @@ body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-ra
 <nav aria-label="Ana menü"><ul><li><a href="#yakinda">Yakınımdaki kişiler</a></li><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li></ul></nav>
 <div class="navbtn" id="navbtn"><button data-auth="login">Giriş yap</button><button class="btn-g" data-auth="register">Üye ol</button></div>
 <button class="bell" id="bell" aria-label="Bildirimler" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mnav">&#9776;</button></div>
-<div class="mnav" id="mnav" hidden><div class="wrap"><ul><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#yakinda">Yakınlarda arkadaş bul</a></li><li><a href="#profil">Profilim</a></li><li><a href="#disarida">Bu gece dışarıdayım</a></li><li><a href="#akis">Akış</a></li><li><a href="#arkadaslar">Arkadaşlar</a></li><li><a href="#mesajlar">Mesajlar</a></li><li class="jtw"><a href="#profil" data-jeton="1">🪙 Jetonlarım</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul><div id="mauth"></div></div></div></header>
+<div class="mnav" id="mnav" hidden><div class="wrap"><ul><li><a href="#odalar">Mekânda odaya katıl</a></li><li><a href="#oda-kur">Mekânda oda kur</a></li><li><a href="#yakinda">Yakınlarda arkadaş bul</a></li><li><a href="#profil">Profilim</a></li><li><a href="#disarida">Bu gece dışarıdayım</a></li><li><a href="#akis">Akış</a></li><li><a href="#arkadaslar">Arkadaşlar</a></li><li><a href="#mesajlar">Mesajlar</a></li><li class="jtw"><a href="#profil" data-jeton="1">🪙 Jetonlarım</a></li><li class="jtw"><a href="#magaza" data-shop="1">🛍️ Mağaza</a></li><li><a href="#mekanlar">Mekânlar</a></li><li><a href="#coin">Üyelik</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul><div id="mauth"></div></div></div></header>
 
 <main id="top">
 <div id="pgbar"><div class="wrap"><a href="#top">← Ana sayfa</a><span id="pgt"></span></div></div>
@@ -722,9 +777,9 @@ body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-ra
 <p class="hvb" id="fwb" hidden><b>Kadın üyelere katılım ücretsiz</b> · Odalara katılmak için üyelik gerekmez.</p>
 <p class="hvb pay"><b>Havale/EFT ile <span id="hdisc">%15</span> indirim</b> · Ödemen onaylandığı anda üyeliğin başlar.</p>
 <div class="grid pk2">
-<div class="card pack gold"><div class="amt">Gold</div><div class="cl">haftalık üyelik · 7 gün</div><div class="price"><span data-tp="haftalik">169 ₺</span> <s data-lp="haftalik">199 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="haftalik" hidden> · kartla 199 ₺</span> · 7 gün sınırsız katılım</small><button class="btn-g" data-buy="haftalik">Gold üye ol</button></div>
-<div class="card pack plat best"><span class="tag">En avantajlı</span><div class="amt">Platinum</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="aylik">339 ₺</span> <s data-lp="aylik">399 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="aylik" hidden> · kartla 399 ₺</span> · 30 gün sınırsız katılım</small><button class="btn-g" data-buy="aylik">Platinum üye ol</button></div>
-<div class="card pack elite webonly" id="elitecard"><span class="tag">YENİ · Sadece web</span><div class="amt">VIP Elite</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="elite">679 ₺</span> <s data-lp="elite">799 ₺</s></div><ul><li>Odalara <b>sınırsız katılma isteği</b> gönder</li><li><b>Sesli arama</b> · arkadaşlarını uygulama içinden ara</li><li>Arkadaş olmadan günde <b>10 kişiye ilk mesaj</b> at</li><li>30 gün geçerli · Platinum'un tüm hakları dahil</li></ul><small>Havale/EFT ile · yalnızca isdambul.com.tr'de</small><button class="btn-g" data-buy="elite">VIP Elite ol</button></div>
+<div class="card pack gold"><div class="amt">Gold</div><div class="cl">haftalık üyelik · 7 gün</div><div class="price"><span data-tp="haftalik">349 ₺</span> <s data-lp="haftalik" hidden>349 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="haftalik" hidden> · kartla 349 ₺</span> · 7 gün sınırsız katılım</small><button class="btn-g" data-buy="haftalik">Gold üye ol</button></div>
+<div class="card pack plat best"><span class="tag">En avantajlı</span><div class="amt">Platinum</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="aylik">649 ₺</span> <s data-lp="aylik" hidden>649 ₺</s></div><small>Havale/EFT ile<span class="cardp" data-cardp="aylik" hidden> · kartla 649 ₺</span> · 30 gün sınırsız katılım</small><button class="btn-g" data-buy="aylik">Platinum üye ol</button></div>
+<div class="card pack elite webonly" id="elitecard"><span class="tag">⏳ KISA SÜRELİ FİYAT · Sadece web</span><div class="amt">VIP Elite</div><div class="cl">aylık üyelik · 30 gün</div><div class="price"><span data-tp="elite">999 ₺</span> <s data-lp="elite" hidden>999 ₺</s></div><ul><li>Odalara <b>sınırsız katılma isteği</b> gönder</li><li><b>Sesli arama</b> · arkadaşlarını uygulama içinden ara</li><li>Arkadaş olmadan günde <b>10 kişiye ilk mesaj</b> at</li><li>👑 <b>Taçlı profil çerçevesi hediye</b> · erkeklere Kral, kadınlara Kraliçe</li><li>30 gün geçerli · Platinum'un tüm hakları dahil</li></ul><small>Havale/EFT ile · yalnızca isdambul.com.tr'de</small><button class="btn-g" data-buy="elite">VIP Elite ol</button></div>
 </div>
 <p class="lead webonly" style="margin-top:8px;font-size:.92rem">⭐ VIP Elite yalnızca web sitesinde sunulur. VIP Elite üyeler, kontenjanı dolmamış odalara oda sahibinin onayını beklemeden anında katılır. Oda sahibi seni engellediyse o odaya katılamazsın; oda sahibi dilerse seni odadan çıkarabilir.</p>
 <p class="lead" style="margin-top:16px;font-size:.92rem">📱 Uygulamada Gold ve Platinum, App Store / Google Play üzerinden otomatik yenilenen abonelik olarak sunulur. Sitede satın alınan üyelik otomatik yenilenmez; süresi bitince dilersen yeniden alırsın.</p>
@@ -741,7 +796,7 @@ body>footer .dlapp a{background:#33060f!important;color:#fff!important;border-ra
 <div class="eyebrow">Sık sorulanlar</div><h2>Merak <strong>edilenler</strong></h2>
 <details><summary>Üyelik ücretsiz mi?</summary><p>Kayıt ve odalara göz atmak ücretsizdir. Oda kurmak ve odalara katılmak için Gold (haftalık) ya da Platinum (aylık) üyelik gerekir. Kadın üyeler için oda kurmak ve katılmak her zaman ücretsiz.</p></details>
 <details><summary>Fotoğrafımı kimler görür?</summary><p>Doğrulama için gönderdiğin fotoğrafı yalnızca sen ve inceleyen ekip görür. Başka üyelere gösterilmez.</p></details>
-<details><summary>Gold ve Platinum üyelik nasıl çalışır?</summary><p>Gold 7 gün (199 ₺), Platinum 30 gün (399 ₺) geçerlidir. Bu sürede odalara istediğin kadar katılma isteği gönderebilirsin. Ayrıntılar için <a href="iade-ve-coin.html">Üyelik ve iade koşulları</a> sayfasına bak.</p></details>
+<details><summary>Gold ve Platinum üyelik nasıl çalışır?</summary><p>Gold 7 gün (349 ₺), Platinum 30 gün (649 ₺) geçerlidir. Bu sürede odalara istediğin kadar katılma isteği gönderebilirsin. Ayrıntılar için <a href="iade-ve-coin.html">Üyelik ve iade koşulları</a> sayfasına bak.</p></details>
 <details><summary>ISDAMBUL listedeki mekânlarla bağlantılı mı?</summary><p>Hayır. Mekânlar, kullanıcıların buluşma yeri seçebilmesi için bilgi amaçlı listelenir. ISDAMBUL bu mekânların ortağı, temsilcisi ya da reklamcısı değildir; mekânlarda satış veya rezervasyon yapmaz.</p></details>
 <details><summary>Kişisel verilerim nasıl korunuyor?</summary><p>Verilerin 6698 sayılı KVKK’ya uygun işlenir. Hangi verilerin neden işlendiğini, saklama sürelerini ve haklarını <a href="gizlilik-kvkk.html">KVKK Aydınlatma Metni</a>’nde bulabilirsin.</p></details>
 <details><summary>Mekâna dam olmadan girilebilir mi? Dam nasıl bulunur?</summary><p>Birçok kulüp ve bar kapıda karma grup ister. ISDAMBUL'da gideceğin mekân için oda kurar, katılmak isteyenler arasından seçtiğin kişileri onaylarsın; böylece mekâna grup olarak gidersin. Kapı politikası her zaman mekâna aittir.</p></details>
@@ -1075,7 +1130,7 @@ async function accProfile(u,p){
  return `<p><strong>${esc(p.display_name)}</strong>${p.verified?" · <span style='color:#15602e'>Onaylı üye</span>":""}<br><span style="color:var(--mute);font-size:.9rem">${esc(u.email)}</span></p>
  ${p.banned?`<p class="msg err" style="display:block">Hesabın askıya alındı. Bir hata olduğunu düşünüyorsan destek@isdambul.com.tr adresine yaz.</p>`:`<p style="color:var(--mute)">${ST[p.photo_status]||""}</p>`}
  ${canUp?`<label>Kendi çektiğin bir fotoğraf (yüzün net görünmeli)<input type="file" id="ph" accept="image/*" capture="user"></label><div class="chk"><input type="checkbox" id="phc"><label for="phc" style="margin:0;color:var(--ink)">Yüzümün göründüğü fotoğrafımın yalnızca profil doğrulaması amacıyla ISDAMBUL ekibince incelenmesine ve saklanmasına açık rıza veriyorum. <a href="gizlilik-kvkk.html" target="_blank" rel="noopener">Aydınlatma Metni</a></label></div><div style="margin-top:14px"><button type="button" class="btn-g" id="up">Fotoğrafı gönder</button></div>`:""}
- <p style="margin-top:16px"><strong>Üyelik:</strong> ${MC&&MC.free?"Kadın üye · katılım ücretsiz":MC&&MC.active?`${esc(MC.plan_name||"")} · ${new Date(MC.until).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})} tarihine kadar${MC.auto_renew?" (otomatik yenilenir)":""}`:"Yok"}${MC&&!MC.free?` <a href="#coin" data-plans="1" data-coinbuy="1" style="margin-left:8px;font-size:.9rem">${MC.active?"Süreyi uzat":"Gold / Platinum üye ol"}</a>`:""}<br><span style="color:var(--mute);font-size:.88rem">${MC&&MC.free?"Odalara üyelik olmadan, sınırsız katılabilirsin.":MC&&MC.active?"Odalara sınırsız katılma isteği gönderebilirsin.":MC&&MC.first_free?"İlk katılma isteğin ücretsiz! Sonrası için Gold (haftalık 199 ₺) ya da Platinum (aylık 399 ₺) üyelik.":"Odalara katılmak için Gold (haftalık 199 ₺) ya da Platinum (aylık 399 ₺) üyelik gerekir."}</span></p>
+ <p style="margin-top:16px"><strong>Üyelik:</strong> ${MC&&MC.free?"Kadın üye · katılım ücretsiz":MC&&MC.active?`${esc(MC.plan_name||"")} · ${new Date(MC.until).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})} tarihine kadar${MC.auto_renew?" (otomatik yenilenir)":""}`:"Yok"}${MC&&!MC.free?` <a href="#coin" data-plans="1" data-coinbuy="1" style="margin-left:8px;font-size:.9rem">${MC.active?"Süreyi uzat":"Gold / Platinum üye ol"}</a>`:""}<br><span style="color:var(--mute);font-size:.88rem">${MC&&MC.free?"Odalara üyelik olmadan, sınırsız katılabilirsin.":MC&&MC.active?"Odalara sınırsız katılma isteği gönderebilirsin.":MC&&MC.first_free?"İlk katılma isteğin ücretsiz! Sonrası için Gold (haftalık 349 ₺) ya da Platinum (aylık 649 ₺) üyelik.":"Odalara katılmak için Gold (haftalık 349 ₺) ya da Platinum (aylık 649 ₺) üyelik gerekir."}</span></p>
  <button type="button" class="jbar" data-jeton="1" style="margin-top:16px"><div><span>Jeton bakiyen</span><b>${await jetonBal()}</b></div><i>Jeton yükle</i></button>
  ${await accInvite()}
  ${await accPays()}
@@ -1129,7 +1184,7 @@ $("#accb").addEventListener("click",async e=>{const b=e.target.closest("button,a
   msg(m,"Fotoğrafın gönderildi. İnceleme sonucu hesabına yansıyacak.",true);openAcc()}});
 /* ---- Gold / Platinum üyelik satın alma ---- */
 const payLbl=p=>p.product==="jeton"?p.coins+" jeton":p.plan?(p.name||({haftalik:"Gold",aylik:"Platinum",elite:"VIP Elite"}[p.plan]||p.plan))+" üyelik":(p.coins+" coin");
-let SITE={transfer_discount:15,packages:[{plan:"haftalik",name:"Gold",days:7,price:199,transfer_price:169.15},{plan:"aylik",name:"Platinum",days:30,price:399,transfer_price:339.15}],iban:"",account_holder:"",bank_name:"",company_info:""};
+let SITE={transfer_discount:0,packages:[{plan:"haftalik",name:"Gold",days:7,price:349,transfer_price:349},{plan:"aylik",name:"Platinum",days:30,price:649,transfer_price:649},{plan:"elite",name:"VIP Elite",days:30,price:999,transfer_price:999}],iban:"",account_holder:"",bank_name:"",company_info:""};
 const tl=n=>Number(n).toLocaleString("tr-TR",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2})+" ₺";
 async function loadSite(){if(!sb)return;try{const{data,error}=await sb.rpc("site_info");if(error||!data)return;SITE=data;if(data.web_packages&&!document.documentElement.classList.contains("native"))SITE.packages=data.web_packages;
  (SITE.packages||[]).forEach(p=>{const a=document.querySelector(`[data-tp="${p.plan}"]`),b=document.querySelector(`[data-lp="${p.plan}"]`);if(a)a.textContent=tl(p.transfer_price);if(b){b.textContent=tl(p.price);b.hidden=Number(p.price)===Number(p.transfer_price)}});
@@ -1213,7 +1268,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(
  const pl=e.target.closest("[data-plans]");if(pl){e.preventDefault();if($("#accd").open)$("#accd").close();openPlans(false);return}
  const o=e.target.closest("[data-paystat]");if(o){e.preventDefault();sb.rpc("my_payments").then(r=>{const x=(r.data||[]).find(q=>q.id===o.dataset.paystat);if(x){if($("#accd").open)$("#accd").close();$("#payd").showModal();payStep(x)}})}});
 /* ---- Jeton yükleme ve hediye (1 jeton = 1 TL) ---- */
-async function giftsOn(){if(!sb||document.documentElement.classList.contains("native"))return;const r=await sb.rpc("gift_status");document.documentElement.classList.toggle("gifts",!r.error&&!!r.data)}
+async function giftsOn(){if(!sb||document.documentElement.classList.contains("native"))return;const r=await sb.rpc("gift_status");document.documentElement.classList.toggle("gifts",!r.error&&!!r.data);if(!r.error&&r.data&&location.hash==="#magaza")openShop()}
 async function jetonBal(){try{const r=await sb.rpc("my_call_tokens");const t=r.error?"—":Number(r.data.balance).toLocaleString("tr-TR")+" jeton";const e=$("#jbal");if(e)e.textContent=t;return t}catch(e){return "—"}}
 async function openJeton(n){if(!document.documentElement.classList.contains("gifts")||!sb)return;const u=await user();
  if(!u){tab(true);$("#authd").showModal();msg($("#amsg"),"Jeton yüklemek için önce giriş yap.",true);return}
@@ -1255,7 +1310,7 @@ async function giftShelf(uid,box){if(!box||!document.documentElement.classList.c
 async function openGifts(){if(!DM||!document.documentElement.classList.contains("gifts"))return;const to=DM.id,d=$("#giftd"),B=$("#gfb");B.innerHTML='<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
  const[g,b]=await Promise.all([sb.rpc("gift_catalog"),sb.rpc("my_call_tokens")]);if(g.error||b.error){B.innerHTML=err(g.error||b.error);return}
  const L=g.data.gifts,bal=b.data.balance;let S=null;const grid=k=>`<div class="ggrid">${L.filter(x=>x.grp===k).map(x=>`<button type="button" data-gk="${x.key}" aria-pressed="false"><em>${gPic(x)}</em>${esc(x.name)}<b>${x.price} jeton</b></button>`).join("")}</div>`;
- B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler iPhone uygulamasında görünmez; karşı taraf siteden ya da Android uygulamasından görür. Değerinin %40’ı karşı tarafın hediye kazancına yazılır. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
+ B.innerHTML=`<h3 id="gft" style="margin:0 0 10px">Hediye gönder</h3><div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${bal} jeton</b></div><button type="button" id="gadd">+ Jeton yükle</button></div><button type="button" class="jbar shbar" data-shop="gift" style="padding:12px 16px;margin:0 0 12px"><span style="font-size:1.5rem;opacity:1" aria-hidden="true">👑</span><div><span>Mağaza</span><b>Taçlı çerçeve hediye et</b></div><i>Aç</i></button><h4>Hediyeler</h4>${grid("hediye")}<h4>İçecekler</h4>${grid("icecek")}<button type="button" class="btn-g" id="gsend" style="width:100%" disabled>Bir hediye seç</button><div class="msg" id="gfm" role="status"></div><p style="font-size:.8rem;color:var(--mute);margin:10px 0 0">Hediyeler iPhone uygulamasında görünmez; karşı taraf siteden ya da Android uygulamasından görür. Değerinin %40’ı karşı tarafın hediye kazancına yazılır. Hediye göndermek karşı tarafa hiçbir yükümlülük getirmez.</p>`;
  B.onclick=async e=>{const k=e.target.closest("[data-gk]");
   if(k){S=L.find(x=>x.key===k.dataset.gk);B.querySelectorAll("[data-gk]").forEach(x=>{x.classList.toggle("on",x===k);x.setAttribute("aria-pressed",x===k)});const s=$("#gsend");s.disabled=false;s.textContent=bal<S.price?`${S.price-bal} jeton eksik · Jeton yükle`:`${S.name} gönder · ${S.price} jeton`;return}
   if(e.target.closest("#gadd"))return openJeton(S&&S.price>bal?Math.max(20,S.price-bal):0);
@@ -1296,6 +1351,66 @@ async function openKazanc(){if(!sb||!document.documentElement.classList.contains
   f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector(".btn-g");b.disabled=true;const s=await sb.rpc("request_gift_payout",{p_name:f.ad.value,p_iban:f.iban.value,p_accept:f.ok.checked});b.disabled=false;if(s.error)return msg($("#kzm"),terr(s.error),false);await openKazanc();toast("Talebin alındı. Sonucu bildirimle haber vereceğiz.")}}}
 document.addEventListener("click",async e=>{if(e.target.closest("[data-kzn]")){e.preventDefault();return openKazanc()}
  const x=e.target.closest("[data-kzx]");if(x&&confirm("Ödeme talebini iptal etmek istiyor musun?")){x.disabled=true;const r=await sb.rpc("cancel_gift_payout",{p_id:x.dataset.kzx});if(r.error)toast(terr(r.error));openKazanc()}});
+/* ---- Mağaza: profil çerçeveleri (jetonla), arkadaşa hediye, hediyeyi bozdurma (%40 kazanç) ---- */
+const KCROWN='<svg viewBox="0 0 80 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="kcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d0"/><stop offset=".4" stop-color="#f2c45a"/><stop offset=".75" stop-color="#c98a1f"/><stop offset="1" stop-color="#7a4a10"/></linearGradient></defs><path d="M37 1h6v6h6v6h-6v7h-6v-7h-6V7h6z" fill="url(#kcg)" stroke="#6b3f0c" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 52 L3 23 L20 35 L28 17 L40 29 L52 17 L60 35 L77 23 L74 52 Z" fill="url(#kcg)" stroke="#6b3f0c" stroke-width="1.6" stroke-linejoin="round"/><rect x="5" y="49" width="70" height="12" rx="3" fill="url(#kcg)" stroke="#6b3f0c" stroke-width="1.4"/><circle cx="3.5" cy="22" r="3.4" fill="#fff6dc" stroke="#6b3f0c"/><circle cx="28" cy="16" r="3.4" fill="#fff6dc" stroke="#6b3f0c"/><circle cx="52" cy="16" r="3.4" fill="#fff6dc" stroke="#6b3f0c"/><circle cx="76.5" cy="22" r="3.4" fill="#fff6dc" stroke="#6b3f0c"/><circle cx="40" cy="40" r="5.2" fill="#c4142d" stroke="#6b0a18"/><circle cx="21" cy="42" r="3.3" fill="#1e4fd8" stroke="#0d2b80"/><circle cx="59" cy="42" r="3.3" fill="#1e4fd8" stroke="#0d2b80"/><circle cx="18" cy="55" r="2.6" fill="#139a4c"/><circle cx="40" cy="55" r="3" fill="#c4142d"/><circle cx="62" cy="55" r="2.6" fill="#139a4c"/><path d="M12 30 Q40 18 68 30" stroke="rgba(255,250,230,.55)" stroke-width="1.4" fill="none"/></svg>';
+const QTIARA='<svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="tqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f3"/><stop offset=".4" stop-color="#f6b8c6"/><stop offset=".75" stop-color="#d4849a"/><stop offset="1" stop-color="#8f4a5e"/></linearGradient></defs><path d="M40 1 C47 9 47 17 40 23 C33 17 33 9 40 1Z" fill="#ff4f9a" stroke="#7a1d44" stroke-width="1.2"/><path d="M8 46 L14 25 L23 37 L31 16 L40 32 L49 16 L57 37 L66 25 L72 46 Q40 33 8 46Z" fill="url(#tqg)" stroke="#7a3348" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 47 Q40 32 75 47 L72 54 Q40 41 8 54 Z" fill="url(#tqg)" stroke="#7a3348" stroke-width="1.3"/><circle cx="14" cy="24" r="3.2" fill="#fff" stroke="#9a5a6e"/><circle cx="31" cy="15" r="3.4" fill="#fff" stroke="#9a5a6e"/><circle cx="49" cy="15" r="3.4" fill="#fff" stroke="#9a5a6e"/><circle cx="66" cy="24" r="3.2" fill="#fff" stroke="#9a5a6e"/><circle cx="40" cy="36" r="4.6" fill="#ff4f9a" stroke="#7a1d44"/><circle cx="25" cy="41" r="2.4" fill="#fff"/><circle cx="55" cy="41" r="2.4" fill="#fff"/><circle cx="40" cy="47" r="2.2" fill="#fff"/></svg>';
+let frN=0;const frUid=(svg,id)=>{const u=id+(++frN);return svg.split(id).join(u)};
+const frCor=c=>[["top:4px;left:4px"],["top:4px;right:4px"],["bottom:4px;left:4px"],["bottom:4px;right:4px"]].map(p=>`<i class="frd" style="${p[0]};background:${c}"></i>`).join("");
+const frEm=(e,list)=>list.map(p=>`<i class="fre" style="${p}">${e}</i>`).join("");
+const FRD={
+ kral:{pill:"👑 KRAL",h:()=>`<span class="frc">${frUid(KCROWN,"kcg")}</span>`+frCor("linear-gradient(135deg,#8a5a22,#fff1c9 50%,#9a6626)")},
+ kralice:{pill:"👸 KRALİÇE",h:()=>`<span class="frc">${frUid(QTIARA,"tqg")}</span>`+frCor("linear-gradient(135deg,#8f4a5e,#ffe8ee 50%,#b0607a)")},
+ elmas:{h:()=>frEm("💎",["top:8px;left:50%;transform:translateX(-50%);font-size:1.25em"])+frEm("✦",["top:10px;left:12px;color:#e8fbff","top:10px;right:12px;color:#e8fbff","bottom:12px;left:12px;color:#e8fbff","bottom:12px;right:12px;color:#e8fbff"])},
+ yildiz:{h:()=>frEm("⭐",["top:8px;left:10px","top:8px;right:10px","bottom:10px;left:10px","bottom:10px;right:10px"])+frEm("✨",["top:6px;left:50%;transform:translateX(-50%)"])},
+ ates:{h:()=>frEm("🔥",["top:6px;left:50%;transform:translateX(-50%);font-size:1.2em","bottom:8px;left:8px","bottom:8px;right:8px"])},
+ neon:{h:()=>frEm("🪩",["top:6px;left:50%;transform:translateX(-50%);font-size:1.15em"])+frEm("✦",["top:12px;left:12px;color:#ff9ff0","top:12px;right:12px;color:#c9a8ff","bottom:12px;left:12px;color:#c9a8ff","bottom:12px;right:12px;color:#ff9ff0"])},
+ gul:{h:()=>frEm("🌹",["top:6px;left:6px","top:6px;right:6px;transform:scaleX(-1)","bottom:8px;left:6px","bottom:8px;right:6px;transform:scaleX(-1)"])}};
+const frameCls=k=>k&&FRD[k]?" fr fr-"+k:"";
+const frameHtml=k=>k&&FRD[k]?FRD[k].h():"";
+const frMini=(k,lbl)=>`<div class="bh mini${frameCls(k)}">${frameHtml(k)}<span class="bi" aria-hidden="true">${lbl||"👤"}</span></div>`;
+const gTxt=g=>g==="Kadın"?"Kadın":"Erkek";
+let SHOP=null,SHV="vitrin",SHG=null;
+function shopHead(v){return `<h3 id="sht" style="margin:0 0 10px">🛍️ Mağaza</h3><div class="shtabs" role="tablist"><button type="button" role="tab" data-shv="vitrin" class="${v==="vitrin"?"on":""}" aria-selected="${v==="vitrin"}">Vitrin</button><button type="button" role="tab" data-shv="esya" class="${v==="esya"?"on":""}" aria-selected="${v==="esya"}">Eşyalarım</button></div>`}
+async function openShop(v){if(!sb||!document.documentElement.classList.contains("gifts"))return;const u=await user();
+ if(!u){tab(false);$("#authd").showModal();msg($("#amsg"),"Mağazayı kullanmak için önce giriş yap.",true);return}
+ ["#accd","#giftd","#payd","#kznd"].forEach(k=>{const x=$(k);if(x&&x.open)x.close()});
+ const d=$("#shopd"),B=$("#shb");SHV=v||"vitrin";SHG=null;$("#shm").className="msg";B.innerHTML=shopHead(SHV)+'<p class="empty">Yükleniyor…</p>';if(!d.open)d.showModal();
+ if(SHV==="esya")return shopItems();
+ const r=await sb.rpc("shop_catalog");if(r.error){B.innerHTML=shopHead(SHV)+err(r.error);return}SHOP=r.data;shopVitrin()}
+function shopVitrin(){const B=$("#shb"),S=SHOP;
+ B.innerHTML=shopHead("vitrin")+`<div class="psum"><div><span style="color:var(--mute);font-size:.88rem">Bakiyen</span><br><b>${Number(S.balance).toLocaleString("tr-TR")} jeton</b></div><button type="button" data-shjet="1">+ Jeton yükle</button></div>
+ <p class="sm" style="margin:0 0 10px">Profilini taçlı çerçeveyle öne çıkar ya da arkadaşına hediye et. Arkadaşın hediyeyi profilinde kullanabilir ya da bozdurup kazancına ekleyebilir.</p>
+ <div class="shgrid">${S.items.map(x=>`<div class="shc">${x.badge?`<span class="shbd">${esc(x.badge)}</span>`:""}${frMini(x.key)}<b>${esc(x.emoji)} ${esc(x.name)}</b><small>${esc(x.descr||"")}</small><div class="shp">${x.price} jeton</div><div class="sha">${x.owned?`<button type="button" class="own" data-shv="esya">✓ Sende · Eşyalarım</button>`:x.for_me?`<button type="button" class="btn-g" data-shbuy="${esc(x.key)}">Satın al</button>`:`<span class="shg">${gTxt(x.gender)} üyeler için</span>`}<button type="button" data-shgift="${esc(x.key)}">🎁 Hediye et</button></div></div>`).join("")}</div>
+ <p style="font-size:.78rem;color:var(--mute);margin:6px 0 0">Mağaza ürünleri dijitaldir; jeton karşılığı alınır, süresi dolmaz. VIP Elite üyelere taçlı çerçeve hediyedir. Hediye bozdurulunca değerinin %${S.rate}’ı <a href="#" data-kzn="1">hediye kazancına</a> yazılır. <a href="hediye-kurallari.html" target="_blank" rel="noopener">Kurallar</a></p>`}
+function shopFriends(k){const B=$("#shb"),it=SHOP.items.find(x=>x.key===k);if(!it)return;SHG=k;
+ const L=SHOP.friends.filter(f=>!it.gender||f.gender===it.gender);
+ B.innerHTML=shopHead("vitrin")+`<button type="button" class="lnk" data-shback="1">‹ Vitrine dön</button><div class="shrow" style="margin-top:8px">${frMini(it.key)}<div class="shi"><b>${esc(it.emoji)} ${esc(it.name)}</b><small>${it.price} jeton · bakiyen ${SHOP.balance} jeton</small></div></div>
+ <h4 style="margin:12px 0 6px">Kime hediye edeceksin?</h4>${it.gender?`<p class="sm" style="margin:0 0 8px">Bu ürün yalnızca ${gTxt(it.gender).toLocaleLowerCase("tr")} arkadaşlarına gönderilebilir.</p>`:""}
+ ${L.length>6?`<input id="shq" type="search" placeholder="Arkadaş ara" autocomplete="off" style="width:100%">`:""}
+ <div class="shlist">${L.length?L.map(f=>`<button type="button" class="shf" data-shto="${esc(f.id)}" data-n="${esc(String(f.name||"").toLocaleLowerCase("tr"))}"><span class="av">${ini(f.name)}</span><span style="flex:1"><b>${esc(f.name||"Üye")}</b>${f.verified?' <i class="bv" title="Onaylı profil">✓</i>':""}</span><span aria-hidden="true">🎁</span></button>`).join(""):`<p class="empty">${SHOP.friends.length?"Bu ürüne uygun arkadaşın yok.":"Henüz arkadaşın yok. Yakınımda bölümünden arkadaş ekleyince buradan hediye gönderebilirsin."}</p>`}</div>`;
+ const q=$("#shq");if(q)q.oninput=()=>{const t=q.value.trim().toLocaleLowerCase("tr");B.querySelectorAll("[data-shto]").forEach(b=>{b.hidden=!!t&&!b.dataset.n.includes(t)})}}
+async function shopItems(){const B=$("#shb");const r=await sb.rpc("my_items");if(r.error){B.innerHTML=shopHead("esya")+err(r.error);return}const k=r.data;
+ const src=x=>x.source==="gift"?`🎁 ${esc(x.from||"Bir arkadaşın")} hediye etti`:x.source==="vip"?"👑 VIP Elite hediyesi":x.source==="admin"?"ISDAMBUL hediyesi":"Satın aldın";
+ B.innerHTML=shopHead("esya")+(k.items.length?k.items.map(x=>`<div class="shrow">${frMini(x.key)}<div class="shi"><b>${esc(x.name)}${x.equipped?' <span style="color:#1d6b35;font-size:.78rem">· Profilinde</span>':""}</b><small>${src(x)} · ${fmt(x.at)}</small></div><div class="shb2">${x.equipped?`<button type="button" data-sheq="">Çıkar</button>`:`<button type="button" class="btn-g" data-sheq="${esc(x.key)}">Tak</button>`}${x.cashable?`<button type="button" data-shcash="${x.id}" data-v="${x.cash_value}">Bozdur · ${x.cash_value} TL</button>`:""}</div></div>`).join("")
+  :`<p class="empty">Henüz eşyan yok. Vitrinden bir çerçeve seç ya da arkadaşının hediyesini bekle.</p><button type="button" class="btn-g" data-shv="vitrin" style="width:100%">Vitrine git</button>`)
+  +`<p style="font-size:.78rem;color:var(--mute);margin:10px 0 0">Arkadaşından gelen hediyeleri bozdurabilirsin: değerinin %${k.rate}’ı <a href="#" data-kzn="1">hediye kazancına</a> yazılır, 7 gün sonra çekilebilir olur (en az 100 TL). Satın aldığın ve VIP Elite hediyesi çerçeveler bozdurulamaz.</p>`}
+document.addEventListener("click",async e=>{const o=e.target.closest("[data-shop]");if(o){e.preventDefault();const m=$("#mnav");if(m&&!m.hidden&&typeof menu==="function")menu(false);return openShop()}
+ const B=$("#shb");if(!B||!B.contains(e.target))return;const M=$("#shm");
+ const v=e.target.closest("[data-shv]");if(v){M.className="msg";return openShop(v.dataset.shv)}
+ if(e.target.closest("[data-shjet]")){$("#shopd").close();return openJeton()}
+ if(e.target.closest("[data-shback]")){M.className="msg";return shopVitrin()}
+ const g=e.target.closest("[data-shgift]");if(g){M.className="msg";return shopFriends(g.dataset.shgift)}
+ const buy=async(key,to,name,btn)=>{const it=SHOP.items.find(x=>x.key===key);if(!it)return;
+  if(SHOP.balance<it.price){toast(`${it.price-SHOP.balance} jeton eksik. Jeton yükleme açılıyor.`);$("#shopd").close();return openJeton(Math.max(20,it.price-SHOP.balance))}
+  if(!confirm(to?`${it.name}, ${name} adlı arkadaşına hediye edilsin mi? ${it.price} jeton düşülecek.`:`${it.name} satın alınsın mı? ${it.price} jeton düşülecek.`))return;
+  btn.disabled=true;const r=await sb.rpc("buy_shop_item",to?{p_key:key,p_to:to}:{p_key:key});btn.disabled=false;if(r.error)return msg(M,terr(r.error),false);
+  SHOP.balance=r.data.balance;jetonBal();giftBurst({key:"shop_"+key,emoji:it.emoji,name:it.name},to?`${name} için hediyen gönderildi`:"Profiline eklendi");
+  if(to){await openShop("vitrin");msg($("#shm"),`🎁 ${it.name} ${name} adlı arkadaşına gönderildi.`,true)}else{await openShop("esya");refreshSocial()}};
+ const b=e.target.closest("[data-shbuy]");if(b)return buy(b.dataset.shbuy,null,"",b);
+ const t=e.target.closest("[data-shto]");if(t&&SHG)return buy(SHG,t.dataset.shto,t.querySelector("b").textContent,t);
+ const q=e.target.closest("[data-sheq]");if(q){q.disabled=true;const r=await sb.rpc("equip_item",{p_key:q.dataset.sheq||null});q.disabled=false;if(r.error)return msg(M,terr(r.error),false);toast(q.dataset.sheq?"Çerçeve profiline takıldı ✨":"Çerçeve çıkarıldı");await shopItems();refreshSocial();return}
+ const c=e.target.closest("[data-shcash]");if(c){if(!confirm(`Bu hediyeyi bozdurursan çerçeve eşyalarından çıkar ve ${c.dataset.v} TL hediye kazancına yazılır. Devam edilsin mi?`))return;
+  c.disabled=true;const r=await sb.rpc("cash_out_item",{p_id:+c.dataset.shcash});c.disabled=false;if(r.error)return msg(M,terr(r.error),false);await shopItems();refreshSocial();msg($("#shm"),`💸 ${r.data.earn} TL hediye kazancına eklendi.`,true)}});
 /* ---- Oda sohbeti ---- */
 let CH=null,pulling=false;
 async function openChat(rid){const d=$("#chatd");closeChat();CH={id:rid,last:0,mem:{},me:null,timer:null,ch:null};$("#chco").hidden=true;$("#chco").innerHTML="";
@@ -1440,6 +1555,7 @@ $("#sn1").textContent=CITIES.length;$("#sn2").textContent=VENUES.length;
 <div class="msg" id="dmm" role="status"></div></dialog>
 <dialog id="dphd" aria-label="Fotoğraf"><button class="close" aria-label="Kapat" data-close>&times;</button><img id="dphi" alt="Sohbet fotoğrafı"></dialog>
 <dialog id="kznd" aria-labelledby="kzt"><button class="close" aria-label="Kapat" data-close>&times;</button><div id="kzb"></div></dialog>
+<dialog id="shopd" aria-labelledby="sht"><button class="close" aria-label="Kapat" data-close>&times;</button><div id="shb"></div><div class="msg" id="shm" role="status"></div></dialog>
 <dialog id="giftd" aria-labelledby="gft"><button class="close" aria-label="Kapat" data-close>&times;</button><div id="gfb"></div></dialog>
 <div id="gburst" popover="manual" aria-hidden="true"></div>
 <script>
@@ -1561,7 +1677,7 @@ const TIC={venue_types:"🏙️",drinks:"🍸",music:"🎶"};
 const bchip=(ic,t,com)=>t?`<span class="bch${com?" com":""}">${ic?`<span aria-hidden="true">${ic}</span>`:""}${esc(t)}</span>`:"";
 const QCROWN='<svg viewBox="0 0 64 50" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="qcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#f0c66f"/><stop offset=".7" stop-color="#c98f35"/><stop offset="1" stop-color="#8a5a22"/></linearGradient><linearGradient id="qbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d892"/><stop offset="1" stop-color="#a8722c"/></linearGradient></defs><path d="M5 38 L9 13 L22 27 L32 5 L42 27 L55 13 L59 38 Z" fill="url(#qcg)" stroke="#7a4c1a" stroke-width="1.4" stroke-linejoin="round"/><rect x="5" y="37" width="54" height="9" rx="2.5" fill="url(#qbg)" stroke="#7a4c1a" stroke-width="1.2"/><circle cx="9" cy="12" r="3.4" fill="#fff6dc" stroke="#7a4c1a"/><circle cx="32" cy="4.6" r="3.8" fill="#fff6dc" stroke="#7a4c1a"/><circle cx="55" cy="12" r="3.4" fill="#fff6dc" stroke="#7a4c1a"/><circle cx="20" cy="41.5" r="2.6" fill="#c4142d"/><circle cx="32" cy="41.5" r="3" fill="#7b1fa2"/><circle cx="44" cy="41.5" r="2.6" fill="#c4142d"/></svg>';
 function bumble(p){const ph=p.open?(p.photos||[]):(p.cover?[p.cover]:[]),self=p.state==="self",cm=p.common||{};
- const qn=p.badge==="queen";const top=`<div class="bh${ph[0]?"":" nop"}${qn?" queen":""}">${qn?`<span class="qc">${QCROWN}</span><i class="qd" style="top:4px;left:4px"></i><i class="qd" style="top:4px;right:4px"></i><i class="qd" style="bottom:4px;left:4px"></i><i class="qd" style="bottom:4px;right:4px"></i>`:""}${ph[0]?`<img data-sp="${esc(ph[0])}" alt="${esc(p.name)} fotoğrafı">`:`<span class="bi" aria-hidden="true">${ini(p.name)}</span>`}${!p.open&&(p.photo_count>1||!p.cover)?`<span class="lk2">🔒 ${p.photo_count>1?(p.photo_count-1)+" fotoğraf daha · ":""}arkadaş olunca görünür</span>`:(!ph[0]&&self?`<span class="lk2">Henüz fotoğraf eklemedin</span>`:"")}<div class="bhg"></div><div class="bhn"><h2>${esc(p.name)}${p.age?`<span>, ${p.age}</span>`:""}${p.verified?'<i class="bv" title="Onaylı profil" aria-label="Onaylı profil">✓</i>':""}</h2><div>${[p.job,p.city].filter(Boolean).map(esc).join(" · ")}</div>${qn?`<div class="qpill">${QCROWN}KRALİÇE · ÖZEL ÜYE</div>`:""}${p.out?`<div class="bo"><i></i>Bu gece: ${esc(p.out.venue)}</div>`:""}</div></div>`;
+ const fk=FRD[p.frame]?p.frame:"",qn=!fk&&p.badge==="queen";const top=`<div class="bh${ph[0]?"":" nop"}${qn?" queen":""}${frameCls(fk)}">${fk?frameHtml(fk):""}${qn?`<span class="qc">${QCROWN}</span><i class="qd" style="top:4px;left:4px"></i><i class="qd" style="top:4px;right:4px"></i><i class="qd" style="bottom:4px;left:4px"></i><i class="qd" style="bottom:4px;right:4px"></i>`:""}${ph[0]?`<img data-sp="${esc(ph[0])}" alt="${esc(p.name)} fotoğrafı">`:`<span class="bi" aria-hidden="true">${ini(p.name)}</span>`}${!p.open&&(p.photo_count>1||!p.cover)?`<span class="lk2">🔒 ${p.photo_count>1?(p.photo_count-1)+" fotoğraf daha · ":""}arkadaş olunca görünür</span>`:(!ph[0]&&self?`<span class="lk2">Henüz fotoğraf eklemedin</span>`:"")}<div class="bhg"></div><div class="bhn"><h2>${esc(p.name)}${p.age?`<span>, ${p.age}</span>`:""}${p.verified?'<i class="bv" title="Onaylı profil" aria-label="Onaylı profil">✓</i>':""}</h2><div>${[p.job,p.city].filter(Boolean).map(esc).join(" · ")}</div>${qn?`<div class="qpill">${QCROWN}KRALİÇE · ÖZEL ÜYE</div>`:""}${fk&&FRD[fk].pill?`<div class="frpill ${fk}">${FRD[fk].pill}</div>`:""}${p.out?`<div class="bo"><i></i>Bu gece: ${esc(p.out.venue)}</div>`:""}</div></div>`;
  const pr=(p.prompts||[]).map(x=>`<div class="bc bp"><h5>${esc(x.q)}</h5><p>${esc(x.a)}</p></div>`);
  const photo=i=>ph[i]?`<div class="bpi"><img data-sp="${esc(ph[i])}" alt="${esc(p.name)} fotoğrafı ${i+1}" loading="lazy"></div>`:"";
  const about=p.bio?`<div class="bc"><h4>Hakkımda</h4><p>${esc(p.bio)}</p></div>`:"";
@@ -1608,7 +1724,7 @@ function editHtml(p){const sc=pscore(p);
 async function loadMyProfile(){const box=$("#myb");const u=await needLogin(box,"Profilini oluşturmak için giriş yap.");if(!u)return;
  const r=await sb.rpc("user_profile",{p_user:u.id});if(r.error){box.innerHTML=err(r.error);return}const p=SO.myp=r.data;
  const tb=k=>`<button type="button" role="tab" data-pm="${k}" class="${SO.pm===k?"on":""}" aria-selected="${SO.pm===k}">${k==="edit"?"Düzenle":"Önizle"}</button>`;
- box.innerHTML=`<div class="ptabs" role="tablist">${tb("edit")}${tb("view")}</div><button type="button" class="jbar" data-jeton="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🪙</span><div><span>Jetonlarım</span><b id="jbal">…</b></div><i>Jeton yükle</i></button><button type="button" class="jbar" data-kzn="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🎁</span><div><span>Hediye kazancım</span><b>Aldığın hediyeler</b></div><i>Aç</i></button>`+(SO.pm==="view"?`<p class="sm" style="text-align:center;margin:-6px 0 14px">Arkadaşların profilini böyle görür.</p>`+bumble(p)+`<div class="pacts"><button type="button" class="btn-g" data-pm="edit">Profili düzenle</button><button type="button" data-accopen="1">Hesap ayarları</button></div>`:editHtml(p));signAll(box);jetonBal();if(SO.pm==="view")giftShelf(u.id,$("#myb .bwrap"))}
+ box.innerHTML=`<div class="ptabs" role="tablist">${tb("edit")}${tb("view")}</div><button type="button" class="jbar" data-jeton="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🪙</span><div><span>Jetonlarım</span><b id="jbal">…</b></div><i>Jeton yükle</i></button><button type="button" class="jbar" data-kzn="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🎁</span><div><span>Hediye kazancım</span><b>Aldığın hediyeler</b></div><i>Aç</i></button><button type="button" class="jbar shbar" data-shop="1"><span style="font-size:1.7rem;opacity:1" aria-hidden="true">🛍️</span><div><span>Mağaza</span><b>Taçlı çerçeveler · arkadaşına hediye</b></div><i>Aç</i></button>`+(SO.pm==="view"?`<p class="sm" style="text-align:center;margin:-6px 0 14px">Arkadaşların profilini böyle görür.</p>`+bumble(p)+`<div class="pacts"><button type="button" class="btn-g" data-pm="edit">Profili düzenle</button><button type="button" data-accopen="1">Hesap ayarları</button></div>`:editHtml(p));signAll(box);jetonBal();if(SO.pm==="view")giftShelf(u.id,$("#myb .bwrap"))}
 async function savePhotos(ph){const m=$("#phm");const r=await sb.rpc("set_my_photos",{p_photos:ph});if(r.error){msg(m,terr(r.error),false);return false}
  SO.myp.photos=ph;$("#pgrid").innerHTML=slotsHtml(ph);m.className="msg";signAll($("#pgrid"));return true}
 $("#myb").addEventListener("click",async e=>{const b=e.target.closest("[data-pm],[data-pmain],[data-pdelp],[data-accopen],[data-tg],[data-tadd],[data-mygeo],#psave");if(!b)return;
@@ -1872,9 +1988,10 @@ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pro
 <li style="margin:8px 0">🎟️ Odalara <b>sınırsız katılma isteği</b></li>
 <li style="margin:8px 0">📞 <b>Sesli arama</b>: arkadaşlarını uygulama içinden ara</li>
 <li style="margin:8px 0">💬 Arkadaş olmadan günde <b>10 kişiye ilk mesaj</b>; cevap gelirse sohbet açılır</li>
+<li style="margin:8px 0">👑 <b>Taçlı profil çerçevesi hediye</b>: erkeklere Kral, kadınlara Kraliçe tacı</li>
 <li style="margin:8px 0">✨ 30 gün geçerli · Platinum'un tüm hakları dahil</li>
 </ul>
-<div style="font-size:15px;margin-bottom:16px"><s style="opacity:.6">799 ₺</s> <b style="font-size:24px;color:#ffd36e" id="vipprice">679 ₺</b> <span style="font-size:13px;color:#cdb6e2">havale/EFT ile · 30 gün</span></div>
+<div style="font-size:15px;margin-bottom:16px"><span style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 10px;border-radius:99px;background:rgba(255,211,110,.16);color:#ffd36e;border:1px solid rgba(255,211,110,.5);margin-bottom:6px">⏳ KISA SÜRELİ FİYAT</span><br><b style="font-size:26px;color:#ffd36e" id="vipprice">999 ₺</b> <span style="font-size:13px;color:#cdb6e2">havale/EFT ile · 30 gün</span></div>
 <button type="button" id="vipgo" style="width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:16px;background:linear-gradient(135deg,#c86bff,#7a2cff);color:#fff;box-shadow:0 0 22px rgba(177,77,255,.6);cursor:pointer">VIP Elite'i incele</button>
 <p style="margin:12px 0 0;font-size:12px;color:#a993bf">Odaya katılım her zaman oda sahibinin onayıyla olur.</p>
 </div></dialog>
