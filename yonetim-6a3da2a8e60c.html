@@ -149,12 +149,12 @@ async function satis(){const d=await rpc("admin_sales_stats",{p_days:SATIS_GUN})
  const k=(a,l)=>`<div class="card"><b>${a}</b><span>${l}</span></div>`;
  const gel=x=>Number(x.havale)+Number(x.store);
  const act=Object.entries(d.active_paid||{}).map(([p,n])=>`${PLAN_AD[p]||p}: <b>${n}</b>`).join(" · ")||"Henüz yok";
- const kamp=(d.active||{}).haftalik&&!(d.active_paid||{}).haftalik?` <span class="mute">(+${d.active.haftalik} kampanya Gold)</span>`:"";
+ let apl=`Şu an aktif ücretli üyelik — ${act}`;try{const y=await rpc("admin_apple_subs");apl=`Apple üyelikleri — devam eden: <b>${y.devam}</b> · iptal eden: <b>${y.iptal_suruyor+y.iptal_bitti}</b> · net aylık kazanç: <b>${TL(y.brut*(1-APPLE_PAY))}</b> <span class="mute">(ayrıntı: Üyelikler sekmesi)</span>`}catch(e){}
  $("#pane").innerHTML=`<div class="bar" style="justify-content:space-between;align-items:center"><p class="mute" style="margin:0">Gelir = onaylanan havale/EFT + App Store/Google Play satışları (mağaza komisyonu düşülmeden, test satın alımları hariç).</p>
  <div class="seg">${[7,30,90].map(g=>`<button data-g="${g}" aria-pressed="${g===SATIS_GUN}">${g} gün</button>`).join("")}</div></div>
  <div class="cards">${k(TL(gel(t.bugun)),"Bugün gelir")}${k(TL(gel(t.hafta)),"Son 7 gün gelir")}${k(TL(gel(t.ay)),"Son 30 gün gelir")}${k(TL(gel(t.tum)),"Toplam gelir")}
  ${k(t.hafta.users,"Son 7 gün yeni üye")}${k(t.ay.members,"Son 30 gün satılan üyelik")}${k(d.users_total,"Toplam üye")}${k(`${d.pending.n}`,`Onay bekleyen havale (${TL(d.pending.tl)})`)}</div>
- <div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px">Şu an aktif ücretli üyelik — ${act}${kamp}</div>
+ <div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px">${apl}</div>
  <div class="chart" id="ch1"><h3>Günlük gelir</h3><div class="lg"><span><i style="background:#257de0"></i>Havale/EFT</span><span><i style="background:#f47230"></i>App Store / Google Play</span></div></div>
  <div class="chart" id="ch2"><h3>Günlük yeni üye</h3></div>
  <div class="chart" id="ch3"><h3>Günlük satılan üyelik</h3><div class="lg"><span><i style="background:#257de0"></i>Gold/Platinum</span><span><i style="background:#f47230"></i>VIP Elite</span></div></div>
@@ -261,31 +261,39 @@ async function hediye(){const [D,G]=await Promise.all([rpc("admin_payouts",{p_st
    if(b.dataset.hp){if(!confirm(b.dataset.t+"\n\nParayı bankandan gönderdin mi? Üyeye bildirim gidecek."))return;b.disabled=true;await rpc("admin_decide_payout",{p_id:b.dataset.hp,p_paid:true});flash("Ödeme gönderildi olarak işaretlendi.",true)}
    else{const why=prompt("Reddetme nedeni (üyeye gösterilir):","");if(why===null)return;await rpc("admin_decide_payout",{p_id:b.dataset.hn,p_paid:false,p_note:why});flash("Talep reddedildi.",true)}
    render()}catch(x){flash(x.message,false);b.disabled=false}}}
-/* Üyelikler: kimin hangi üyeliği var */
-let UYF="aktif",UYQ="";
+/* Üyelikler: Apple'dan çekilen abonelikler + havale/panel üyelikleri */
+let UYF="devam",UYQ="",UYD=null;
+const APPLE_PAY=.15,KDV=.20;
 const KAYNAK={ios:"Apple",android:"Google Play",havale:"Havale",shopier:"Kart",kampanya:"Kampanya",panel:"Panel",admin:"Panel"};
-async function uyelik(){const L=(await rpc("admin_memberships"))||[],now=Date.now();
- const st=x=>x.revoked_at?"iptal":x.active?"aktif":new Date(x.starts_at)>now?"bekliyor":"bitti";
- const paid=x=>x.source!=="kampanya";
- const A=L.filter(x=>st(x)==="aktif");
- const cnt=(f)=>new Set(A.filter(f).map(x=>x.user_id)).size;
- const cards=[["Aktif ücretli üye",cnt(paid)],["Platinum",cnt(x=>paid(x)&&x.plan_key==="aylik")],["Gold",cnt(x=>paid(x)&&x.plan_key==="haftalik")],["VIP Elite",cnt(x=>paid(x)&&x.plan_key==="elite")],["Ücretsiz / kampanya",cnt(x=>!paid(x))],["Otomatik yenilenen",cnt(x=>x.auto_renew)]];
- const q=UYQ.toLowerCase();
- const R=L.filter(x=>(UYF==="hepsi"||st(x)===UYF||(UYF==="ucretli"&&paid(x)&&st(x)==="aktif"))&&(!q||(x.name||"").toLowerCase().includes(q)||(x.email||"").toLowerCase().includes(q)));
- const kalan=x=>{const d=Math.ceil((new Date(x.expires_at)-now)/864e5);return d>0?d+" gün":"—"};
+const UYDURUM={devam:'<span style="color:#1d7f45;font-weight:700">● Devam ediyor</span>',iptal_suruyor:'<span style="color:#b3361f;font-weight:700">İptal etti</span>',iptal_bitti:'<span style="color:#b3361f">İptal etti, bitti</span>',odeme_sorunu:'<span style="color:#8a5a00">Ödeme alınamıyor</span>',odeme_bitti:'<span style="color:#8a5a00">Ödeme alınamadı, bitti</span>',iade:'<span style="color:#b3361f">İade edildi</span>',bitti:'<span class="mute">Bitti</span>',diger:'<span style="color:#1d7f45">Aktif</span>'};
+async function uyelikYukle(){const [a,l]=await Promise.all([rpc("admin_apple_subs"),rpc("admin_memberships")]);const now=Date.now();
+ const o=(l||[]).filter(x=>x.source!=="ios"&&x.active&&new Date(x.expires_at)>now).map(x=>({name:x.name,email:x.email,gender:x.gender,plan:x.plan_key,source:x.source,starts_at:x.starts_at,expires_at:x.expires_at,durum:"diger"}));
+ UYD={a,rows:[...(a.rows||[]).map(x=>({...x,source:"ios"})),...o],diger:o}}
+async function uyelik(){await uyelikYukle();uyelikCiz()}
+function uyelikCiz(){const {a,rows,diger}=UYD,now=Date.now(),q=UYQ.toLocaleLowerCase("tr");
+ const brut=Number(a.brut||0),net=brut*(1-APPLE_PAY),kdvli=brut/(1+KDV)*(1-APPLE_PAY),iptal=a.iptal_suruyor+a.iptal_bitti,aktif=a.devam+a.iptal_suruyor;
+ const kart=(v,l,n="",st="")=>`<div class="card" style="${st}"><b>${v}</b><span>${l}</span>${n?`<div class="mute" style="font-size:.78rem;margin-top:4px">${n}</div>`:""}</div>`;
+ const F={devam:["Devam edenler",x=>x.durum==="devam"],iptal:["İptal edenler",x=>x.durum==="iptal_suruyor"||x.durum==="iptal_bitti"],sorun:["Ödeme sorunu / iade",x=>["odeme_sorunu","odeme_bitti","iade","bitti"].includes(x.durum)],diger:["Havale / panel",x=>x.durum==="diger"],hepsi:["Hepsi",()=>true]};
  const dt=v=>v?new Date(v).toLocaleDateString("tr-TR",{day:"2-digit",month:"short",year:"numeric"}):"—";
- const badge=s=>({aktif:'<span style="color:#3bbf6e;font-weight:700">● Aktif</span>',bitti:'<span class="mute">Bitti</span>',iptal:'<span style="color:#d9534f">İptal</span>',bekliyor:'<span style="color:var(--gold)">Bekliyor</span>'})[s];
- $("#pane").innerHTML=`<div class="cards">${cards.map(([l,v])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
- <div class="bar" style="margin:16px 0 10px">${[["aktif","Aktif"],["ucretli","Ücretli aktif"],["bitti","Biten"],["iptal","İptal"],["hepsi","Hepsi"]].map(([k,l])=>`<button data-uyf="${k}" class="${UYF===k?"g":""}">${l}</button>`).join("")}
+ const kalan=x=>{const d=Math.ceil((new Date(x.expires_at)-now)/864e5);return d>0?d+" gün":"—"};
+ const R=rows.filter(F[UYF][1]).filter(x=>!q||(x.name||"").toLocaleLowerCase("tr").includes(q)||(x.email||"").toLowerCase().includes(q));
+ const pl=Object.entries(a.planlar||{}).map(([p,x])=>`${PLAN_AD[p]||esc(p)}: <b>${x.n}</b> kişi, ${TL(x.tl)}`).join(" · ")||"Henüz yok";
+ $("#pane").innerHTML=`<div class="bar" style="justify-content:space-between;align-items:center;margin-bottom:10px"><p class="mute" style="margin:0">Veriler Apple'dan. Son güncelleme: ${a.synced_at?new Date(a.synced_at).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"—"}${a.eski?` <span style="color:#b3361f">(${a.eski} kayıt 3 saattir güncellenemedi)</span>`:""}</p><button id="uyyenile">Apple'dan yenile</button></div>
+ <div class="cards">${kart(TL(net),"Net aylık kazanç",`Apple'ın %15'i düşüldü. KDV de düşülünce yaklaşık ${TL(kdvli)}`,"border:2px solid var(--gold)")}${kart(TL(brut),"Brüt aylık kazanç","Devam edenlerden hiçbiri iptal etmezse")}${kart(aktif,"Toplam üye","Şu an üyeliği geçerli olan Apple üyeleri")}${kart(a.devam,"Üyeliği devam eden","Dönem bitince yenilenecek")}${kart(iptal,"Üyeliğini iptal eden",a.iptal_bitti?`${a.iptal_suruyor} kişinin süresi sürüyor, ${a.iptal_bitti} kişinin bitti`:"Süreleri bitene kadar kullanabilirler")}</div>
+ <div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px">Devam edenler — ${pl}${a.odeme_sorunu?`<br>Ödemesi alınamayan: <b>${a.odeme_sorunu}</b>`:""}${a.iade?`<br>İade edilen: <b>${a.iade}</b>`:""}${diger.length?`<br>Apple dışı (havale / panel / kampanya) aktif: <b>${diger.length}</b> — kazanca dahil değil`:""}${a.yabanci?`<br>TL dışı ödeyen ${a.yabanci} üye kazanca dahil değil`:""}</div>
+ <div class="bar" style="margin:16px 0 10px">${Object.entries(F).map(([k,[l,f]])=>`<button data-uyf="${k}" class="${UYF===k?"g":""}">${l} (${rows.filter(f).length})</button>`).join("")}
  <input id="uyq" placeholder="İsim veya e-posta ara" value="${esc(UYQ)}" style="width:240px"></div>
- ${R.length?`<div class="tw"><table><thead><tr><th>Üye</th><th>E-posta</th><th>Cinsiyet</th><th>Üyelik</th><th>Kaynak</th><th>Başlangıç</th><th>Bitiş</th><th>Kalan</th><th>Yenileme</th><th>Durum</th></tr></thead><tbody>${R.map(x=>`<tr>
- <td><b>${esc(x.name||"—")}</b></td><td>${esc(x.email||"")}</td><td>${esc(x.gender||"—")}</td>
- <td><b>${esc(x.plan||"Özel")}</b></td><td>${esc(KAYNAK[x.source]||x.source||"")}${x.env==="Sandbox"?' <span class="mute">(test)</span>':""}</td>
- <td>${dt(x.starts_at)}</td><td>${dt(x.expires_at)}</td><td>${st(x)==="aktif"?kalan(x):"—"}</td>
- <td>${x.auto_renew?"Otomatik":"—"}</td><td>${badge(st(x))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Bu filtrede üyelik yok.</p>`}
- <p class="mute" style="font-size:.85rem">Toplam ${R.length} kayıt. "Kampanya" ücretsiz verilen üyeliklerdir; diğer kaynaklar ücretlidir.</p>`;
- app.querySelectorAll("[data-uyf]").forEach(b=>b.onclick=()=>{UYF=b.dataset.uyf;uyelik()});
- const qi=$("#uyq");qi.oninput=()=>{UYQ=qi.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{uyelik().then(()=>{const n=$("#uyq");n.focus();n.setSelectionRange(n.value.length,n.value.length)})},250)}}
+ ${R.length?`<div class="tw"><table><thead><tr><th>Üye</th><th>Durum</th><th>Üyelik</th><th>Fiyat</th><th>Başlangıç</th><th>${UYF==="devam"?"Yenilenme":"Bitiş"}</th><th>Kalan</th><th>Kaynak</th><th>Cinsiyet</th><th>E-posta</th></tr></thead><tbody>${R.map(x=>`<tr>
+ <td><b>${esc(x.name||"Silinmiş hesap")}</b></td><td>${UYDURUM[x.durum]||esc(x.durum)}</td>
+ <td><b>${esc(PLAN_AD[x.plan]||x.plan||"Özel")}</b>${x.next_plan&&x.next_plan!==x.plan?` <span class="mute">→ ${esc(PLAN_AD[x.next_plan]||x.next_plan)}</span>`:""}</td>
+ <td>${x.fiyat?esc(Number(x.fiyat).toLocaleString("tr-TR",{minimumFractionDigits:2})+" "+(x.currency==="TRY"?"₺":x.currency||"")):"—"}</td>
+ <td>${dt(x.starts_at)}</td><td>${dt(x.expires_at)}</td><td>${kalan(x)}</td><td>${esc(KAYNAK[x.source]||x.source||"")}</td><td>${esc(x.gender||"—")}</td><td>${esc(x.email||"—")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Bu filtrede üyelik yok.</p>`}
+ <p class="mute" style="font-size:.85rem">Gold haftalık olduğu için ayda 4 kez sayılır. Fiyatlar, Apple'ın her üye için bildirdiği yenileme fiyatıdır. Test satın alımları dahil değildir. Kendiliğinden saatte bir yenilenir.</p>`;
+ app.querySelectorAll("[data-uyf]").forEach(b=>b.onclick=()=>{UYF=b.dataset.uyf;uyelikCiz()});
+ const qi=$("#uyq");qi.oninput=()=>{UYQ=qi.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{uyelikCiz();const n=$("#uyq");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+ $("#uyyenile").onclick=async e=>{const b=e.target,once=a.synced_at;b.disabled=true;b.textContent="Yenileniyor…";try{await rpc("admin_apple_refresh");
+  for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,2500));if(TAB!=="uyelik")return;await uyelikYukle();if(UYD.a.synced_at!==once)break}
+  if(TAB!=="uyelik")return;uyelikCiz();UYD.a.synced_at!==once?flash("Apple verileri yenilendi.",true):flash("Apple'dan yeni veri gelmedi, birazdan tekrar dene.",false)}catch(x){flash(x.message,false);b.disabled=false;b.textContent="Apple'dan yenile"}}}
 /* Fotoğraflar */
 async function foto(){
  const [L,CH]=await Promise.all([rpc("admin_pending_photos"),rpc("admin_pending_dm_photos").catch(()=>[])]);
